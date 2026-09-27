@@ -19,15 +19,13 @@ returns trigger
 language plpgsql
 as $$
 begin
-  if new.parent_id is not null then
-    if exists (
-      select 1
-      from categories
-      where id = new.parent_id
-        and parent_id is not null
-    ) then
-      raise exception 'Only two category levels are allowed: category % is already a subcategory and cannot be a parent', new.parent_id;
-    end if;
+  if new.parent_id is not null and exists (
+    select 1
+    from categories
+    where id = new.parent_id
+      and parent_id is not null
+  ) then
+    raise exception 'Only two category levels are allowed: category % is already a subcategory and cannot be a parent', new.parent_id;
   end if;
   return new;
 end;
