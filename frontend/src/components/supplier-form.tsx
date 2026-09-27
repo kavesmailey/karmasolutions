@@ -1,11 +1,19 @@
 "use client"
 
 import { useMemo, useState, useTransition } from "react"
+import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Checkbox } from "@/components/ui/checkbox"
+import { Badge } from "@/components/ui/badge"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import {
   Card,
   CardContent,
@@ -21,6 +29,12 @@ export type Category = {
   slug: string
 }
 
+type SelectedCategory = {
+  id: string
+  name: string
+  mainName: string
+}
+
 type SupplierFormProps = {
   categories: Category[]
   userId: string
@@ -33,33 +47,70 @@ export function SupplierForm({ categories }: SupplierFormProps) {
   const [email, setEmail] = useState("")
   const [website, setWebsite] = useState("")
   const [address, setAddress] = useState("")
-  const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>([])
-  const [filter, setFilter] = useState("")
+  const [selectedCategories, setSelectedCategories] = useState<
+    SelectedCategory[]
+  >([])
+  const [mainCategoryId, setMainCategoryId] = useState<string>("")
+  const [subCategoryId, setSubCategoryId] = useState<string>("")
+  const [categoryError, setCategoryError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
-  // Main categories (no parent) and their subcategories.
-  const groups = useMemo(() => {
-    const mains = categories.filter((c) => c.parent_id === null)
-    const subs = categories.filter((c) => c.parent_id !== null)
+  const mainCategories = useMemo(
+    () => categories.filter((c) => c.parent_id === null),
+    [categories],
+  )
 
-    return mains.map((main) => ({
-      main,
-      subs: subs.filter((sub) => sub.parent_id === main.id),
-    }))
-  }, [categories])
+  const subCategories = useMemo(
+    () =>
+      mainCategoryId
+        ? categories.filter((c) => c.parent_id === mainCategoryId)
+        : [],
+    [categories, mainCategoryId],
+  )
 
-  const normalizedFilter = filter.trim().toLowerCase()
+  function handleMainCategoryChange(value: string) {
+    setMainCategoryId(value)
+    setSubCategoryId("")
+  }
 
-  function toggleCategory(id: string) {
-    setSelectedCategoryIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-    )
+  function handleAddCategory() {
+    if (!mainCategoryId || !subCategoryId) {
+      return
+    }
+
+    const sub = categories.find((c) => c.id === subCategoryId)
+    const main = categories.find((c) => c.id === mainCategoryId)
+    if (!sub || !main) {
+      return
+    }
+
+    setSelectedCategories((prev) => {
+      if (prev.some((c) => c.id === sub.id)) {
+        return prev
+      }
+      return [...prev, { id: sub.id, name: sub.name, mainName: main.name }]
+    })
+
+    setMainCategoryId("")
+    setSubCategoryId("")
+    setCategoryError(null)
+  }
+
+  function handleRemoveCategory(id: string) {
+    setSelectedCategories((prev) => prev.filter((c) => c.id !== id))
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setError(null)
+
+    if (selectedCategories.length === 0) {
+      setCategoryError("Please add at least one category.")
+      return
+    }
+
+    setCategoryError(null)
 
     startTransition(async () => {
       const result = await createSupplier({
@@ -69,7 +120,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
         email,
         website,
         address,
-        categoryIds: selectedCategoryIds,
+        categoryIds: selectedCategories.map((c) => c.id),
       })
 
       if (result?.error) {
@@ -145,45 +196,76 @@ export function SupplierForm({ categories }: SupplierFormProps) {
 
           <div className="space-y-3">
             <Label>Categories</Label>
-            <Input
-              placeholder="Filter categories…"
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-            />
 
-            <div className="space-y-4">
-              {groups.map(({ main, subs }) => {
-                const visibleSubs = normalizedFilter
-                  ? subs.filter((sub) =>
-                      sub.name.toLowerCase().includes(normalizedFilter),
-                    )
-                  : subs
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <Select
+                value={mainCategoryId}
+                onValueChange={handleMainCategoryChange}
+              >
+                <SelectTrigger className="w-full sm:w-48">
+                  <SelectValue placeholder="Main category" />
+                </SelectTrigger>
+                <SelectContent>
+                  {mainCategories.map((main) => (
+                    <SelectItem key={main.id} value={main.id}>
+                      {main.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
 
-                if (visibleSubs.length === 0) {
-                  return null
-                }
+              <Select
+                value={subCategoryId}
+                onValueChange={setSubCategoryId}
+                disabled={!mainCategoryId}
+              >
+                <SelectTrigger className="w-full sm:w-48">
+                  <SelectValue placeholder="Subcategory" />
+                </SelectTrigger>
+                <SelectContent>
+                  {subCategories.map((sub) => (
+                    <SelectItem key={sub.id} value={sub.id}>
+                      {sub.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
 
-                return (
-                  <div key={main.id} className="space-y-2">
-                    <p className="text-sm font-medium">{main.name}</p>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {visibleSubs.map((sub) => (
-                        <label
-                          key={sub.id}
-                          className="flex items-center gap-2 text-sm"
-                        >
-                          <Checkbox
-                            checked={selectedCategoryIds.includes(sub.id)}
-                            onCheckedChange={() => toggleCategory(sub.id)}
-                          />
-                          {sub.name}
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleAddCategory}
+                disabled={!mainCategoryId || !subCategoryId}
+              >
+                Add
+              </Button>
             </div>
+
+            {selectedCategories.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                No categories added yet.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {selectedCategories.map((category) => (
+                  <Badge key={category.id} variant="secondary">
+                    {category.mainName} / {category.name}
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveCategory(category.id)}
+                      className="ms-1 rounded-full outline-none hover:opacity-70"
+                      aria-label={`Remove ${category.name}`}
+                    >
+                      <X className="size-3" />
+                    </button>
+                  </Badge>
+                ))}
+              </div>
+            )}
+
+            {categoryError && (
+              <p className="text-sm text-red-600">{categoryError}</p>
+            )}
           </div>
 
           {error && <p className="text-sm text-red-600">{error}</p>}
