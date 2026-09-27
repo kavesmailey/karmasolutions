@@ -1,6 +1,12 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import SignOutButton from './sign-out-button'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -24,26 +30,25 @@ export default async function DashboardPage() {
     .select('*', { count: 'exact', head: true })
 
   return (
-    <main className="mx-auto max-w-lg space-y-4 p-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Dashboard</h1>
-        <SignOutButton />
-      </div>
+    <main className="mx-auto max-w-lg p-6">
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0">
+          <CardTitle>Dashboard</CardTitle>
+          <SignOutButton />
+        </CardHeader>
+        <CardContent>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
+            <dt className="font-medium text-muted-foreground">Email</dt>
+            <dd>{user.email}</dd>
 
-      <dl className="space-y-2 text-sm">
-        <div>
-          <dt className="font-medium">Email</dt>
-          <dd>{user.email}</dd>
-        </div>
-        <div>
-          <dt className="font-medium">Role</dt>
-          <dd>{roleRow?.role ?? 'none'}</dd>
-        </div>
-        <div>
-          <dt className="font-medium">Categories</dt>
-          <dd>{categoryCount ?? 0}</dd>
-        </div>
-      </dl>
+            <dt className="font-medium text-muted-foreground">Role</dt>
+            <dd>{roleRow?.role ?? 'none'}</dd>
+
+            <dt className="font-medium text-muted-foreground">Categories</dt>
+            <dd>{categoryCount ?? 0}</dd>
+          </dl>
+        </CardContent>
+      </Card>
     </main>
   )
 }
