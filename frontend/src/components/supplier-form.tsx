@@ -197,12 +197,12 @@ export function SupplierForm({ categories }: SupplierFormProps) {
           <div className="space-y-3">
             <Label>Categories</Label>
 
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-2">
               <Select
                 value={mainCategoryId}
                 onValueChange={handleMainCategoryChange}
               >
-                <SelectTrigger className="w-full sm:w-48">
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Main category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -219,7 +219,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
                 onValueChange={setSubCategoryId}
                 disabled={!mainCategoryId}
               >
-                <SelectTrigger className="w-full sm:w-48">
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Subcategory" />
                 </SelectTrigger>
                 <SelectContent>
@@ -236,6 +236,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
                 variant="outline"
                 onClick={handleAddCategory}
                 disabled={!mainCategoryId || !subCategoryId}
+                className="w-full"
               >
                 Add
               </Button>
