@@ -29,10 +29,16 @@ export default async function NewSupplierPage() {
     .order("parent_id", { ascending: true })
     .order("name", { ascending: true })
 
+  const { data: brands } = await supabase
+    .from("brands")
+    .select("id, name_fa, name_en")
+    .order("name_fa", { ascending: true })
+
   return (
     <main className="mx-auto max-w-2xl p-6">
       <SupplierForm
         categories={categories ?? []}
+        brands={brands ?? []}
         userId={user.id}
       />
     </main>

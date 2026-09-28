@@ -20,6 +20,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { BrandPicker, type SelectedBrand } from "@/components/brand-picker"
+import type { Brand } from "@/lib/brand-names"
 import { createSupplier } from "@/app/dashboard/suppliers/new/actions"
 
 export type Category = {
@@ -37,10 +39,11 @@ type SelectedCategory = {
 
 type SupplierFormProps = {
   categories: Category[]
+  brands: Brand[]
   userId: string
 }
 
-export function SupplierForm({ categories }: SupplierFormProps) {
+export function SupplierForm({ categories, brands }: SupplierFormProps) {
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
   const [phone, setPhone] = useState("")
@@ -50,6 +53,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
   const [selectedCategories, setSelectedCategories] = useState<
     SelectedCategory[]
   >([])
+  const [selectedBrands, setSelectedBrands] = useState<SelectedBrand[]>([])
   const [mainCategoryId, setMainCategoryId] = useState<string>("")
   const [subCategoryId, setSubCategoryId] = useState<string>("")
   const [categoryError, setCategoryError] = useState<string | null>(null)
@@ -131,6 +135,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
         website,
         address,
         categoryIds: selectedCategories.map((c) => c.id),
+        brands: selectedBrands,
       })
 
       if (result?.error) {
@@ -284,6 +289,12 @@ export function SupplierForm({ categories }: SupplierFormProps) {
               <p className="text-sm text-red-600">{categoryError}</p>
             )}
           </div>
+
+          <BrandPicker
+            brands={brands}
+            selected={selectedBrands}
+            onChange={setSelectedBrands}
+          />
 
           {error && <p className="text-sm text-red-600">{error}</p>}
 
