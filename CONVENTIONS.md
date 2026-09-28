@@ -7,3 +7,5 @@
 - Standard file/folder structure — follow the conventional pattern for this type of project (e.g. separating routes/services/models on the backend).
 - Comment only where necessary — don't explain the obvious, only comment where the logic is genuinely complex or non-obvious.
 - Standard error handling — never use empty try/catch blocks, never silently swallow errors.
+- When writing or editing Persian text, always preserve the zero-width non-joiner character (U+200C, half-space) inside compound words. Never remove existing U+200C characters and never replace them with a normal space.
+- To run SQL against the local database, use `supabase db query --local "<sql>"`. The command `supabase db execute` does not exist.

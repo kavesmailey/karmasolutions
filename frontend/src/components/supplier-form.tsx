@@ -116,7 +116,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
     setError(null)
 
     if (selectedCategories.length === 0) {
-      setCategoryError("لطفاً حداقل یک دستهبندی اضافه کنید.")
+      setCategoryError("لطفاً حداقل یک دسته‌بندی اضافه کنید.")
       return
     }
 
@@ -142,7 +142,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>تأمینکننده جدید</CardTitle>
+        <CardTitle>تأمین‌کننده جدید</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -205,7 +205,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
           </div>
 
           <div className="space-y-3">
-            <Label>دستهبندیها</Label>
+            <Label>دسته‌بندیها</Label>
 
             <div className="flex flex-col gap-2">
               <Select
@@ -214,7 +214,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
               >
                 <SelectTrigger className="w-full">
                   <SelectValue
-                    placeholder="دستهبندی اصلی"
+                    placeholder="دسته‌بندی اصلی"
                     labels={mainCategoryLabels}
                   />
                 </SelectTrigger>
@@ -260,7 +260,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
 
             {selectedCategories.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                هنوز دستهبندیای اضافه نشده است.
+                هنوز دسته‌بندیای اضافه نشده است.
               </p>
             ) : (
               <div className="flex flex-wrap gap-2">
@@ -288,7 +288,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
           {error && <p className="text-sm text-red-600">{error}</p>}
 
           <Button type="submit" disabled={isPending}>
-            {isPending ? "در حال ایجاد…" : "ایجاد تأمینکننده"}
+            {isPending ? "در حال ایجاد…" : "ایجاد تأمین‌کننده"}
           </Button>
         </form>
       </CardContent>

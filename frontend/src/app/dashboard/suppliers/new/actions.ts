@@ -37,7 +37,7 @@ export async function createSupplier(
     .maybeSingle()
 
   if (!roleRow || (roleRow.role !== "admin" && roleRow.role !== "editor")) {
-    return { error: "شما اجازه ایجاد تأمینکننده را ندارید." }
+    return { error: "شما اجازه ایجاد تأمین‌کننده را ندارید." }
   }
 
   const name = input.name.trim()
@@ -60,7 +60,7 @@ export async function createSupplier(
     .single()
 
   if (supplierError || !supplier) {
-    return { error: supplierError?.message ?? "ایجاد تأمینکننده ناموفق بود." }
+    return { error: supplierError?.message ?? "ایجاد تأمین‌کننده ناموفق بود." }
   }
 
   if (input.categoryIds.length > 0) {

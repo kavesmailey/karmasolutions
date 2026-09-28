@@ -44,7 +44,7 @@ export default async function DashboardPage() {
             <dt className="font-medium text-muted-foreground">نقش</dt>
             <dd>{roleRow?.role ?? 'ندارد'}</dd>
 
-            <dt className="font-medium text-muted-foreground">دستهبندیها</dt>
+            <dt className="font-medium text-muted-foreground">دسته‌بندیها</dt>
             <dd>{categoryCount ?? 0}</dd>
           </dl>
         </CardContent>
