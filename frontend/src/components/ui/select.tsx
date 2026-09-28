@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
 const Select = SelectPrimitive.Root
@@ -17,13 +17,23 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   )
 }
 
-function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+function SelectValue({
+  className,
+  labels,
+  ...props
+}: SelectPrimitive.Value.Props & {
+  labels?: Record<string, string>
+}) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
       className={cn("flex flex-1 text-start", className)}
       {...props}
-    />
+    >
+      {(value: string | null) =>
+        value != null && labels?.[value] != null ? labels[value] : null
+      }
+    </SelectPrimitive.Value>
   )
 }
 

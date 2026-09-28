@@ -69,6 +69,16 @@ export function SupplierForm({ categories }: SupplierFormProps) {
     [categories, mainCategoryId],
   )
 
+  const mainCategoryLabels = useMemo(
+    () => Object.fromEntries(mainCategories.map((c) => [c.id, c.name])),
+    [mainCategories],
+  )
+
+  const subCategoryLabels = useMemo(
+    () => Object.fromEntries(subCategories.map((c) => [c.id, c.name])),
+    [subCategories],
+  )
+
   function handleMainCategoryChange(value: string) {
     setMainCategoryId(value)
     setSubCategoryId("")
@@ -203,7 +213,10 @@ export function SupplierForm({ categories }: SupplierFormProps) {
                 onValueChange={handleMainCategoryChange}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Main category" />
+                  <SelectValue
+                    placeholder="Main category"
+                    labels={mainCategoryLabels}
+                  />
                 </SelectTrigger>
                 <SelectContent>
                   {mainCategories.map((main) => (
@@ -220,7 +233,10 @@ export function SupplierForm({ categories }: SupplierFormProps) {
                 disabled={!mainCategoryId}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Subcategory" />
+                  <SelectValue
+                    placeholder="Subcategory"
+                    labels={subCategoryLabels}
+                  />
                 </SelectTrigger>
                 <SelectContent>
                   {subCategories.map((sub) => (
