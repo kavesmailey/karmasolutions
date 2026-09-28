@@ -116,7 +116,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
     setError(null)
 
     if (selectedCategories.length === 0) {
-      setCategoryError("Please add at least one category.")
+      setCategoryError("لطفاً حداقل یک دستهبندی اضافه کنید.")
       return
     }
 
@@ -142,12 +142,12 @@ export function SupplierForm({ categories }: SupplierFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>New supplier</CardTitle>
+        <CardTitle>تأمینکننده جدید</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">نام</Label>
             <Input
               id="name"
               required
@@ -157,7 +157,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">توضیحات</Label>
             <Textarea
               id="description"
               value={description}
@@ -167,7 +167,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone</Label>
+              <Label htmlFor="phone">تلفن</Label>
               <Input
                 id="phone"
                 value={phone}
@@ -176,7 +176,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">ایمیل</Label>
               <Input
                 id="email"
                 type="email"
@@ -186,7 +186,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="website">Website</Label>
+              <Label htmlFor="website">وبسایت</Label>
               <Input
                 id="website"
                 value={website}
@@ -195,7 +195,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="address">Address</Label>
+              <Label htmlFor="address">آدرس</Label>
               <Input
                 id="address"
                 value={address}
@@ -205,7 +205,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
           </div>
 
           <div className="space-y-3">
-            <Label>Categories</Label>
+            <Label>دستهبندیها</Label>
 
             <div className="flex flex-col gap-2">
               <Select
@@ -214,7 +214,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
               >
                 <SelectTrigger className="w-full">
                   <SelectValue
-                    placeholder="Main category"
+                    placeholder="دستهبندی اصلی"
                     labels={mainCategoryLabels}
                   />
                 </SelectTrigger>
@@ -234,7 +234,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
               >
                 <SelectTrigger className="w-full">
                   <SelectValue
-                    placeholder="Subcategory"
+                    placeholder="زیردسته"
                     labels={subCategoryLabels}
                   />
                 </SelectTrigger>
@@ -254,13 +254,13 @@ export function SupplierForm({ categories }: SupplierFormProps) {
                 disabled={!mainCategoryId || !subCategoryId}
                 className="w-full"
               >
-                Add
+                افزودن
               </Button>
             </div>
 
             {selectedCategories.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                No categories added yet.
+                هنوز دستهبندیای اضافه نشده است.
               </p>
             ) : (
               <div className="flex flex-wrap gap-2">
@@ -271,7 +271,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
                       type="button"
                       onClick={() => handleRemoveCategory(category.id)}
                       className="ms-1 rounded-full outline-none hover:opacity-70"
-                      aria-label={`Remove ${category.name}`}
+                      aria-label={`حذف ${category.name}`}
                     >
                       <X className="size-3" />
                     </button>
@@ -288,7 +288,7 @@ export function SupplierForm({ categories }: SupplierFormProps) {
           {error && <p className="text-sm text-red-600">{error}</p>}
 
           <Button type="submit" disabled={isPending}>
-            {isPending ? "Creating…" : "Create supplier"}
+            {isPending ? "در حال ایجاد…" : "ایجاد تأمینکننده"}
           </Button>
         </form>
       </CardContent>

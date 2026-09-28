@@ -33,18 +33,18 @@ export default async function DashboardPage() {
     <main className="mx-auto max-w-lg p-6">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
-          <CardTitle>Dashboard</CardTitle>
+          <CardTitle>داشبورد</CardTitle>
           <SignOutButton />
         </CardHeader>
         <CardContent>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
-            <dt className="font-medium text-muted-foreground">Email</dt>
+            <dt className="font-medium text-muted-foreground">ایمیل</dt>
             <dd>{user.email}</dd>
 
-            <dt className="font-medium text-muted-foreground">Role</dt>
-            <dd>{roleRow?.role ?? 'none'}</dd>
+            <dt className="font-medium text-muted-foreground">نقش</dt>
+            <dd>{roleRow?.role ?? 'ندارد'}</dd>
 
-            <dt className="font-medium text-muted-foreground">Categories</dt>
+            <dt className="font-medium text-muted-foreground">دستهبندیها</dt>
             <dd>{categoryCount ?? 0}</dd>
           </dl>
         </CardContent>

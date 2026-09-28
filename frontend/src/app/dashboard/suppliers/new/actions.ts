@@ -37,12 +37,12 @@ export async function createSupplier(
     .maybeSingle()
 
   if (!roleRow || (roleRow.role !== "admin" && roleRow.role !== "editor")) {
-    return { error: "You do not have permission to create suppliers." }
+    return { error: "شما اجازه ایجاد تأمینکننده را ندارید." }
   }
 
   const name = input.name.trim()
   if (!name) {
-    return { error: "Name is required." }
+    return { error: "وارد کردن نام الزامی است." }
   }
 
   const { data: supplier, error: supplierError } = await supabase
@@ -60,7 +60,7 @@ export async function createSupplier(
     .single()
 
   if (supplierError || !supplier) {
-    return { error: supplierError?.message ?? "Failed to create supplier." }
+    return { error: supplierError?.message ?? "ایجاد تأمینکننده ناموفق بود." }
   }
 
   if (input.categoryIds.length > 0) {

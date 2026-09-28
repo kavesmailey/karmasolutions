@@ -16,7 +16,7 @@ export default function SignOutButton() {
 
   return (
     <Button variant="outline" size="sm" onClick={handleSignOut}>
-      Sign out
+      خروج
     </Button>
   )
 }
