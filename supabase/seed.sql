@@ -1,469 +1,419 @@
--- ============================================================
--- Seed data (idempotent)
--- ============================================================
+-- Idempotent seed data: run automatically on `supabase db reset`
+truncate table supplier_brands cascade;
+truncate table brands cascade;
 truncate table supplier_categories cascade;
 truncate table categories cascade;
 truncate table suppliers cascade;
 
--- ============================================================
--- Main categories (parent_id = NULL)
--- ============================================================
-insert into categories (name, slug, parent_id) values
-  ('مصالح سازه‌ای و بتنی', 'c01', null),
-  ('فولاد و فلزات', 'c02', null),
-  ('عایق و محافظت حرارتی/رطوبتی/صوتی', 'c03', null),
-  ('درب، پنجره و بازشوها', 'c04', null),
-  ('نازک‌کاری و نما', 'c05', null),
-  ('تأسیسات مکانیکی و HVAC', 'c06', null),
-  ('تأسیسات آب، فاضلاب و آبرسانی', 'c07', null),
-  ('برق، قدرت و توزیع انرژی', 'c08', null),
-  ('روشنایی', 'c09', null),
-  ('ایمنی و آتش‌نشانی', 'c10', null),
-  ('انرژی‌های نو و مدیریت انرژی', 'c11', null),
-  ('ماشین‌آلات و ابزار کارگاهی', 'c12', null),
-  ('آسانسور و حمل‌ونقل عمودی', 'c13', null),
-  ('سیستم‌های هوشمند ساختمان – BMS/IBMS', 'c14', null),
-  ('سیستم‌های امنیتی و حفاظتی', 'c15', null),
-  ('شبکه، مخابرات و زیرساخت IT', 'c16', null),
-  ('تجهیزات آشپزخانه و لاندری صنعتی', 'c17', null),
-  ('تجهیزات بهداشتی و سرویس‌های ساختمانی', 'c18', null),
-  ('مبلمان، دکوراسیون و تجهیزات داخلی', 'c19', null),
-  ('تجهیزات پزشکی و بیمارستانی', 'c20', null),
-  ('تجهیزات هتل، تجاری و اداری', 'c21', null),
-  ('فضای سبز و محوطه‌سازی', 'c22', null),
-  ('راه‌سازی و زیرسازی', 'c23', null),
-  ('تأمین سوخت و گاز', 'c24', null),
-  ('مواد شیمیایی و مصرفی پروژه', 'c25', null),
-  ('تجهیزات آزمایشگاهی و کنترل کیفیت', 'c26', null),
-  ('ابزار دقیق و اتوماسیون صنعتی', 'c27', null),
-  ('تجهیزات صنعتی و فرآیندی', 'c28', null),
-  ('تجهیزات آب و فاضلاب صنعتی', 'c29', null),
-  ('تجهیزات نفت، گاز و پتروشیمی', 'c30', null),
-  ('پوشش‌های صنعتی و حفاظت خوردگی', 'c31', null),
-  ('بسته‌بندی، انبار و لجستیک', 'c32', null),
-  ('تجهیزات کارگاهی و مصرفی', 'c33', null),
-  ('خدمات فنی و مهندسی', 'c34', null),
-  ('خدمات پیمانکاری و اجرایی', 'c35', null),
-  ('خدمات بازرسی، تست و تأییدیه', 'c36', null),
-  ('خدمات حمل‌ونقل و لجستیک پروژه', 'c37', null),
-  ('اجاره تجهیزات و ماشین‌آلات', 'c38', null),
-  ('خدمات نگهداری و بهره‌برداری', 'c39', null),
-  ('خدمات تأمین و مهندسی خرید', 'c40', null);
+-- Main categories
+insert into categories (name, slug, name_en) values ('مصالح سازه‌ای و بتنی', 'c01', 'Structural & Concrete Materials');
+insert into categories (name, slug, name_en) values ('فولاد و فلزات', 'c02', 'Steel & Metals');
+insert into categories (name, slug, name_en) values ('عایق و محافظت حرارتی/رطوبتی/صوتی', 'c03', 'Thermal, Moisture & Acoustic Insulation');
+insert into categories (name, slug, name_en) values ('درب، پنجره و بازشوها', 'c04', 'Doors, Windows & Openings');
+insert into categories (name, slug, name_en) values ('نازک‌کاری و نما', 'c05', 'Finishes & Facade');
+insert into categories (name, slug, name_en) values ('تأسیسات مکانیکی و HVAC', 'c06', 'Mechanical Systems & HVAC');
+insert into categories (name, slug, name_en) values ('تأسیسات آب، فاضلاب و آبرسانی', 'c07', 'Water, Wastewater & Water Supply Systems');
+insert into categories (name, slug, name_en) values ('برق، قدرت و توزیع انرژی', 'c08', 'Electrical, Power & Energy Distribution');
+insert into categories (name, slug, name_en) values ('روشنایی', 'c09', 'Lighting');
+insert into categories (name, slug, name_en) values ('ایمنی و آتش‌نشانی', 'c10', 'Safety & Firefighting');
+insert into categories (name, slug, name_en) values ('انرژی‌های نو و مدیریت انرژی', 'c11', 'Renewable Energy & Energy Management');
+insert into categories (name, slug, name_en) values ('ماشین‌آلات و ابزار کارگاهی', 'c12', 'Machinery & Workshop Tools');
+insert into categories (name, slug, name_en) values ('آسانسور و حمل‌ونقل عمودی', 'c13', 'Elevators & Vertical Transportation');
+insert into categories (name, slug, name_en) values ('سیستم‌های هوشمند ساختمان – BMS/IBMS', 'c14', 'Smart Building Systems – BMS/IBMS');
+insert into categories (name, slug, name_en) values ('سیستم‌های امنیتی و حفاظتی', 'c15', 'Security & Protection Systems');
+insert into categories (name, slug, name_en) values ('شبکه، مخابرات و زیرساخت IT', 'c16', 'Networking, Telecom & IT Infrastructure');
+insert into categories (name, slug, name_en) values ('تجهیزات آشپزخانه و لاندری صنعتی', 'c17', 'Industrial Kitchen & Laundry Equipment');
+insert into categories (name, slug, name_en) values ('تجهیزات بهداشتی و سرویس‌های ساختمانی', 'c18', 'Sanitary Equipment & Bathroom Facilities');
+insert into categories (name, slug, name_en) values ('مبلمان، دکوراسیون و تجهیزات داخلی', 'c19', 'Furniture, Decoration & Interior Equipment');
+insert into categories (name, slug, name_en) values ('تجهیزات پزشکی و بیمارستانی', 'c20', 'Medical & Hospital Equipment');
+insert into categories (name, slug, name_en) values ('تجهیزات هتل، تجاری و اداری', 'c21', 'Hotel, Commercial & Office Equipment');
+insert into categories (name, slug, name_en) values ('فضای سبز و محوطه‌سازی', 'c22', 'Landscaping & Site Development');
+insert into categories (name, slug, name_en) values ('راه‌سازی و زیرسازی', 'c23', 'Road Construction & Subgrade');
+insert into categories (name, slug, name_en) values ('تأمین سوخت و گاز', 'c24', 'Fuel & Gas Supply');
+insert into categories (name, slug, name_en) values ('مواد شیمیایی و مصرفی پروژه', 'c25', 'Project Chemicals & Consumables');
+insert into categories (name, slug, name_en) values ('تجهیزات آزمایشگاهی و کنترل کیفیت', 'c26', 'Laboratory & Quality Control Equipment');
+insert into categories (name, slug, name_en) values ('ابزار دقیق و اتوماسیون صنعتی', 'c27', 'Instrumentation & Industrial Automation');
+insert into categories (name, slug, name_en) values ('تجهیزات صنعتی و فرآیندی', 'c28', 'Industrial & Process Equipment');
+insert into categories (name, slug, name_en) values ('تجهیزات آب و فاضلاب صنعتی', 'c29', 'Industrial Water & Wastewater Equipment');
+insert into categories (name, slug, name_en) values ('تجهیزات نفت، گاز و پتروشیمی', 'c30', 'Oil, Gas & Petrochemical Equipment');
+insert into categories (name, slug, name_en) values ('پوشش‌های صنعتی و حفاظت خوردگی', 'c31', 'Industrial Coatings & Corrosion Protection');
+insert into categories (name, slug, name_en) values ('بسته‌بندی، انبار و لجستیک', 'c32', 'Packaging, Warehousing & Logistics');
+insert into categories (name, slug, name_en) values ('تجهیزات کارگاهی و مصرفی', 'c33', 'Workshop Equipment & Consumables');
+insert into categories (name, slug, name_en) values ('خدمات فنی و مهندسی', 'c34', 'Technical & Engineering Services');
+insert into categories (name, slug, name_en) values ('خدمات پیمانکاری و اجرایی', 'c35', 'Contracting & Execution Services');
+insert into categories (name, slug, name_en) values ('خدمات بازرسی، تست و تأییدیه', 'c36', 'Inspection, Testing & Certification Services');
+insert into categories (name, slug, name_en) values ('خدمات حمل‌ونقل و لجستیک پروژه', 'c37', 'Project Transport & Logistics Services');
+insert into categories (name, slug, name_en) values ('اجاره تجهیزات و ماشین‌آلات', 'c38', 'Equipment & Machinery Rental');
+insert into categories (name, slug, name_en) values ('خدمات نگهداری و بهره‌برداری', 'c39', 'Maintenance & Operation Services');
+insert into categories (name, slug, name_en) values ('خدمات تأمین و مهندسی خرید', 'c40', 'Procurement & Sourcing Services');
 
--- ============================================================
 -- Subcategories
--- ============================================================
-insert into categories (name, slug, parent_id)
-select v.name, v.slug, p.id
-from (values
-  -- c01
-  ('c01', 'c01-01', 'سیمان'),
-  ('c01', 'c01-02', 'آهک'),
-  ('c01', 'c01-03', 'گچ'),
-  ('c01', 'c01-04', 'ملات'),
-  ('c01', 'c01-05', 'بتن آماده'),
-  ('c01', 'c01-06', 'میلگرد'),
-  ('c01', 'c01-07', 'آجر'),
-  ('c01', 'c01-08', 'بلوک'),
-  ('c01', 'c01-09', 'تیرچه'),
-  ('c01', 'c01-10', 'یونولیت'),
-  ('c01', 'c01-11', 'افزودنی‌های بتن'),
-  ('c01', 'c01-12', 'مواد شیمیایی بتن'),
-  ('c01', 'c01-13', 'قطعات بتنی پیش‌ساخته'),
-  -- c02
-  ('c02', 'c02-01', 'پروفیل فلزی'),
-  ('c02', 'c02-02', 'ورق فولادی'),
-  ('c02', 'c02-03', 'تیرآهن'),
-  ('c02', 'c02-04', 'نبشی'),
-  ('c02', 'c02-05', 'ناودانی'),
-  ('c02', 'c02-06', 'آلیاژهای سازه‌ای'),
-  ('c02', 'c02-07', 'استنلس‌استیل'),
-  ('c02', 'c02-08', 'آلومینیوم'),
-  ('c02', 'c02-09', 'مس'),
-  ('c02', 'c02-10', 'اتصالات فلزی'),
-  ('c02', 'c02-11', 'پیچ و مهره'),
-  ('c02', 'c02-12', 'سازه‌های فلزی'),
-  -- c03
-  ('c03', 'c03-01', 'عایق حرارتی'),
-  ('c03', 'c03-02', 'عایق رطوبتی'),
-  ('c03', 'c03-03', 'عایق صوتی'),
-  ('c03', 'c03-04', 'ایزوگام'),
-  ('c03', 'c03-05', 'قیر'),
-  ('c03', 'c03-06', 'XPS'),
-  ('c03', 'c03-07', 'EPS'),
-  ('c03', 'c03-08', 'پشم سنگ'),
-  ('c03', 'c03-09', 'پشم شیشه'),
-  ('c03', 'c03-10', 'عایق الاستومری'),
-  ('c03', 'c03-11', 'مواد آب‌بندی و درزگیر'),
-  -- c04
-  ('c04', 'c04-01', 'UPVC'),
-  ('c04', 'c04-02', 'آلومینیوم'),
-  ('c04', 'c04-03', 'شیشه دوجداره'),
-  ('c04', 'c04-04', 'شیشه لمینت'),
-  ('c04', 'c04-05', 'شیشه سکوریت'),
-  ('c04', 'c04-06', 'درب ضدحریق'),
-  ('c04', 'c04-07', 'درب ضدسرقت'),
-  ('c04', 'c04-08', 'درب اتوماتیک'),
-  ('c04', 'c04-09', 'یراق‌آلات'),
-  ('c04', 'c04-10', 'کرکره و سیستم‌های سایه‌بان'),
-  -- c05
-  ('c05', 'c05-01', 'سنگ نما'),
-  ('c05', 'c05-02', 'سنگ ساختمانی'),
-  ('c05', 'c05-03', 'کامپوزیت'),
-  ('c05', 'c05-04', 'کرتین‌وال'),
-  ('c05', 'c05-05', 'سرامیک خشک'),
-  ('c05', 'c05-06', 'رنگ'),
-  ('c05', 'c05-07', 'پوشش‌های ساختمانی'),
-  ('c05', 'c05-08', 'کاشی و سرامیک'),
-  ('c05', 'c05-09', 'کفپوش'),
-  ('c05', 'c05-10', 'پارکت'),
-  ('c05', 'c05-11', 'لمینت'),
-  ('c05', 'c05-12', 'دیوارپوش'),
-  ('c05', 'c05-13', 'کاغذ دیواری'),
-  ('c05', 'c05-14', 'مصالح دکوراتیو'),
-  -- c06
-  ('c06', 'c06-01', 'چیلر'),
-  ('c06', 'c06-02', 'مینی‌چیلر'),
-  ('c06', 'c06-03', 'پکیج'),
-  ('c06', 'c06-04', 'بویلر'),
-  ('c06', 'c06-05', 'هواساز'),
-  ('c06', 'c06-06', 'فن‌کویل'),
-  ('c06', 'c06-07', 'VRF'),
-  ('c06', 'c06-08', 'اسپلیت'),
-  ('c06', 'c06-09', 'کولر آبی'),
-  ('c06', 'c06-10', 'برج خنک‌کن'),
-  ('c06', 'c06-11', 'فن و اگزاست'),
-  ('c06', 'c06-12', 'پمپ'),
-  ('c06', 'c06-13', 'تجهیزات موتورخانه'),
-  ('c06', 'c06-14', 'کانال و متعلقات'),
-  ('c06', 'c06-15', 'شیرآلات کنترلی'),
-  -- c07
-  ('c07', 'c07-01', 'لوله آب'),
-  ('c07', 'c07-02', 'لوله فاضلاب'),
-  ('c07', 'c07-03', 'لوله‌های فولادی و پلی‌اتیلن'),
-  ('c07', 'c07-04', 'PVC/PPR'),
-  ('c07', 'c07-05', 'اتصالات'),
-  ('c07', 'c07-06', 'شیرآلات'),
-  ('c07', 'c07-07', 'بوسترپمپ'),
-  ('c07', 'c07-08', 'مخازن'),
-  ('c07', 'c07-09', 'تصفیه آب'),
-  ('c07', 'c07-10', 'تصفیه فاضلاب'),
-  ('c07', 'c07-11', 'سپتیک'),
-  ('c07', 'c07-12', 'تجهیزات پمپاژ'),
-  -- c08
-  ('c08', 'c08-01', 'کابل'),
-  ('c08', 'c08-02', 'سیم'),
-  ('c08', 'c08-03', 'تابلو برق'),
-  ('c08', 'c08-04', 'کلید و پریز'),
-  ('c08', 'c08-05', 'تجهیزات فشار ضعیف و متوسط'),
-  ('c08', 'c08-06', 'ترانسفورماتور'),
-  ('c08', 'c08-07', 'دیزل‌ژنراتور'),
-  ('c08', 'c08-08', 'UPS'),
-  ('c08', 'c08-09', 'باتری'),
-  ('c08', 'c08-10', 'کابل‌تری'),
-  ('c08', 'c08-11', 'سینی کابل'),
-  ('c08', 'c08-12', 'باسداکت'),
-  ('c08', 'c08-13', 'تجهیزات ارت و حفاظت'),
-  -- c09
-  ('c09', 'c09-01', 'چراغ‌های داخلی'),
-  ('c09', 'c09-02', 'چراغ‌های صنعتی'),
-  ('c09', 'c09-03', 'روشنایی محوطه'),
-  ('c09', 'c09-04', 'پروژکتور'),
-  ('c09', 'c09-05', 'چراغ اضطراری'),
-  ('c09', 'c09-06', 'سیستم کنترل روشنایی'),
-  ('c09', 'c09-07', 'سنسورها'),
-  ('c09', 'c09-08', 'تجهیزات نورپردازی نما و معماری'),
-  -- c10
-  ('c10', 'c10-01', 'سیستم اعلام حریق'),
-  ('c10', 'c10-02', 'سیستم اطفای حریق'),
-  ('c10', 'c10-03', 'اسپرینکلر'),
-  ('c10', 'c10-04', 'پمپ آتش‌نشانی'),
-  ('c10', 'c10-05', 'مخزن آتش‌نشانی'),
-  ('c10', 'c10-06', 'جعبه آتش‌نشانی'),
-  ('c10', 'c10-07', 'کپسول'),
-  ('c10', 'c10-08', 'سیستم‌های گازرسانی و اعلام نشت'),
-  ('c10', 'c10-09', 'تجهیزات ایمنی کارگاه'),
-  ('c10', 'c10-10', 'PPE'),
-  -- c11
-  ('c11', 'c11-01', 'پنل خورشیدی'),
-  ('c11', 'c11-02', 'اینورتر'),
-  ('c11', 'c11-03', 'باتری ذخیره انرژی'),
-  ('c11', 'c11-04', 'شارژر خودرو برقی'),
-  ('c11', 'c11-05', 'سیستم‌های مدیریت انرژی'),
-  ('c11', 'c11-06', 'تجهیزات نیروگاه خورشیدی'),
-  ('c11', 'c11-07', 'UPS و سیستم‌های ذخیره‌سازی انرژی'),
-  -- c12
-  ('c12', 'c12-01', 'ماشین‌آلات ساختمانی'),
-  ('c12', 'c12-02', 'بیل مکانیکی'),
-  ('c12', 'c12-03', 'لودر'),
-  ('c12', 'c12-04', 'جرثقیل'),
-  ('c12', 'c12-05', 'لیفتراک'),
-  ('c12', 'c12-06', 'کمپرسور'),
-  ('c12', 'c12-07', 'ابزار برقی'),
-  ('c12', 'c12-08', 'ابزار دستی'),
-  ('c12', 'c12-09', 'دستگاه جوش'),
-  ('c12', 'c12-10', 'ژنراتور'),
-  ('c12', 'c12-11', 'داربست'),
-  ('c12', 'c12-12', 'قالب‌بندی'),
-  ('c12', 'c12-13', 'تجهیزات بتن‌ریزی'),
-  -- c13
-  ('c13', 'c13-01', 'آسانسور مسافری'),
-  ('c13', 'c13-02', 'باربر'),
-  ('c13', 'c13-03', 'بیمارستانی'),
-  ('c13', 'c13-04', 'خودروبر'),
-  ('c13', 'c13-05', 'پله‌برقی'),
-  ('c13', 'c13-06', 'پیاده‌رو متحرک'),
-  ('c13', 'c13-07', 'موتور و گیربکس'),
-  ('c13', 'c13-08', 'تابلو فرمان'),
-  ('c13', 'c13-09', 'کابین و درب آسانسور'),
-  -- c14
-  ('c14', 'c14-01', 'BMS'),
-  ('c14', 'c14-02', 'کنترل HVAC'),
-  ('c14', 'c14-03', 'کنترل روشنایی'),
-  ('c14', 'c14-04', 'سیستم مدیریت انرژی'),
-  ('c14', 'c14-05', 'سنسورها'),
-  ('c14', 'c14-06', 'کنترل دسترسی'),
-  ('c14', 'c14-07', 'اتوماسیون ساختمان'),
-  ('c14', 'c14-08', 'تجهیزات IoT'),
-  -- c15
-  ('c15', 'c15-01', 'دوربین مداربسته'),
-  ('c15', 'c15-02', 'DVR/NVR'),
-  ('c15', 'c15-03', 'کنترل تردد'),
-  ('c15', 'c15-04', 'اکسس کنترل'),
-  ('c15', 'c15-05', 'سیستم ضدسرقت'),
-  ('c15', 'c15-06', 'گیت'),
-  ('c15', 'c15-07', 'آیفون تصویری'),
-  ('c15', 'c15-08', 'سیستم مدیریت پارکینگ'),
-  ('c15', 'c15-09', 'تجهیزات حفاظتی'),
-  -- c16
-  ('c16', 'c16-01', 'کابل شبکه'),
-  ('c16', 'c16-02', 'فیبر نوری'),
-  ('c16', 'c16-03', 'رک'),
-  ('c16', 'c16-04', 'سوئیچ'),
-  ('c16', 'c16-05', 'روتر'),
-  ('c16', 'c16-06', 'پچ‌پنل'),
-  ('c16', 'c16-07', 'تجهیزات مخابراتی'),
-  ('c16', 'c16-08', 'سیستم Wi-Fi'),
-  ('c16', 'c16-09', 'تلفن تحت شبکه'),
-  ('c16', 'c16-10', 'تجهیزات دیتاسنتر'),
-  -- c17
-  ('c17', 'c17-01', 'تجهیزات آشپزخانه صنعتی'),
-  ('c17', 'c17-02', 'اجاق'),
-  ('c17', 'c17-03', 'فر'),
-  ('c17', 'c17-04', 'هود'),
-  ('c17', 'c17-05', 'سردخانه'),
-  ('c17', 'c17-06', 'یخچال صنعتی'),
-  ('c17', 'c17-07', 'ماشین ظرفشویی'),
-  ('c17', 'c17-08', 'تجهیزات رستوران'),
-  ('c17', 'c17-09', 'تجهیزات لاندری'),
-  -- c18
-  ('c18', 'c18-01', 'چینی بهداشتی'),
-  ('c18', 'c18-02', 'روشویی'),
-  ('c18', 'c18-03', 'توالت'),
-  ('c18', 'c18-04', 'شیرآلات بهداشتی'),
-  ('c18', 'c18-05', 'کابین دوش'),
-  ('c18', 'c18-06', 'اکسسوری سرویس'),
-  ('c18', 'c18-07', 'تجهیزات حمام'),
-  ('c18', 'c18-08', 'سیستم‌های بهداشتی خاص'),
-  -- c19
-  ('c19', 'c19-01', 'مبلمان اداری'),
-  ('c19', 'c19-02', 'مبلمان هتل'),
-  ('c19', 'c19-03', 'مبلمان منزل'),
-  ('c19', 'c19-04', 'کابینت'),
-  ('c19', 'c19-05', 'کمد'),
-  ('c19', 'c19-06', 'میز و صندلی'),
-  ('c19', 'c19-07', 'پارتیشن'),
-  ('c19', 'c19-08', 'پرده'),
-  ('c19', 'c19-09', 'تجهیزات دکوراسیون داخلی'),
-  ('c19', 'c19-10', 'اکسسوری'),
-  -- c20
-  ('c20', 'c20-01', 'تخت بیمارستانی'),
-  ('c20', 'c20-02', 'تجهیزات اتاق عمل'),
-  ('c20', 'c20-03', 'تجهیزات ICU/CCU'),
-  ('c20', 'c20-04', 'تجهیزات استریل'),
-  ('c20', 'c20-05', 'تجهیزات آزمایشگاهی'),
-  ('c20', 'c20-06', 'تجهیزات پزشکی مصرفی'),
-  ('c20', 'c20-07', 'سیستم‌های گازهای طبی'),
-  -- c21
-  ('c21', 'c21-01', 'تجهیزات هتلی'),
-  ('c21', 'c21-02', 'تجهیزات فروشگاهی'),
-  ('c21', 'c21-03', 'تجهیزات اداری'),
-  ('c21', 'c21-04', 'کانتر'),
-  ('c21', 'c21-05', 'صندوق'),
-  ('c21', 'c21-06', 'تجهیزات نمایشگاهی'),
-  ('c21', 'c21-07', 'تجهیزات سالن کنفرانس'),
-  ('c21', 'c21-08', 'AV'),
-  -- c22
-  ('c22', 'c22-01', 'سیستم آبیاری'),
-  ('c22', 'c22-02', 'پمپ و تجهیزات آبیاری'),
-  ('c22', 'c22-03', 'چمن'),
-  ('c22', 'c22-04', 'گیاهان'),
-  ('c22', 'c22-05', 'خاک و کود'),
-  ('c22', 'c22-06', 'مبلمان شهری'),
-  ('c22', 'c22-07', 'کف‌سازی محوطه'),
-  ('c22', 'c22-08', 'آب‌نما'),
-  ('c22', 'c22-09', 'تجهیزات پارک و فضای سبز'),
-  -- c23
-  ('c23', 'c23-01', 'آسفالت'),
-  ('c23', 'c23-02', 'قیر'),
-  ('c23', 'c23-03', 'مصالح زیرسازی'),
-  ('c23', 'c23-04', 'ژئوتکستایل'),
-  ('c23', 'c23-05', 'ژئوگرید'),
-  ('c23', 'c23-06', 'جدول'),
-  ('c23', 'c23-07', 'نیوجرسی'),
-  ('c23', 'c23-08', 'علائم ترافیکی'),
-  ('c23', 'c23-09', 'تجهیزات راه‌سازی'),
-  -- c24
-  ('c24', 'c24-01', 'مخازن سوخت'),
-  ('c24', 'c24-02', 'پمپ‌های سوخت'),
-  ('c24', 'c24-03', 'تجهیزات گازرسانی'),
-  ('c24', 'c24-04', 'رگولاتور'),
-  ('c24', 'c24-05', 'شیرآلات گاز'),
-  ('c24', 'c24-06', 'سیستم تشخیص نشت گاز'),
-  ('c24', 'c24-07', 'تجهیزات جایگاه سوخت'),
-  -- c25
-  ('c25', 'c25-01', 'چسب‌ها'),
-  ('c25', 'c25-02', 'سیلانت‌ها'),
-  ('c25', 'c25-03', 'رزین'),
-  ('c25', 'c25-04', 'اپوکسی'),
-  ('c25', 'c25-05', 'افزودنی بتن'),
-  ('c25', 'c25-06', 'مواد آب‌بندی'),
-  ('c25', 'c25-07', 'مواد ضدخوردگی'),
-  ('c25', 'c25-08', 'رنگ صنعتی'),
-  ('c25', 'c25-09', 'حلال‌ها'),
-  ('c25', 'c25-10', 'مواد شیمیایی تأسیسات'),
-  -- c26
-  ('c26', 'c26-01', 'تجهیزات آزمایش بتن'),
-  ('c26', 'c26-02', 'خاک'),
-  ('c26', 'c26-03', 'آسفالت'),
-  ('c26', 'c26-04', 'مصالح'),
-  ('c26', 'c26-05', 'تجهیزات اندازه‌گیری'),
-  ('c26', 'c26-06', 'ابزار دقیق'),
-  ('c26', 'c26-07', 'تجهیزات تست جوش و NDT'),
-  -- c27
-  ('c27', 'c27-01', 'سنسور'),
-  ('c27', 'c27-02', 'ترانسمیتر'),
-  ('c27', 'c27-03', 'PLC'),
-  ('c27', 'c27-04', 'HMI'),
-  ('c27', 'c27-05', 'کنترلر'),
-  ('c27', 'c27-06', 'تجهیزات اندازه‌گیری فشار/دما/دبی/سطح'),
-  ('c27', 'c27-07', 'ولوهای کنترلی'),
-  ('c27', 'c27-08', 'تجهیزات اتوماسیون'),
-  -- c28
-  ('c28', 'c28-01', 'پمپ‌های صنعتی'),
-  ('c28', 'c28-02', 'کمپرسور'),
-  ('c28', 'c28-03', 'مخازن تحت فشار'),
-  ('c28', 'c28-04', 'مبدل حرارتی'),
-  ('c28', 'c28-05', 'فیلترها'),
-  ('c28', 'c28-06', 'تجهیزات فرآیندی'),
-  ('c28', 'c28-07', 'تجهیزات دوار'),
-  ('c28', 'c28-08', 'شیرآلات صنعتی'),
-  -- c29
-  ('c29', 'c29-01', 'RO'),
-  ('c29', 'c29-02', 'UF'),
-  ('c29', 'c29-03', 'فیلتر شنی'),
-  ('c29', 'c29-04', 'سختی‌گیر'),
-  ('c29', 'c29-05', 'سیستم کلرزنی'),
-  ('c29', 'c29-06', 'پکیج تصفیه فاضلاب'),
-  ('c29', 'c29-07', 'تجهیزات لجن'),
-  ('c29', 'c29-08', 'پمپ‌های تخصصی'),
-  -- c30
-  ('c30', 'c30-01', 'ولو'),
-  ('c30', 'c30-02', 'فلنج'),
-  ('c30', 'c30-03', 'اتصالات'),
-  ('c30', 'c30-04', 'لوله‌های صنعتی'),
-  ('c30', 'c30-05', 'تجهیزات ابزار دقیق'),
-  ('c30', 'c30-06', 'تجهیزات مکانیکی'),
-  ('c30', 'c30-07', 'تجهیزات ایمنی و اقلام تخصصی پروژه‌های نفت و گاز'),
-  -- c31
-  ('c31', 'c31-01', 'رنگ‌های اپوکسی'),
-  ('c31', 'c31-02', 'پلی‌یورتان'),
-  ('c31', 'c31-03', 'ضدزنگ'),
-  ('c31', 'c31-04', 'پوشش خطوط لوله'),
-  ('c31', 'c31-05', 'پوشش مخازن'),
-  ('c31', 'c31-06', 'سندبلاست'),
-  ('c31', 'c31-07', 'عایق‌کاری صنعتی'),
-  -- c32
-  ('c32', 'c32-01', 'پالت'),
-  ('c32', 'c32-02', 'قفسه‌بندی'),
-  ('c32', 'c32-03', 'تجهیزات انبار'),
-  ('c32', 'c32-04', 'لیفتراک'),
-  ('c32', 'c32-05', 'بسته‌بندی صنعتی'),
-  ('c32', 'c32-06', 'تجهیزات جابه‌جایی و حمل کالا'),
-  -- c33
-  ('c33', 'c33-01', 'پیچ و مهره'),
-  ('c33', 'c33-02', 'ابزارآلات'),
-  ('c33', 'c33-03', 'مواد مصرفی جوشکاری'),
-  ('c33', 'c33-04', 'صفحه برش'),
-  ('c33', 'c33-05', 'مته'),
-  ('c33', 'c33-06', 'تیغ'),
-  ('c33', 'c33-07', 'دستکش'),
-  ('c33', 'c33-08', 'کفش ایمنی'),
-  ('c33', 'c33-09', 'لباس کار'),
-  ('c33', 'c33-10', 'تجهیزات حفاظت فردی'),
-  -- c34
-  ('c34', 'c34-01', 'طراحی معماری'),
-  ('c34', 'c34-02', 'سازه'),
-  ('c34', 'c34-03', 'برق'),
-  ('c34', 'c34-04', 'مکانیک'),
-  ('c34', 'c34-05', 'تأسیسات'),
-  ('c34', 'c34-06', 'BIM'),
-  ('c34', 'c34-07', 'نقشه‌برداری'),
-  ('c34', 'c34-08', 'ژئوتکنیک'),
-  ('c34', 'c34-09', 'مطالعات خاک'),
-  ('c34', 'c34-10', 'طراحی صنعتی'),
-  ('c34', 'c34-11', 'مشاوره مهندسی'),
-  -- c35
-  ('c35', 'c35-01', 'پیمانکار ساختمانی'),
-  ('c35', 'c35-02', 'سازه فلزی'),
-  ('c35', 'c35-03', 'تأسیسات مکانیکی'),
-  ('c35', 'c35-04', 'برق'),
-  ('c35', 'c35-05', 'HVAC'),
-  ('c35', 'c35-06', 'آتش‌نشانی'),
-  ('c35', 'c35-07', 'نما'),
-  ('c35', 'c35-08', 'دکوراسیون'),
-  ('c35', 'c35-09', 'محوطه‌سازی'),
-  ('c35', 'c35-10', 'نصب و راه‌اندازی'),
-  -- c36
-  ('c36', 'c36-01', 'بازرسی فنی'),
-  ('c36', 'c36-02', 'QC/QA'),
-  ('c36', 'c36-03', 'تست جوش'),
-  ('c36', 'c36-04', 'NDT'),
-  ('c36', 'c36-05', 'تست تجهیزات'),
-  ('c36', 'c36-06', 'بازرسی کالا'),
-  ('c36', 'c36-07', 'کالیبراسیون'),
-  ('c36', 'c36-08', 'صدور گواهی و تأییدیه‌های فنی'),
-  -- c37
-  ('c37', 'c37-01', 'حمل داخلی'),
-  ('c37', 'c37-02', 'حمل بین‌المللی'),
-  ('c37', 'c37-03', 'حمل سنگین'),
-  ('c37', 'c37-04', 'ترخیص کالا'),
-  ('c37', 'c37-05', 'فورواردر'),
-  ('c37', 'c37-06', 'انبارداری'),
-  ('c37', 'c37-07', 'بسته‌بندی و لجستیک پروژه'),
-  -- c38
-  ('c38', 'c38-01', 'اجاره جرثقیل'),
-  ('c38', 'c38-02', 'لیفتراک'),
-  ('c38', 'c38-03', 'ماشین‌آلات عمرانی'),
-  ('c38', 'c38-04', 'داربست'),
-  ('c38', 'c38-05', 'قالب'),
-  ('c38', 'c38-06', 'تجهیزات برقی و ژنراتور'),
-  -- c39
-  ('c39', 'c39-01', 'تعمیر و نگهداری تأسیسات'),
-  ('c39', 'c39-02', 'PM/CM'),
-  ('c39', 'c39-03', 'نگهداری HVAC'),
-  ('c39', 'c39-04', 'برق'),
-  ('c39', 'c39-05', 'آسانسور'),
-  ('c39', 'c39-06', 'آتش‌نشانی'),
-  ('c39', 'c39-07', 'BMS'),
-  ('c39', 'c39-08', 'تجهیزات صنعتی'),
-  -- c40
-  ('c40', 'c40-01', 'تأمین کالا'),
-  ('c40', 'c40-02', 'سورسینگ'),
-  ('c40', 'c40-03', 'مهندسی خرید'),
-  ('c40', 'c40-04', 'استعلام و مقایسه فنی/مالی'),
-  ('c40', 'c40-05', 'مدیریت خرید'),
-  ('c40', 'c40-06', 'تأمین داخلی و خارجی'),
-  ('c40', 'c40-07', 'مدیریت زنجیره تأمین')
-) as v(parent_slug, slug, name)
-join categories p on p.slug = v.parent_slug;
+insert into categories (name, slug, name_en, parent_id) select 'سیمان', 'c01-01', 'Cement', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'آهک', 'c01-02', 'Lime', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'گچ', 'c01-03', 'Gypsum / Plaster', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'ملات', 'c01-04', 'Mortar', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'بتن آماده', 'c01-05', 'Ready-Mix Concrete', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'میلگرد', 'c01-06', 'Rebar', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'آجر', 'c01-07', 'Brick', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'بلوک', 'c01-08', 'Masonry Block', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'تیرچه', 'c01-09', 'Ribbed Slab Joist', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'یونولیت', 'c01-10', 'Polystyrene Slab Infill', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'افزودنی‌های بتن', 'c01-11', 'Concrete Admixtures', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'مواد شیمیایی بتن', 'c01-12', 'Concrete Chemicals', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'قطعات بتنی پیش‌ساخته', 'c01-13', 'Precast Concrete Elements', id from categories where slug = 'c01';
+insert into categories (name, slug, name_en, parent_id) select 'پروفیل فلزی', 'c02-01', 'Steel Profiles (Box / Hollow Sections)', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'ورق فولادی', 'c02-02', 'Steel Sheet / Plate', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'تیرآهن', 'c02-03', 'I-Beam', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'نبشی', 'c02-04', 'Steel Angle', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'ناودانی', 'c02-05', 'Channel Section', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'آلیاژهای سازه‌ای', 'c02-06', 'Structural Alloys', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'استنلس‌استیل', 'c02-07', 'Stainless Steel', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'آلومینیوم', 'c02-08', 'Aluminum', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'مس', 'c02-09', 'Copper', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'اتصالات فلزی', 'c02-10', 'Metal Fittings / Connectors', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'پیچ و مهره', 'c02-11', 'Structural Bolts and Nuts', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'سازه‌های فلزی', 'c02-12', 'Steel Structures', id from categories where slug = 'c02';
+insert into categories (name, slug, name_en, parent_id) select 'عایق حرارتی', 'c03-01', 'Thermal Insulation', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'عایق رطوبتی', 'c03-02', 'Waterproofing', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'عایق صوتی', 'c03-03', 'Acoustic Insulation', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'ایزوگام', 'c03-04', 'Bituminous Waterproofing Membrane (Isogam)', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'قیر', 'c03-05', 'Bitumen', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'XPS', 'c03-06', 'XPS', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'EPS', 'c03-07', 'EPS', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'پشم سنگ', 'c03-08', 'Rock Wool', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'پشم شیشه', 'c03-09', 'Glass Wool', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'عایق الاستومری', 'c03-10', 'Elastomeric Insulation', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'مواد آب‌بندی و درزگیر', 'c03-11', 'Sealants and Waterproofing Materials', id from categories where slug = 'c03';
+insert into categories (name, slug, name_en, parent_id) select 'UPVC', 'c04-01', 'UPVC Windows and Doors', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'آلومینیوم', 'c04-02', 'Aluminum Windows and Doors', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'شیشه دوجداره', 'c04-03', 'Double-Glazed Glass', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'شیشه لمینت', 'c04-04', 'Laminated Glass', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'شیشه سکوریت', 'c04-05', 'Tempered Glass', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'درب ضدحریق', 'c04-06', 'Fire-Rated Door', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'درب ضدسرقت', 'c04-07', 'Security Door', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'درب اتوماتیک', 'c04-08', 'Automatic Door', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'یراق‌آلات', 'c04-09', 'Door and Window Hardware', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'کرکره و سیستم‌های سایه‌بان', 'c04-10', 'Roller Shutters and Shading Systems', id from categories where slug = 'c04';
+insert into categories (name, slug, name_en, parent_id) select 'سنگ نما', 'c05-01', 'Facade Stone', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'سنگ ساختمانی', 'c05-02', 'Building Stone', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'کامپوزیت', 'c05-03', 'Composite Panel (ACP)', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'کرتین‌وال', 'c05-04', 'Curtain Wall', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'سرامیک خشک', 'c05-05', 'Dry Ceramic Cladding', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'رنگ', 'c05-06', 'Paint', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'پوشش‌های ساختمانی', 'c05-07', 'Building Coatings', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'کاشی و سرامیک', 'c05-08', 'Tile and Ceramic', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'کفپوش', 'c05-09', 'Flooring', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'پارکت', 'c05-10', 'Parquet', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'لمینت', 'c05-11', 'Laminate Flooring', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'دیوارپوش', 'c05-12', 'Wall Covering / Wall Panels', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'کاغذ دیواری', 'c05-13', 'Wallpaper', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'مصالح دکوراتیو', 'c05-14', 'Decorative Materials', id from categories where slug = 'c05';
+insert into categories (name, slug, name_en, parent_id) select 'چیلر', 'c06-01', 'Chiller', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'مینی‌چیلر', 'c06-02', 'Mini Chiller', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'پکیج', 'c06-03', 'Wall-Hung Heating Package (Combi Boiler)', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'بویلر', 'c06-04', 'Boiler', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'هواساز', 'c06-05', 'Air Handling Unit (AHU)', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'فن‌کویل', 'c06-06', 'Fan Coil Unit', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'VRF', 'c06-07', 'VRF', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'اسپلیت', 'c06-08', 'Split Air Conditioner', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'کولر آبی', 'c06-09', 'Evaporative Cooler', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'برج خنک‌کن', 'c06-10', 'Cooling Tower', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'فن و اگزاست', 'c06-11', 'Fans and Exhaust', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'پمپ', 'c06-12', 'Pump', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات موتورخانه', 'c06-13', 'Mechanical Room Equipment', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'کانال و متعلقات', 'c06-14', 'Ducts and Accessories', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'شیرآلات کنترلی', 'c06-15', 'HVAC Control Valves', id from categories where slug = 'c06';
+insert into categories (name, slug, name_en, parent_id) select 'لوله آب', 'c07-01', 'Water Pipe', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'لوله فاضلاب', 'c07-02', 'Sewage Pipe', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'لوله‌های فولادی و پلی‌اتیلن', 'c07-03', 'Steel and Polyethylene Pipes', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'PVC/PPR', 'c07-04', 'PVC/PPR', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'اتصالات', 'c07-05', 'Plumbing Pipe Fittings', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'شیرآلات', 'c07-06', 'Plumbing Valves', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'بوسترپمپ', 'c07-07', 'Booster Pump', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'مخازن', 'c07-08', 'Water Storage Tanks', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'تصفیه آب', 'c07-09', 'Water Treatment', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'تصفیه فاضلاب', 'c07-10', 'Wastewater Treatment', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'سپتیک', 'c07-11', 'Septic Tank', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات پمپاژ', 'c07-12', 'Pumping Equipment', id from categories where slug = 'c07';
+insert into categories (name, slug, name_en, parent_id) select 'کابل', 'c08-01', 'Cable', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'سیم', 'c08-02', 'Wire', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'تابلو برق', 'c08-03', 'Electrical Panel', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'کلید و پریز', 'c08-04', 'Switches and Sockets', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات فشار ضعیف و متوسط', 'c08-05', 'Low and Medium Voltage Equipment', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'ترانسفورماتور', 'c08-06', 'Transformer', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'دیزل‌ژنراتور', 'c08-07', 'Diesel Generator', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'UPS', 'c08-08', 'UPS', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'باتری', 'c08-09', 'Battery', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'کابل‌تری', 'c08-10', 'Cable Ladder', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'سینی کابل', 'c08-11', 'Cable Tray', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'باسداکت', 'c08-12', 'Busduct (Busway)', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات ارت و حفاظت', 'c08-13', 'Earthing and Protection Equipment', id from categories where slug = 'c08';
+insert into categories (name, slug, name_en, parent_id) select 'چراغ‌های داخلی', 'c09-01', 'Indoor Luminaires', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'چراغ‌های صنعتی', 'c09-02', 'Industrial Luminaires', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'روشنایی محوطه', 'c09-03', 'Outdoor Lighting', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'پروژکتور', 'c09-04', 'Floodlight', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'چراغ اضطراری', 'c09-05', 'Emergency Light', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم کنترل روشنایی', 'c09-06', 'Lighting Control System', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'سنسورها', 'c09-07', 'Lighting Sensors (Occupancy / Daylight)', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات نورپردازی نما و معماری', 'c09-08', 'Facade and Architectural Lighting Equipment', id from categories where slug = 'c09';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم اعلام حریق', 'c10-01', 'Fire Alarm System', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم اطفای حریق', 'c10-02', 'Fire Suppression System', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'اسپرینکلر', 'c10-03', 'Sprinkler', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'پمپ آتش‌نشانی', 'c10-04', 'Fire Pump', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'مخزن آتش‌نشانی', 'c10-05', 'Fire Water Tank', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'جعبه آتش‌نشانی', 'c10-06', 'Fire Hose Cabinet', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'کپسول', 'c10-07', 'Fire Extinguisher', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم‌های گازرسانی و اعلام نشت', 'c10-08', 'Gas Supply and Leak Detection Systems', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات ایمنی کارگاه', 'c10-09', 'Site Safety Equipment', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'PPE', 'c10-10', 'PPE', id from categories where slug = 'c10';
+insert into categories (name, slug, name_en, parent_id) select 'پنل خورشیدی', 'c11-01', 'Solar Panel', id from categories where slug = 'c11';
+insert into categories (name, slug, name_en, parent_id) select 'اینورتر', 'c11-02', 'Inverter', id from categories where slug = 'c11';
+insert into categories (name, slug, name_en, parent_id) select 'باتری ذخیره انرژی', 'c11-03', 'Energy Storage Battery', id from categories where slug = 'c11';
+insert into categories (name, slug, name_en, parent_id) select 'شارژر خودرو برقی', 'c11-04', 'EV Charger', id from categories where slug = 'c11';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم‌های مدیریت انرژی', 'c11-05', 'Energy Management Systems', id from categories where slug = 'c11';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات نیروگاه خورشیدی', 'c11-06', 'Solar Power Plant Equipment', id from categories where slug = 'c11';
+insert into categories (name, slug, name_en, parent_id) select 'UPS و سیستم‌های ذخیره‌سازی انرژی', 'c11-07', 'UPS and Energy Storage Systems', id from categories where slug = 'c11';
+insert into categories (name, slug, name_en, parent_id) select 'ماشین‌آلات ساختمانی', 'c12-01', 'Construction Machinery', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'بیل مکانیکی', 'c12-02', 'Excavator', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'لودر', 'c12-03', 'Loader', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'جرثقیل', 'c12-04', 'Crane', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'لیفتراک', 'c12-05', 'Forklift', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'کمپرسور', 'c12-06', 'Air Compressor', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'ابزار برقی', 'c12-07', 'Power Tools', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'ابزار دستی', 'c12-08', 'Hand Tools', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'دستگاه جوش', 'c12-09', 'Welding Machine', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'ژنراتور', 'c12-10', 'Generator', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'داربست', 'c12-11', 'Scaffolding', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'قالب‌بندی', 'c12-12', 'Formwork', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات بتن‌ریزی', 'c12-13', 'Concrete Pouring Equipment', id from categories where slug = 'c12';
+insert into categories (name, slug, name_en, parent_id) select 'آسانسور مسافری', 'c13-01', 'Passenger Elevator', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'باربر', 'c13-02', 'Freight Elevator', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'بیمارستانی', 'c13-03', 'Hospital Elevator', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'خودروبر', 'c13-04', 'Car Elevator', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'پله‌برقی', 'c13-05', 'Escalator', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'پیاده‌رو متحرک', 'c13-06', 'Moving Walkway', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'موتور و گیربکس', 'c13-07', 'Elevator Motor and Gearbox', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'تابلو فرمان', 'c13-08', 'Elevator Control Panel', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'کابین و درب آسانسور', 'c13-09', 'Elevator Cabin and Doors', id from categories where slug = 'c13';
+insert into categories (name, slug, name_en, parent_id) select 'BMS', 'c14-01', 'BMS', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'کنترل HVAC', 'c14-02', 'HVAC Control', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'کنترل روشنایی', 'c14-03', 'Lighting Control', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم مدیریت انرژی', 'c14-04', 'Energy Management System', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'سنسورها', 'c14-05', 'Building Automation Sensors', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'کنترل دسترسی', 'c14-06', 'Access Control', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'اتوماسیون ساختمان', 'c14-07', 'Building Automation', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات IoT', 'c14-08', 'IoT Devices', id from categories where slug = 'c14';
+insert into categories (name, slug, name_en, parent_id) select 'دوربین مداربسته', 'c15-01', 'CCTV Camera', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'DVR/NVR', 'c15-02', 'DVR/NVR', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'کنترل تردد', 'c15-03', 'Entry/Exit Control', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'اکسس کنترل', 'c15-04', 'Access Control', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم ضدسرقت', 'c15-05', 'Anti-Theft / Intrusion System', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'گیت', 'c15-06', 'Gate / Turnstile', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'آیفون تصویری', 'c15-07', 'Video Intercom', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم مدیریت پارکینگ', 'c15-08', 'Parking Management System', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات حفاظتی', 'c15-09', 'Protective Equipment', id from categories where slug = 'c15';
+insert into categories (name, slug, name_en, parent_id) select 'کابل شبکه', 'c16-01', 'Network Cable', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'فیبر نوری', 'c16-02', 'Fiber Optic', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'رک', 'c16-03', 'Server Rack', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'سوئیچ', 'c16-04', 'Network Switch', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'روتر', 'c16-05', 'Router', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'پچ‌پنل', 'c16-06', 'Patch Panel', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات مخابراتی', 'c16-07', 'Telecom Equipment', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم Wi-Fi', 'c16-08', 'Wi-Fi System', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'تلفن تحت شبکه', 'c16-09', 'VoIP Phone', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات دیتاسنتر', 'c16-10', 'Data Center Equipment', id from categories where slug = 'c16';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات آشپزخانه صنعتی', 'c17-01', 'Industrial Kitchen Equipment', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'اجاق', 'c17-02', 'Stove / Cooktop', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'فر', 'c17-03', 'Oven', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'هود', 'c17-04', 'Kitchen Exhaust Hood', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'سردخانه', 'c17-05', 'Cold Storage', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'یخچال صنعتی', 'c17-06', 'Industrial Refrigerator', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'ماشین ظرفشویی', 'c17-07', 'Dishwasher', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات رستوران', 'c17-08', 'Restaurant Equipment', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات لاندری', 'c17-09', 'Laundry Equipment', id from categories where slug = 'c17';
+insert into categories (name, slug, name_en, parent_id) select 'چینی بهداشتی', 'c18-01', 'Sanitary Ware (Ceramic)', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'روشویی', 'c18-02', 'Washbasin', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'توالت', 'c18-03', 'Toilet', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'شیرآلات بهداشتی', 'c18-04', 'Bathroom Faucets and Taps', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'کابین دوش', 'c18-05', 'Shower Cabin', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'اکسسوری سرویس', 'c18-06', 'Bathroom Accessories', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات حمام', 'c18-07', 'Bath Equipment', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم‌های بهداشتی خاص', 'c18-08', 'Specialized Sanitary Systems', id from categories where slug = 'c18';
+insert into categories (name, slug, name_en, parent_id) select 'مبلمان اداری', 'c19-01', 'Office Furniture', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'مبلمان هتل', 'c19-02', 'Hotel Furniture', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'مبلمان منزل', 'c19-03', 'Home Furniture', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'کابینت', 'c19-04', 'Kitchen Cabinets', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'کمد', 'c19-05', 'Wardrobe', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'میز و صندلی', 'c19-06', 'Tables and Chairs', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'پارتیشن', 'c19-07', 'Partition', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'پرده', 'c19-08', 'Curtains', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات دکوراسیون داخلی', 'c19-09', 'Interior Decoration Equipment', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'اکسسوری', 'c19-10', 'Interior Accessories', id from categories where slug = 'c19';
+insert into categories (name, slug, name_en, parent_id) select 'تخت بیمارستانی', 'c20-01', 'Hospital Bed', id from categories where slug = 'c20';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات اتاق عمل', 'c20-02', 'Operating Room Equipment', id from categories where slug = 'c20';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات ICU/CCU', 'c20-03', 'ICU/CCU Equipment', id from categories where slug = 'c20';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات استریل', 'c20-04', 'Sterilization Equipment', id from categories where slug = 'c20';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات آزمایشگاهی', 'c20-05', 'Laboratory Equipment', id from categories where slug = 'c20';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات پزشکی مصرفی', 'c20-06', 'Medical Consumables', id from categories where slug = 'c20';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم‌های گازهای طبی', 'c20-07', 'Medical Gas Systems', id from categories where slug = 'c20';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات هتلی', 'c21-01', 'Hotel Equipment', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات فروشگاهی', 'c21-02', 'Retail Store Equipment', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات اداری', 'c21-03', 'Office Equipment', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'کانتر', 'c21-04', 'Service / Reception Counter', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'صندوق', 'c21-05', 'Cash Register / Checkout', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات نمایشگاهی', 'c21-06', 'Exhibition Equipment', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات سالن کنفرانس', 'c21-07', 'Conference Hall Equipment', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'AV', 'c21-08', 'Audio-Visual (AV)', id from categories where slug = 'c21';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم آبیاری', 'c22-01', 'Irrigation System', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'پمپ و تجهیزات آبیاری', 'c22-02', 'Irrigation Pumps and Equipment', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'چمن', 'c22-03', 'Lawn / Turf', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'گیاهان', 'c22-04', 'Plants', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'خاک و کود', 'c22-05', 'Soil and Fertilizer', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'مبلمان شهری', 'c22-06', 'Street Furniture', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'کف‌سازی محوطه', 'c22-07', 'Outdoor Paving', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'آب‌نما', 'c22-08', 'Water Feature (Fountain)', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات پارک و فضای سبز', 'c22-09', 'Park and Green Space Equipment', id from categories where slug = 'c22';
+insert into categories (name, slug, name_en, parent_id) select 'آسفالت', 'c23-01', 'Asphalt', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'قیر', 'c23-02', 'Bitumen', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'مصالح زیرسازی', 'c23-03', 'Subgrade Materials', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'ژئوتکستایل', 'c23-04', 'Geotextile', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'ژئوگرید', 'c23-05', 'Geogrid', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'جدول', 'c23-06', 'Curb', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'نیوجرسی', 'c23-07', 'Jersey Barrier', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'علائم ترافیکی', 'c23-08', 'Traffic Signs', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات راه‌سازی', 'c23-09', 'Road Construction Equipment', id from categories where slug = 'c23';
+insert into categories (name, slug, name_en, parent_id) select 'مخازن سوخت', 'c24-01', 'Fuel Tanks', id from categories where slug = 'c24';
+insert into categories (name, slug, name_en, parent_id) select 'پمپ‌های سوخت', 'c24-02', 'Fuel Pumps', id from categories where slug = 'c24';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات گازرسانی', 'c24-03', 'Gas Supply Equipment', id from categories where slug = 'c24';
+insert into categories (name, slug, name_en, parent_id) select 'رگولاتور', 'c24-04', 'Gas Pressure Regulator', id from categories where slug = 'c24';
+insert into categories (name, slug, name_en, parent_id) select 'شیرآلات گاز', 'c24-05', 'Gas Valves', id from categories where slug = 'c24';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم تشخیص نشت گاز', 'c24-06', 'Gas Leak Detection System', id from categories where slug = 'c24';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات جایگاه سوخت', 'c24-07', 'Fuel Station Equipment', id from categories where slug = 'c24';
+insert into categories (name, slug, name_en, parent_id) select 'چسب‌ها', 'c25-01', 'Adhesives', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'سیلانت‌ها', 'c25-02', 'Sealants', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'رزین', 'c25-03', 'Resin', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'اپوکسی', 'c25-04', 'Epoxy', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'افزودنی بتن', 'c25-05', 'Concrete Admixture', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'مواد آب‌بندی', 'c25-06', 'Waterproofing Materials', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'مواد ضدخوردگی', 'c25-07', 'Anti-Corrosion Materials', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'رنگ صنعتی', 'c25-08', 'Industrial Paint', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'حلال‌ها', 'c25-09', 'Solvents', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'مواد شیمیایی تأسیسات', 'c25-10', 'Building Services Chemicals', id from categories where slug = 'c25';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات آزمایش بتن', 'c26-01', 'Concrete Testing Equipment', id from categories where slug = 'c26';
+insert into categories (name, slug, name_en, parent_id) select 'خاک', 'c26-02', 'Soil Testing Equipment', id from categories where slug = 'c26';
+insert into categories (name, slug, name_en, parent_id) select 'آسفالت', 'c26-03', 'Asphalt Testing Equipment', id from categories where slug = 'c26';
+insert into categories (name, slug, name_en, parent_id) select 'مصالح', 'c26-04', 'Materials Testing Equipment', id from categories where slug = 'c26';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات اندازه‌گیری', 'c26-05', 'Measuring Equipment', id from categories where slug = 'c26';
+insert into categories (name, slug, name_en, parent_id) select 'ابزار دقیق', 'c26-06', 'Instrumentation / Precision Measuring Instruments', id from categories where slug = 'c26';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات تست جوش و NDT', 'c26-07', 'Weld Testing and NDT Equipment', id from categories where slug = 'c26';
+insert into categories (name, slug, name_en, parent_id) select 'سنسور', 'c27-01', 'Sensor', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'ترانسمیتر', 'c27-02', 'Transmitter', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'PLC', 'c27-03', 'PLC', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'HMI', 'c27-04', 'HMI', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'کنترلر', 'c27-05', 'Controller', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات اندازه‌گیری فشار/دما/دبی/سطح', 'c27-06', 'Pressure, Temperature, Flow and Level Instruments', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'ولوهای کنترلی', 'c27-07', 'Control Valves', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات اتوماسیون', 'c27-08', 'Automation Equipment', id from categories where slug = 'c27';
+insert into categories (name, slug, name_en, parent_id) select 'پمپ‌های صنعتی', 'c28-01', 'Industrial Pumps', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'کمپرسور', 'c28-02', 'Industrial Compressor', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'مخازن تحت فشار', 'c28-03', 'Pressure Vessels', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'مبدل حرارتی', 'c28-04', 'Heat Exchanger', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'فیلترها', 'c28-05', 'Industrial Filters', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات فرآیندی', 'c28-06', 'Process Equipment', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات دوار', 'c28-07', 'Rotating Equipment', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'شیرآلات صنعتی', 'c28-08', 'Industrial Valves', id from categories where slug = 'c28';
+insert into categories (name, slug, name_en, parent_id) select 'RO', 'c29-01', 'Reverse Osmosis (RO)', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'UF', 'c29-02', 'Ultrafiltration (UF)', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'فیلتر شنی', 'c29-03', 'Sand Filter', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'سختی‌گیر', 'c29-04', 'Water Softener', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'سیستم کلرزنی', 'c29-05', 'Chlorination System', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'پکیج تصفیه فاضلاب', 'c29-06', 'Packaged Wastewater Treatment Plant', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات لجن', 'c29-07', 'Sludge Handling Equipment', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'پمپ‌های تخصصی', 'c29-08', 'Specialized Pumps', id from categories where slug = 'c29';
+insert into categories (name, slug, name_en, parent_id) select 'ولو', 'c30-01', 'Oil and Gas Valve', id from categories where slug = 'c30';
+insert into categories (name, slug, name_en, parent_id) select 'فلنج', 'c30-02', 'Flange', id from categories where slug = 'c30';
+insert into categories (name, slug, name_en, parent_id) select 'اتصالات', 'c30-03', 'Industrial Pipe Fittings', id from categories where slug = 'c30';
+insert into categories (name, slug, name_en, parent_id) select 'لوله‌های صنعتی', 'c30-04', 'Industrial Pipes', id from categories where slug = 'c30';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات ابزار دقیق', 'c30-05', 'Instrumentation Equipment', id from categories where slug = 'c30';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات مکانیکی', 'c30-06', 'Mechanical Equipment', id from categories where slug = 'c30';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات ایمنی و اقلام تخصصی پروژه‌های نفت و گاز', 'c30-07', 'Safety Equipment and Specialized Items for Oil and Gas Projects', id from categories where slug = 'c30';
+insert into categories (name, slug, name_en, parent_id) select 'رنگ‌های اپوکسی', 'c31-01', 'Epoxy Paints', id from categories where slug = 'c31';
+insert into categories (name, slug, name_en, parent_id) select 'پلی‌یورتان', 'c31-02', 'Polyurethane', id from categories where slug = 'c31';
+insert into categories (name, slug, name_en, parent_id) select 'ضدزنگ', 'c31-03', 'Anti-Rust Coatings', id from categories where slug = 'c31';
+insert into categories (name, slug, name_en, parent_id) select 'پوشش خطوط لوله', 'c31-04', 'Pipeline Coating', id from categories where slug = 'c31';
+insert into categories (name, slug, name_en, parent_id) select 'پوشش مخازن', 'c31-05', 'Tank Coating', id from categories where slug = 'c31';
+insert into categories (name, slug, name_en, parent_id) select 'سندبلاست', 'c31-06', 'Sandblasting', id from categories where slug = 'c31';
+insert into categories (name, slug, name_en, parent_id) select 'عایق‌کاری صنعتی', 'c31-07', 'Industrial Insulation Works', id from categories where slug = 'c31';
+insert into categories (name, slug, name_en, parent_id) select 'پالت', 'c32-01', 'Pallet', id from categories where slug = 'c32';
+insert into categories (name, slug, name_en, parent_id) select 'قفسه‌بندی', 'c32-02', 'Shelving / Racking', id from categories where slug = 'c32';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات انبار', 'c32-03', 'Warehouse Equipment', id from categories where slug = 'c32';
+insert into categories (name, slug, name_en, parent_id) select 'لیفتراک', 'c32-04', 'Forklift', id from categories where slug = 'c32';
+insert into categories (name, slug, name_en, parent_id) select 'بسته‌بندی صنعتی', 'c32-05', 'Industrial Packaging', id from categories where slug = 'c32';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات جابه‌جایی و حمل کالا', 'c32-06', 'Material Handling Equipment', id from categories where slug = 'c32';
+insert into categories (name, slug, name_en, parent_id) select 'پیچ و مهره', 'c33-01', 'Bolts and Nuts', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'ابزارآلات', 'c33-02', 'Tools', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'مواد مصرفی جوشکاری', 'c33-03', 'Welding Consumables', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'صفحه برش', 'c33-04', 'Cutting Disc', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'مته', 'c33-05', 'Drill Bit', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'تیغ', 'c33-06', 'Saw / Cutting Blade', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'دستکش', 'c33-07', 'Work Gloves', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'کفش ایمنی', 'c33-08', 'Safety Shoes', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'لباس کار', 'c33-09', 'Workwear', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات حفاظت فردی', 'c33-10', 'Personal Protective Equipment', id from categories where slug = 'c33';
+insert into categories (name, slug, name_en, parent_id) select 'طراحی معماری', 'c34-01', 'Architectural Design', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'سازه', 'c34-02', 'Structural Engineering', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'برق', 'c34-03', 'Electrical Engineering', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'مکانیک', 'c34-04', 'Mechanical Engineering', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'تأسیسات', 'c34-05', 'Building Services (MEP) Engineering', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'BIM', 'c34-06', 'BIM', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'نقشه‌برداری', 'c34-07', 'Surveying', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'ژئوتکنیک', 'c34-08', 'Geotechnical Engineering', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'مطالعات خاک', 'c34-09', 'Soil Studies', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'طراحی صنعتی', 'c34-10', 'Industrial Design', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'مشاوره مهندسی', 'c34-11', 'Engineering Consulting', id from categories where slug = 'c34';
+insert into categories (name, slug, name_en, parent_id) select 'پیمانکار ساختمانی', 'c35-01', 'Building Contractor', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'سازه فلزی', 'c35-02', 'Steel Structure Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'تأسیسات مکانیکی', 'c35-03', 'Mechanical Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'برق', 'c35-04', 'Electrical Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'HVAC', 'c35-05', 'HVAC Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'آتش‌نشانی', 'c35-06', 'Fire Protection Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'نما', 'c35-07', 'Facade Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'دکوراسیون', 'c35-08', 'Interior Fit-Out Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'محوطه‌سازی', 'c35-09', 'Landscaping Works', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'نصب و راه‌اندازی', 'c35-10', 'Installation and Commissioning', id from categories where slug = 'c35';
+insert into categories (name, slug, name_en, parent_id) select 'بازرسی فنی', 'c36-01', 'Technical Inspection', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'QC/QA', 'c36-02', 'QC/QA', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'تست جوش', 'c36-03', 'Weld Testing', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'NDT', 'c36-04', 'NDT (Non-Destructive Testing)', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'تست تجهیزات', 'c36-05', 'Equipment Testing', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'بازرسی کالا', 'c36-06', 'Goods Inspection', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'کالیبراسیون', 'c36-07', 'Calibration', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'صدور گواهی و تأییدیه‌های فنی', 'c36-08', 'Technical Certification and Approvals', id from categories where slug = 'c36';
+insert into categories (name, slug, name_en, parent_id) select 'حمل داخلی', 'c37-01', 'Domestic Transport', id from categories where slug = 'c37';
+insert into categories (name, slug, name_en, parent_id) select 'حمل بین‌المللی', 'c37-02', 'International Transport', id from categories where slug = 'c37';
+insert into categories (name, slug, name_en, parent_id) select 'حمل سنگین', 'c37-03', 'Heavy Haulage', id from categories where slug = 'c37';
+insert into categories (name, slug, name_en, parent_id) select 'ترخیص کالا', 'c37-04', 'Customs Clearance', id from categories where slug = 'c37';
+insert into categories (name, slug, name_en, parent_id) select 'فورواردر', 'c37-05', 'Freight Forwarder', id from categories where slug = 'c37';
+insert into categories (name, slug, name_en, parent_id) select 'انبارداری', 'c37-06', 'Warehousing', id from categories where slug = 'c37';
+insert into categories (name, slug, name_en, parent_id) select 'بسته‌بندی و لجستیک پروژه', 'c37-07', 'Packaging and Project Logistics', id from categories where slug = 'c37';
+insert into categories (name, slug, name_en, parent_id) select 'اجاره جرثقیل', 'c38-01', 'Crane Rental', id from categories where slug = 'c38';
+insert into categories (name, slug, name_en, parent_id) select 'لیفتراک', 'c38-02', 'Forklift Rental', id from categories where slug = 'c38';
+insert into categories (name, slug, name_en, parent_id) select 'ماشین‌آلات عمرانی', 'c38-03', 'Construction Machinery Rental', id from categories where slug = 'c38';
+insert into categories (name, slug, name_en, parent_id) select 'داربست', 'c38-04', 'Scaffolding Rental', id from categories where slug = 'c38';
+insert into categories (name, slug, name_en, parent_id) select 'قالب', 'c38-05', 'Formwork Rental', id from categories where slug = 'c38';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات برقی و ژنراتور', 'c38-06', 'Electrical Equipment and Generator Rental', id from categories where slug = 'c38';
+insert into categories (name, slug, name_en, parent_id) select 'تعمیر و نگهداری تأسیسات', 'c39-01', 'Building Services (MEP) Maintenance', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'PM/CM', 'c39-02', 'Preventive / Corrective Maintenance (PM/CM)', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'نگهداری HVAC', 'c39-03', 'HVAC Maintenance', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'برق', 'c39-04', 'Electrical Maintenance', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'آسانسور', 'c39-05', 'Elevator Maintenance', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'آتش‌نشانی', 'c39-06', 'Fire Protection Maintenance', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'BMS', 'c39-07', 'BMS Maintenance', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'تجهیزات صنعتی', 'c39-08', 'Industrial Equipment Maintenance', id from categories where slug = 'c39';
+insert into categories (name, slug, name_en, parent_id) select 'تأمین کالا', 'c40-01', 'Goods Supply', id from categories where slug = 'c40';
+insert into categories (name, slug, name_en, parent_id) select 'سورسینگ', 'c40-02', 'Sourcing', id from categories where slug = 'c40';
+insert into categories (name, slug, name_en, parent_id) select 'مهندسی خرید', 'c40-03', 'Procurement Engineering', id from categories where slug = 'c40';
+insert into categories (name, slug, name_en, parent_id) select 'استعلام و مقایسه فنی/مالی', 'c40-04', 'Technical / Financial Quotation Comparison (RFQ)', id from categories where slug = 'c40';
+insert into categories (name, slug, name_en, parent_id) select 'مدیریت خرید', 'c40-05', 'Procurement Management', id from categories where slug = 'c40';
+insert into categories (name, slug, name_en, parent_id) select 'تأمین داخلی و خارجی', 'c40-06', 'Domestic and International Sourcing', id from categories where slug = 'c40';
+insert into categories (name, slug, name_en, parent_id) select 'مدیریت زنجیره تأمین', 'c40-07', 'Supply Chain Management', id from categories where slug = 'c40';
