@@ -29,7 +29,12 @@ export function findSimilarBrands(
   const matches = brands.filter((brand) => {
     const faKey = brandSearchKey(brand.name_fa ?? "")
     const enKey = brandSearchKey(brand.name_en ?? "")
-    return faKey.includes(queryKey) || enKey.includes(queryKey)
+    return (
+      faKey.includes(queryKey) ||
+      enKey.includes(queryKey) ||
+      faKey.split(" ").some((word) => word.startsWith(queryKey)) ||
+      enKey.split(" ").some((word) => word.startsWith(queryKey))
+    )
   })
 
   const isPrefixMatch = (brand: Brand) =>

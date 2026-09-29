@@ -48,10 +48,13 @@ export function BrandPicker({ brands, selected, onChange }: BrandPickerProps) {
   )
 
   const similarBrands = useMemo(() => {
-    const matches = [
-      ...findSimilarBrands(newNameFa, brands, 5),
-      ...findSimilarBrands(newNameEn, brands, 5),
-    ]
+    const queries = [newNameFa, newNameEn]
+      .map((value) => normalizeBrandName(value))
+      .filter((value) => value !== "")
+
+    const matches = queries.flatMap((query) =>
+      findSimilarBrands(query, brands, 5),
+    )
 
     const unique = new Map<string, Brand>()
     for (const brand of matches) {
