@@ -184,7 +184,7 @@ export function BrandPicker({ brands, selected, onChange }: BrandPickerProps) {
           </p>
 
           {similarBrands.length > 0 && (
-            <div className="space-y-1">
+            <div className="space-y-1 rounded-md bg-foreground/5 p-2">
               <p className="text-sm font-medium">برندهای مشابه</p>
               <p className="text-sm text-muted-foreground">
                 اگر برند شما در این فهرست است، آن را انتخاب کنید.
