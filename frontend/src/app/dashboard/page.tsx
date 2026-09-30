@@ -1,6 +1,8 @@
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import SignOutButton from './sign-out-button'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -47,6 +49,14 @@ export default async function DashboardPage() {
             <dt className="font-medium text-muted-foreground">دسته‌بندیها</dt>
             <dd>{categoryCount ?? 0}</dd>
           </dl>
+
+          <Button
+            variant="outline"
+            className="mt-4"
+            render={<Link href="/dashboard/suppliers" />}
+          >
+            مشاهده تامین‌کنندگان
+          </Button>
         </CardContent>
       </Card>
     </main>
