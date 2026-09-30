@@ -63,10 +63,10 @@ export default async function DashboardLayout({
                   </Avatar>
                 }
               />
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="w-80">
                 <div className="px-2 py-1.5 text-sm">
-                  <p>{email}</p>
-                  <p className="text-muted-foreground">{role}</p>
+                  <p className="truncate">{email}</p>
+                  <p className="truncate text-muted-foreground">{role}</p>
                 </div>
                 <DropdownMenuSeparator />
                 <SignOutMenuItem />
@@ -74,7 +74,7 @@ export default async function DashboardLayout({
             </DropdownMenu>
           </header>
 
-          <main className="p-6">{children}</main>
+          <main className="p-6 pe-4">{children}</main>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

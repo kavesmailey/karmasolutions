@@ -70,7 +70,7 @@ export default async function SupplierDetailPage({
     .join("، ")
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4 rounded-xl border bg-card p-6">
       <Button variant="outline" render={<Link href="/dashboard/suppliers" />}>
         بازگشت به لیست
       </Button>

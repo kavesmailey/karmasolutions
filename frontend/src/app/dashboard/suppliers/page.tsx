@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { ClickableRow } from "@/components/clickable-row"
 
 const statusLabels: Record<
   string,
@@ -40,20 +41,24 @@ export default async function SuppliersPage() {
     .order("created_at", { ascending: false })
 
   return (
-    <main className="mx-auto max-w-4xl space-y-4 p-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">تامین‌کنندگان</h1>
-        <Button render={<Link href="/dashboard/suppliers/new" />}>
-          افزودن تامین‌کننده جدید
-        </Button>
-      </div>
+    <div className="mx-auto max-w-4xl">
+      <div className="rounded-xl border bg-card p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h1 className="text-2xl font-semibold">تامین‌کنندگان</h1>
+          <Button
+            className="px-6"
+            render={<Link href="/dashboard/suppliers/new" />}
+          >
+            افزودن تامین‌کننده جدید
+          </Button>
+        </div>
 
-      {!suppliers || suppliers.length === 0 ? (
-        <p className="py-12 text-center text-sm text-muted-foreground">
-          هنوز تامین‌کننده‌ای ثبت نشده است.
-        </p>
-      ) : (
-        <Table>
+        {!suppliers || suppliers.length === 0 ? (
+          <p className="py-12 text-center text-sm text-muted-foreground">
+            هنوز تامین‌کننده‌ای ثبت نشده است.
+          </p>
+        ) : (
+          <Table className="w-full">
           <TableHeader>
             <TableRow>
               <TableHead>نام</TableHead>
@@ -81,29 +86,28 @@ export default async function SuppliersPage() {
                 .join("، ")
 
               return (
-                <TableRow key={supplier.id}>
-                  <TableCell>
-                    <Link
-                      href={`/dashboard/suppliers/${supplier.id}`}
-                      className="hover:underline"
-                    >
-                      {supplier.name}
-                    </Link>
-                  </TableCell>
-                  <TableCell>
+                <ClickableRow
+                  key={supplier.id}
+                  href={`/dashboard/suppliers/${supplier.id}`}
+                >
+                  <TableCell className="py-4">{supplier.name}</TableCell>
+                  <TableCell className="py-4">
                     <Badge variant={status.variant} className={status.className}>
                       {status.label}
                     </Badge>
                   </TableCell>
-                  <TableCell>{categoryNames || "—"}</TableCell>
-                  <TableCell>{brandNames || "—"}</TableCell>
-                  <TableCell>{formatDate(supplier.created_at)}</TableCell>
-                </TableRow>
+                  <TableCell className="py-4">{categoryNames || "—"}</TableCell>
+                  <TableCell className="py-4">{brandNames || "—"}</TableCell>
+                  <TableCell className="py-4">
+                    {formatDate(supplier.created_at)}
+                  </TableCell>
+                </ClickableRow>
               )
             })}
           </TableBody>
         </Table>
-      )}
-    </main>
+        )}
+      </div>
+    </div>
   )
 }
