@@ -4,10 +4,12 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import {
   Sidebar,
   SidebarContent,
+  SidebarHeader,
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { LiveClock } from "@/components/live-clock"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,20 +42,20 @@ export default async function DashboardLayout({
   const email = user.email ?? ""
   const role = roleRow?.role ?? "ندارد"
 
+  const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    dateStyle: "full",
+  }).format(new Date())
+
   return (
     <TooltipProvider>
       <SidebarProvider>
-        <Sidebar side="right">
-          <SidebarContent>
-            <DashboardNav />
-          </SidebarContent>
-        </Sidebar>
+        <header className="flex items-center justify-between border-b p-2">
+          <div className="flex items-center gap-2 text-sm">
+            <span>{date}</span>
+            <LiveClock />
+          </div>
 
-        <SidebarInset>
-          <header className="flex items-center justify-between border-b p-2">
-            <SidebarTrigger />
-
-            <DropdownMenu>
+          <DropdownMenu>
               <DropdownMenuTrigger
                 render={
                   <Avatar>
@@ -63,19 +65,32 @@ export default async function DashboardLayout({
                   </Avatar>
                 }
               />
-              <DropdownMenuContent align="end" className="w-80">
-                <div className="px-2 py-1.5 text-sm">
-                  <p className="truncate">{email}</p>
-                  <p className="truncate text-muted-foreground">{role}</p>
-                </div>
-                <DropdownMenuSeparator />
-                <SignOutMenuItem />
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </header>
+            <DropdownMenuContent align="end" className="w-80">
+              <div className="px-2 py-1.5 text-sm">
+                <p className="truncate">{email}</p>
+                <p className="truncate text-muted-foreground">{role}</p>
+              </div>
+              <DropdownMenuSeparator />
+              <SignOutMenuItem />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </header>
 
-          <main className="p-6 pe-4">{children}</main>
-        </SidebarInset>
+        <div className="flex flex-1">
+          <Sidebar side="right" collapsible="icon">
+            <SidebarHeader className="flex flex-row items-center justify-between">
+              <SidebarTrigger />
+              <img src="/karmalogo.svg" alt="کارما" className="h-8 w-auto" />
+            </SidebarHeader>
+            <SidebarContent>
+              <DashboardNav />
+            </SidebarContent>
+          </Sidebar>
+
+          <SidebarInset>
+            <main className="p-6 pe-4">{children}</main>
+          </SidebarInset>
+        </div>
       </SidebarProvider>
     </TooltipProvider>
   )
