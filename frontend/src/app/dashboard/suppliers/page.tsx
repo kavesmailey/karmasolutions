@@ -41,7 +41,7 @@ export default async function SuppliersPage() {
     .order("created_at", { ascending: false })
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div>
       <div className="rounded-xl border bg-card p-6">
         <div className="mb-4 flex items-center justify-between">
           <h1 className="text-2xl font-semibold">تامین‌کنندگان</h1>
