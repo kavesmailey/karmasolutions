@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -32,14 +31,6 @@ function formatDate(value: string): string {
 
 export default async function SuppliersPage() {
   const supabase = await createClient()
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    redirect("/login")
-  }
 
   const { data: suppliers } = await supabase
     .from("suppliers")
@@ -91,7 +82,14 @@ export default async function SuppliersPage() {
 
               return (
                 <TableRow key={supplier.id}>
-                  <TableCell>{supplier.name}</TableCell>
+                  <TableCell>
+                    <Link
+                      href={`/dashboard/suppliers/${supplier.id}`}
+                      className="hover:underline"
+                    >
+                      {supplier.name}
+                    </Link>
+                  </TableCell>
                   <TableCell>
                     <Badge variant={status.variant} className={status.className}>
                       {status.label}
