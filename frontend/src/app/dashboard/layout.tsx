@@ -42,9 +42,20 @@ export default async function DashboardLayout({
   const email = user.email ?? ""
   const role = roleRow?.role ?? "ندارد"
 
-  const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-    dateStyle: "full",
-  }).format(new Date())
+  const now = new Date()
+  const weekday = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    weekday: "long",
+  }).format(now)
+  const day = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    day: "numeric",
+  }).format(now)
+  const month = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    month: "long",
+  }).format(now)
+  const year = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    year: "numeric",
+  }).format(now)
+  const date = `${weekday}، ${day} ${month} ${year}`
 
   return (
     <TooltipProvider>
@@ -52,6 +63,7 @@ export default async function DashboardLayout({
         <header className="mx-3 flex h-16 items-center justify-between border-b px-2">
           <div className="flex items-center gap-2 text-sm">
             <span dir="rtl">{date}</span>
+            <span className="mx-1" aria-hidden="true" />
             <LiveClock />
           </div>
 
