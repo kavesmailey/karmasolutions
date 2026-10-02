@@ -49,7 +49,7 @@ export default async function DashboardLayout({
   return (
     <TooltipProvider>
       <SidebarProvider>
-        <header className="flex items-center justify-between border-b p-2">
+        <header className="flex h-16 items-center justify-between border-b px-2">
           <div className="flex items-center gap-2 text-sm">
             <span>{date}</span>
             <LiveClock />
@@ -78,9 +78,9 @@ export default async function DashboardLayout({
 
         <div className="flex flex-1">
           <Sidebar side="right" collapsible="icon">
-            <SidebarHeader className="flex flex-row items-center justify-between">
-              <SidebarTrigger />
+            <SidebarHeader className="flex flex-row items-center justify-between py-4">
               <img src="/karmalogo.svg" alt="کارما" className="h-8 w-auto" />
+              <SidebarTrigger />
             </SidebarHeader>
             <SidebarContent>
               <DashboardNav />
