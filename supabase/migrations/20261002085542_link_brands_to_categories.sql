@@ -14,7 +14,7 @@ create table public.supplier_offerings (
 );
 
 -- Enforce that category_id references a subcategory (parent_id not null).
-create or replace function supplier_offerings_enforce_subcategory()
+create or replace function public.supplier_offerings_enforce_subcategory()
 returns trigger
 language plpgsql
 set search_path = ''
@@ -35,7 +35,7 @@ $$;
 create trigger supplier_offerings_enforce_subcategory_trigger
 before insert or update on public.supplier_offerings
 for each row
-execute function supplier_offerings_enforce_subcategory();
+execute function public.supplier_offerings_enforce_subcategory();
 
 -- Row Level Security.
 alter table public.supplier_offerings enable row level security;
