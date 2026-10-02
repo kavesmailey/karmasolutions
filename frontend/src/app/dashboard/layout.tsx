@@ -49,7 +49,7 @@ export default async function DashboardLayout({
   return (
     <TooltipProvider>
       <div className="flex min-h-svh flex-col">
-        <header className="flex h-16 items-center justify-between border-b px-2">
+        <header className="mx-3 flex h-16 items-center justify-between border-b px-2">
           <div className="flex items-center gap-2 text-sm">
             <span dir="rtl">{date}</span>
             <LiveClock />
@@ -89,7 +89,7 @@ export default async function DashboardLayout({
           </Sidebar>
 
             <SidebarInset>
-              <main className="p-6 pe-4">{children}</main>
+              <main className="pt-3 pb-6 ps-6 pe-4">{children}</main>
             </SidebarInset>
           </div>
         </SidebarProvider>
