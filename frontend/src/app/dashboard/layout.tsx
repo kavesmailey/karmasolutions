@@ -48,10 +48,10 @@ export default async function DashboardLayout({
 
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <div className="flex min-h-svh flex-col">
         <header className="flex h-16 items-center justify-between border-b px-2">
           <div className="flex items-center gap-2 text-sm">
-            <span>{date}</span>
+            <span dir="rtl">{date}</span>
             <LiveClock />
           </div>
 
@@ -76,7 +76,8 @@ export default async function DashboardLayout({
           </DropdownMenu>
         </header>
 
-        <div className="flex flex-1">
+        <SidebarProvider className="min-h-0 flex-1">
+          <div className="flex flex-1">
           <Sidebar side="right" collapsible="icon">
             <SidebarHeader className="flex flex-row items-center justify-between py-4">
               <img src="/karmalogo.svg" alt="کارما" className="h-8 w-auto" />
@@ -87,11 +88,12 @@ export default async function DashboardLayout({
             </SidebarContent>
           </Sidebar>
 
-          <SidebarInset>
-            <main className="p-6 pe-4">{children}</main>
-          </SidebarInset>
-        </div>
-      </SidebarProvider>
+            <SidebarInset>
+              <main className="p-6 pe-4">{children}</main>
+            </SidebarInset>
+          </div>
+        </SidebarProvider>
+      </div>
     </TooltipProvider>
   )
 }
