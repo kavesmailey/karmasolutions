@@ -17,11 +17,12 @@ create table public.supplier_offerings (
 create or replace function supplier_offerings_enforce_subcategory()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   if not exists (
     select 1
-    from categories
+    from public.categories
     where id = new.category_id
       and parent_id is not null
   ) then
