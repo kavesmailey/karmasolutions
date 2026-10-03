@@ -143,13 +143,13 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
 
           {error && <p className="text-sm text-red-600">{error}</p>}
 
-          <Button
+          <button
             type="submit"
-            render={<button type="submit" />}
             disabled={isPending}
+            className={buttonVariants()}
           >
             {isPending ? "در حال ایجاد…" : "ایجاد تأمین‌کننده"}
-          </Button>
+          </button>
         </form>
       </CardContent>
     </Card>
