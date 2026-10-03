@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -143,7 +143,11 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
 
           {error && <p className="text-sm text-red-600">{error}</p>}
 
-          <Button type="submit" disabled={isPending}>
+          <Button
+            type="submit"
+            render={<button type="submit" />}
+            disabled={isPending}
+          >
             {isPending ? "در حال ایجاد…" : "ایجاد تأمین‌کننده"}
           </Button>
         </form>
