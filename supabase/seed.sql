@@ -1,7 +1,6 @@
 -- Idempotent seed data: run automatically on `supabase db reset`
-truncate table supplier_brands cascade;
+truncate table supplier_offerings cascade;
 truncate table brands cascade;
-truncate table supplier_categories cascade;
 truncate table categories cascade;
 truncate table suppliers cascade;
 
