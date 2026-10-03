@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { normalizeBrandName } from "@/lib/brand-names"
-import type { SelectedBrand } from "@/components/brand-picker"
+import type { Offering } from "@/components/offering-picker"
 
 export type CreateSupplierInput = {
   name: string
@@ -12,8 +12,7 @@ export type CreateSupplierInput = {
   email: string
   website: string
   address: string
-  categoryIds: string[]
-  brands: SelectedBrand[]
+  offerings: Offering[]
 }
 
 export type CreateSupplierResult = {
@@ -66,109 +65,96 @@ export async function createSupplier(
     return { error: supplierError?.message ?? "ایجاد تأمین‌کننده ناموفق بود." }
   }
 
-  if (input.categoryIds.length > 0) {
-    const { error: linksError } = await supabase
-      .from("supplier_categories")
-      .insert(
-        input.categoryIds.map((categoryId) => ({
-          supplier_id: supplier.id,
-          category_id: categoryId,
-        })),
-      )
+  const offeringRows: {
+    supplier_id: string
+    brand_id: string
+    category_id: string
+  }[] = []
 
-    if (linksError) {
-      // Compensating rollback: remove the supplier we just created so we
-      // don't leave a partial record with no categories.
-      await supabase.from("suppliers").delete().eq("id", supplier.id)
-      return { error: linksError.message }
-    }
-  }
+  for (const offering of input.offerings) {
+    let brandId: string
 
-  const brandIds = new Set<string>()
+    if (offering.brand.kind === "existing") {
+      brandId = offering.brand.id
+    } else {
+      const nameFa = normalizeBrandName(offering.brand.name_fa)
+      const nameEn = normalizeBrandName(offering.brand.name_en)
 
-  for (const brand of input.brands) {
-    if (brand.kind === "existing") {
-      brandIds.add(brand.id)
-      continue
-    }
+      const { data: existingBrand, error: lookupError } = await supabase
+        .from("brands")
+        .select("id")
+        .or(
+          [
+            nameFa ? `name_fa.eq.${nameFa}` : null,
+            nameEn ? `name_en.ilike.${escapeLike(nameEn)}` : null,
+          ]
+            .filter(Boolean)
+            .join(","),
+        )
+        .maybeSingle()
 
-    const nameFa = normalizeBrandName(brand.name_fa)
-    const nameEn = normalizeBrandName(brand.name_en)
-
-    const { data: existingBrand, error: lookupError } = await supabase
-      .from("brands")
-      .select("id")
-      .or(
-        [
-          nameFa ? `name_fa.eq.${nameFa}` : null,
-          nameEn ? `name_en.ilike.${escapeLike(nameEn)}` : null,
-        ]
-          .filter(Boolean)
-          .join(","),
-      )
-      .maybeSingle()
-
-    if (lookupError) {
-      await supabase.from("suppliers").delete().eq("id", supplier.id)
-      return { error: lookupError.message }
-    }
-
-    if (existingBrand) {
-      brandIds.add(existingBrand.id)
-      continue
-    }
-
-    const { data: createdBrand, error: brandError } = await supabase
-      .from("brands")
-      .insert({
-        name_fa: nameFa || null,
-        name_en: nameEn || null,
-      })
-      .select("id")
-      .single()
-
-    if (brandError) {
-      if (brandError.code === "23505") {
-        const { data: retryBrand } = await supabase
-          .from("brands")
-          .select("id")
-          .or(
-            [
-              nameFa ? `name_fa.eq.${nameFa}` : null,
-              nameEn ? `name_en.ilike.${escapeLike(nameEn)}` : null,
-            ]
-              .filter(Boolean)
-              .join(","),
-          )
-          .maybeSingle()
-
-        if (retryBrand) {
-          brandIds.add(retryBrand.id)
-          continue
-        }
+      if (lookupError) {
+        await supabase.from("suppliers").delete().eq("id", supplier.id)
+        return { error: lookupError.message }
       }
 
-      await supabase.from("suppliers").delete().eq("id", supplier.id)
-      return { error: brandError.message }
+      if (existingBrand) {
+        brandId = existingBrand.id
+      } else {
+        const { data: createdBrand, error: brandError } = await supabase
+          .from("brands")
+          .insert({
+            name_fa: nameFa || null,
+            name_en: nameEn || null,
+          })
+          .select("id")
+          .single()
+
+        if (brandError) {
+          if (brandError.code === "23505") {
+            const { data: retryBrand } = await supabase
+              .from("brands")
+              .select("id")
+              .or(
+                [
+                  nameFa ? `name_fa.eq.${nameFa}` : null,
+                  nameEn ? `name_en.ilike.${escapeLike(nameEn)}` : null,
+                ]
+                  .filter(Boolean)
+                  .join(","),
+              )
+              .maybeSingle()
+
+            if (retryBrand) {
+              brandId = retryBrand.id
+            } else {
+              await supabase.from("suppliers").delete().eq("id", supplier.id)
+              return { error: brandError.message }
+            }
+          } else {
+            await supabase.from("suppliers").delete().eq("id", supplier.id)
+            return { error: brandError.message }
+          }
+        } else {
+          brandId = createdBrand.id
+        }
+      }
     }
 
-    brandIds.add(createdBrand.id)
+    offeringRows.push({
+      supplier_id: supplier.id,
+      brand_id: brandId,
+      category_id: offering.category_id,
+    })
   }
 
-  if (brandIds.size > 0) {
-    const { error: brandLinksError } = await supabase
-      .from("supplier_brands")
-      .insert(
-        [...brandIds].map((brandId) => ({
-          supplier_id: supplier.id,
-          brand_id: brandId,
-        })),
-      )
+  const { error: offeringsError } = await supabase
+    .from("supplier_offerings")
+    .insert(offeringRows)
 
-    if (brandLinksError) {
-      await supabase.from("suppliers").delete().eq("id", supplier.id)
-      return { error: brandLinksError.message }
-    }
+  if (offeringsError) {
+    await supabase.from("suppliers").delete().eq("id", supplier.id)
+    return { error: offeringsError.message }
   }
 
   redirect("/dashboard")
