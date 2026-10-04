@@ -36,8 +36,37 @@ export type SupplierRow = {
   name: string
   status: string
   created_at: string
-  supplier_categories: { categories: { name: string } | null }[]
-  supplier_brands: { brands: { name_fa: string | null; name_en: string | null } | null }[]
+  supplier_offerings: {
+    categories: { name: string } | null
+    brands: { name_fa: string | null; name_en: string | null } | null
+  }[]
+}
+
+function brandLabel(brand: { name_fa: string | null; name_en: string | null }): string {
+  if (brand.name_fa && brand.name_en) {
+    return `${brand.name_fa} (${brand.name_en})`
+  }
+  return brand.name_fa ?? brand.name_en ?? ""
+}
+
+function uniqueCategoryNames(supplier: SupplierRow): string[] {
+  return Array.from(
+    new Set(
+      supplier.supplier_offerings
+        .map((offering) => offering.categories?.name)
+        .filter((name): name is string => Boolean(name)),
+    ),
+  )
+}
+
+function uniqueBrandLabels(supplier: SupplierRow): string[] {
+  return Array.from(
+    new Set(
+      supplier.supplier_offerings
+        .map((offering) => (offering.brands ? brandLabel(offering.brands) : ""))
+        .filter((label) => label.length > 0),
+    ),
+  )
 }
 
 type SuppliersTableProps = {
@@ -54,12 +83,8 @@ export function SuppliersTable({ suppliers }: SuppliersTableProps) {
     }
 
     return suppliers.filter((supplier) => {
-      const categoryNames = supplier.supplier_categories
-        .map((link) => link.categories?.name ?? "")
-        .join(" ")
-      const brandNames = supplier.supplier_brands
-        .map((link) => link.brands?.name_fa ?? link.brands?.name_en ?? "")
-        .join(" ")
+      const categoryNames = uniqueCategoryNames(supplier).join(" ")
+      const brandNames = uniqueBrandLabels(supplier).join(" ")
 
       return [supplier.name, categoryNames, brandNames]
         .join(" ")
@@ -98,15 +123,8 @@ export function SuppliersTable({ suppliers }: SuppliersTableProps) {
                 variant: "secondary" as const,
               }
 
-              const categoryNames = supplier.supplier_categories
-                .map((link) => link.categories?.name)
-                .filter(Boolean)
-                .join("، ")
-
-              const brandNames = supplier.supplier_brands
-                .map((link) => link.brands?.name_fa ?? link.brands?.name_en)
-                .filter(Boolean)
-                .join("، ")
+              const categoryNames = uniqueCategoryNames(supplier).join("، ")
+              const brandNames = uniqueBrandLabels(supplier).join("، ")
 
               return (
                 <ClickableRow

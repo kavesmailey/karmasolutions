@@ -6,12 +6,16 @@ import { SuppliersTable } from "@/components/suppliers-table"
 export default async function SuppliersPage() {
   const supabase = await createClient()
 
-  const { data: suppliers } = await supabase
+  const { data: suppliers, error } = await supabase
     .from("suppliers")
     .select(
-      "*, supplier_categories(categories(name)), supplier_brands(brands(name_fa, name_en))",
+      "*, supplier_offerings(categories(name), brands(name_fa, name_en))",
     )
     .order("created_at", { ascending: false })
+
+  if (error) {
+    throw new Error(error.message)
+  }
 
   return (
     <div>
