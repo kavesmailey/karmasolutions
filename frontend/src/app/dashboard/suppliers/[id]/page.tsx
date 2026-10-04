@@ -27,19 +27,30 @@ function formatDate(value: string): string {
   }).format(new Date(value))
 }
 
+function brandLabel(brand: { name_fa: string | null; name_en: string | null }): string {
+  if (brand.name_fa && brand.name_en) {
+    return `${brand.name_fa} (${brand.name_en})`
+  }
+  return brand.name_fa ?? brand.name_en ?? ""
+}
+
 export default async function SupplierDetailPage({
   params,
 }: PageProps<"/dashboard/suppliers/[id]">) {
   const { id } = await params
   const supabase = await createClient()
 
-  const { data: supplier } = await supabase
+  const { data: supplier, error } = await supabase
     .from("suppliers")
     .select(
-      "*, supplier_categories(categories(name)), supplier_brands(brands(name_fa, name_en))",
+      "*, supplier_offerings(categories(name), brands(name_fa, name_en))",
     )
     .eq("id", id)
     .maybeSingle()
+
+  if (error) {
+    throw new Error(error.message)
+  }
 
   if (!supplier) {
     return (
@@ -59,15 +70,11 @@ export default async function SupplierDetailPage({
     variant: "secondary" as const,
   }
 
-  const categoryNames = supplier.supplier_categories
-    .map((link) => link.categories?.name)
-    .filter(Boolean)
-    .join("، ")
-
-  const brandNames = supplier.supplier_brands
-    .map((link) => link.brands?.name_fa ?? link.brands?.name_en)
-    .filter(Boolean)
-    .join("، ")
+  const offerings = supplier.supplier_offerings.map((offering) => {
+    const categoryName = offering.categories?.name ?? ""
+    const brand = offering.brands ? brandLabel(offering.brands) : ""
+    return `${categoryName} — ${brand}`
+  })
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 rounded-xl border bg-card p-6">
@@ -99,11 +106,18 @@ export default async function SupplierDetailPage({
             <dt className="font-medium text-muted-foreground">آدرس</dt>
             <dd>{supplier.address || "—"}</dd>
 
-            <dt className="font-medium text-muted-foreground">دسته‌بندی‌ها</dt>
-            <dd>{categoryNames || "—"}</dd>
-
-            <dt className="font-medium text-muted-foreground">برندها</dt>
-            <dd>{brandNames || "—"}</dd>
+            <dt className="font-medium text-muted-foreground">دسته‌بندی و برند</dt>
+            <dd>
+              {offerings.length > 0 ? (
+                <ul className="space-y-1">
+                  {offerings.map((offering, index) => (
+                    <li key={index}>{offering}</li>
+                  ))}
+                </ul>
+              ) : (
+                "—"
+              )}
+            </dd>
 
             <dt className="font-medium text-muted-foreground">تاریخ ثبت</dt>
             <dd>{formatDate(supplier.created_at)}</dd>
