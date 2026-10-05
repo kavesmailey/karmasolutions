@@ -43,7 +43,7 @@ export default async function SupplierDetailPage({
   const { data: supplier, error } = await supabase
     .from("suppliers")
     .select(
-      "*, supplier_offerings(categories(name), brands(name_fa, name_en))",
+      "*, rejection_reason, supplier_offerings(categories(name), brands(name_fa, name_en))",
     )
     .eq("id", id)
     .maybeSingle()
@@ -85,9 +85,16 @@ export default async function SupplierDetailPage({
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle>{supplier.name}</CardTitle>
-          <Badge variant={status.variant} className={status.className}>
-            {status.label}
-          </Badge>
+          <div className="flex flex-col items-end gap-1">
+            <Badge variant={status.variant} className={status.className}>
+              {status.label}
+            </Badge>
+            {supplier.status === "rejected" && (
+              <p className="text-sm text-muted-foreground">
+                دلیل رد: {supplier.rejection_reason}
+              </p>
+            )}
+          </div>
         </CardHeader>
         <CardContent>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
