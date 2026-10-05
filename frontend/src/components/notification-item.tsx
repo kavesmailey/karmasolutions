@@ -68,20 +68,17 @@ export function NotificationItem({
 
         <div className="flex shrink-0 items-center gap-2">
           {notification.type === "submitted" && notification.supplier_id && (
-            <>
-              <Button
-                variant="ghost"
-                size="sm"
-                render={
-                  <Link
-                    href={`/dashboard/suppliers/${notification.supplier_id}?from=home`}
-                  />
-                }
-              >
-                مشاهده جزئیات
-              </Button>
-              <SupplierDecisionActions supplierId={notification.supplier_id} />
-            </>
+            <Button
+              variant="ghost"
+              size="sm"
+              render={
+                <Link
+                  href={`/dashboard/suppliers/${notification.supplier_id}?from=home`}
+                />
+              }
+            >
+              مشاهده جزئیات
+            </Button>
           )}
 
           {(notification.type === "approved" ||
@@ -98,6 +95,15 @@ export function NotificationItem({
             </Button>
           )}
         </div>
+      </div>
+
+      {notification.type === "submitted" && notification.supplier_id && (
+        <div className="mt-3">
+          <SupplierDecisionActions supplierId={notification.supplier_id} />
+        </div>
+      )}
+
+      <div className="hidden">
       </div>
 
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}

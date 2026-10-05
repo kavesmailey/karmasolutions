@@ -24,34 +24,38 @@ export function SupplierDecisionActions({
   }
 
   return (
-    <>
-      <Button
-        size="sm"
-        disabled={isPending}
-        onClick={() => run(() => approveSupplier(supplierId))}
-      >
-        تایید
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={isPending}
-        onClick={() => setIsRejecting(true)}
-      >
-        رد
-      </Button>
+    <div className="w-full">
+      {!isRejecting && (
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            disabled={isPending}
+            onClick={() => run(() => approveSupplier(supplierId))}
+          >
+            تایید
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={isPending}
+            onClick={() => setIsRejecting(true)}
+          >
+            رد
+          </Button>
+        </div>
+      )}
 
       {isRejecting && (
-        <div className="mt-3 w-full space-y-2">
-          <label className="text-sm font-medium" htmlFor="rejection-reason">
-            دلیل رد
-          </label>
+        <div className="w-full rounded-xl border bg-background focus-within:ring-3 focus-within:ring-ring/50">
           <Textarea
             id="rejection-reason"
             value={reason}
             onChange={(event) => setReason(event.target.value)}
+            placeholder="دلیل رد را بنویسید..."
+            autoFocus
+            className="min-h-28 w-full border-0 shadow-none focus-visible:ring-0"
           />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2 p-2">
             <Button
               size="sm"
               disabled={isPending || reason.trim() === ""}
@@ -75,6 +79,6 @@ export function SupplierDecisionActions({
       )}
 
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-    </>
+    </div>
   )
 }
