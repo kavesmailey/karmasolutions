@@ -22,9 +22,12 @@ async function requireAdmin(): Promise<ActionResult | null> {
   return null
 }
 
-function revalidateSupplierPaths() {
+function revalidateSupplierPaths(supplierId?: string) {
   revalidatePath("/dashboard")
   revalidatePath("/dashboard/suppliers")
+  if (supplierId) {
+    revalidatePath(`/dashboard/suppliers/${supplierId}`)
+  }
 }
 
 export async function approveSupplier(
@@ -51,7 +54,7 @@ export async function approveSupplier(
     return { error: UPDATE_FAILED_ERROR }
   }
 
-  revalidateSupplierPaths()
+  revalidateSupplierPaths(supplierId)
   return { error: null }
 }
 
@@ -85,7 +88,7 @@ export async function rejectSupplier(
     return { error: UPDATE_FAILED_ERROR }
   }
 
-  revalidateSupplierPaths()
+  revalidateSupplierPaths(supplierId)
   return { error: null }
 }
 

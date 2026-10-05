@@ -3,12 +3,8 @@
 import { useState, useTransition } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
-import {
-  approveSupplier,
-  markNotificationRead,
-  rejectSupplier,
-} from "@/app/dashboard/actions"
+import { SupplierDecisionActions } from "@/components/supplier-decision-actions"
+import { markNotificationRead } from "@/app/dashboard/actions"
 
 type Notification = {
   id: string
@@ -29,8 +25,6 @@ export function NotificationItem({
 }) {
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
-  const [isRejecting, setIsRejecting] = useState(false)
-  const [reason, setReason] = useState("")
 
   const supplierName = notification.suppliers?.name ?? ""
   const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
@@ -80,29 +74,13 @@ export function NotificationItem({
                 size="sm"
                 render={
                   <Link
-                    href={`/dashboard/suppliers/${notification.supplier_id}`}
+                    href={`/dashboard/suppliers/${notification.supplier_id}?from=home`}
                   />
                 }
               >
                 مشاهده جزئیات
               </Button>
-              <Button
-                size="sm"
-                disabled={isPending}
-                onClick={() =>
-                  run(() => approveSupplier(notification.supplier_id!))
-                }
-              >
-                تایید
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={isPending}
-                onClick={() => setIsRejecting(true)}
-              >
-                رد
-              </Button>
+              <SupplierDecisionActions supplierId={notification.supplier_id} />
             </>
           )}
 
@@ -121,41 +99,6 @@ export function NotificationItem({
           )}
         </div>
       </div>
-
-      {isRejecting && (
-        <div className="mt-3 space-y-2">
-          <label className="text-sm font-medium" htmlFor="rejection-reason">
-            دلیل رد
-          </label>
-          <Textarea
-            id="rejection-reason"
-            value={reason}
-            onChange={(event) => setReason(event.target.value)}
-          />
-          <div className="flex items-center gap-2">
-            <Button
-              size="sm"
-              disabled={isPending || reason.trim() === ""}
-              onClick={() =>
-                run(() => rejectSupplier(notification.supplier_id!, reason))
-              }
-            >
-              ثبت رد
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={isPending}
-              onClick={() => {
-                setIsRejecting(false)
-                setReason("")
-              }}
-            >
-              انصراف
-            </Button>
-          </div>
-        </div>
-      )}
 
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>
