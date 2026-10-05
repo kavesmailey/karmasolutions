@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
+import { getCurrentUserWithRole } from "@/lib/auth"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import {
   Sidebar,
@@ -23,24 +23,14 @@ import { SignOutMenuItem } from "@/components/sign-out-menu-item"
 export default async function DashboardLayout({
   children,
 }: LayoutProps<"/dashboard">) {
-  const supabase = await createClient()
+  const currentUser = await getCurrentUserWithRole()
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
+  if (!currentUser) {
     redirect("/login")
   }
 
-  const { data: roleRow } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", user.id)
-    .maybeSingle()
-
-  const email = user.email ?? ""
-  const role = roleRow?.role ?? "ندارد"
+  const email = currentUser.email
+  const role = currentUser.role ?? "ندارد"
 
   const now = new Date()
   const weekday = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
