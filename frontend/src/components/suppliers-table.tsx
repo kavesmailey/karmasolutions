@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
 import {
   Table,
   TableBody,
@@ -12,16 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { ClickableRow } from "@/components/clickable-row"
-
-const statusLabels: Record<
-  string,
-  { label: string; variant: "secondary" | "default" | "destructive"; className?: string }
-> = {
-  draft: { label: "پیش‌نویس", variant: "secondary" },
-  pending_review: { label: "در حال بررسی", variant: "default" },
-  published: { label: "منتشرشده", variant: "default", className: "bg-green-600" },
-  rejected: { label: "رد شده", variant: "destructive" },
-}
+import { StatusBadge } from "@/components/status-badge"
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("fa-IR", {
@@ -118,11 +108,6 @@ export function SuppliersTable({ suppliers }: SuppliersTableProps) {
           </TableHeader>
           <TableBody>
             {rows.map((supplier) => {
-              const status = statusLabels[supplier.status] ?? {
-                label: supplier.status,
-                variant: "secondary" as const,
-              }
-
               const categoryNames = uniqueCategoryNames(supplier).join("، ")
               const brandNames = uniqueBrandLabels(supplier).join("، ")
 
@@ -133,9 +118,7 @@ export function SuppliersTable({ suppliers }: SuppliersTableProps) {
                 >
                   <TableCell className="py-4">{supplier.name}</TableCell>
                   <TableCell className="py-4">
-                    <Badge variant={status.variant} className={status.className}>
-                      {status.label}
-                    </Badge>
+                    <StatusBadge status={supplier.status} />
                   </TableCell>
                   <TableCell className="py-4">{categoryNames || "—"}</TableCell>
                   <TableCell className="py-4">{brandNames || "—"}</TableCell>

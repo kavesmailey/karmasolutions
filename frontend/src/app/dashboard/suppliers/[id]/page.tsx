@@ -1,23 +1,13 @@
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-
-const statusLabels: Record<
-  string,
-  { label: string; variant: "secondary" | "default" | "destructive"; className?: string }
-> = {
-  draft: { label: "پیش‌نویس", variant: "secondary" },
-  pending_review: { label: "در حال بررسی", variant: "default" },
-  published: { label: "منتشرشده", variant: "default", className: "bg-green-600" },
-  rejected: { label: "رد شده", variant: "destructive" },
-}
+import { StatusBadge } from "@/components/status-badge"
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("fa-IR", {
@@ -65,11 +55,6 @@ export default async function SupplierDetailPage({
     )
   }
 
-  const status = statusLabels[supplier.status] ?? {
-    label: supplier.status,
-    variant: "secondary" as const,
-  }
-
   const offerings = supplier.supplier_offerings.map((offering) => {
     const categoryName = offering.categories?.name ?? ""
     const brand = offering.brands ? brandLabel(offering.brands) : ""
@@ -86,9 +71,7 @@ export default async function SupplierDetailPage({
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle>{supplier.name}</CardTitle>
           <div className="flex flex-col items-end gap-1">
-            <Badge variant={status.variant} className={status.className}>
-              {status.label}
-            </Badge>
+            <StatusBadge status={supplier.status} />
             {supplier.status === "rejected" && (
               <p className="text-sm text-muted-foreground">
                 دلیل رد: {supplier.rejection_reason}
