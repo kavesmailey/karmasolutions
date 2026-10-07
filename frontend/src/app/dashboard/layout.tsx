@@ -86,7 +86,7 @@ export default async function DashboardLayout({
               <SidebarTrigger />
             </SidebarHeader>
             <SidebarContent>
-              <DashboardNav />
+              <DashboardNav role={role} />
             </SidebarContent>
           </Sidebar>
 

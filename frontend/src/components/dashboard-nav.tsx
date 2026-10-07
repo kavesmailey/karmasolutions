@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, Building2 } from "lucide-react"
+import { Home, Building2, Users } from "lucide-react"
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -12,14 +12,18 @@ import {
 const items = [
   { href: "/dashboard", label: "خانه", icon: Home },
   { href: "/dashboard/suppliers", label: "لیست تامین‌کنندگان", icon: Building2 },
+  { href: "/dashboard/users", label: "کاربران", icon: Users, adminOnly: true },
 ]
 
-export function DashboardNav() {
+export function DashboardNav({ role }: { role: string }) {
   const pathname = usePathname()
+  const visibleItems = items.filter(
+    (item) => !item.adminOnly || role === "admin",
+  )
 
   return (
     <SidebarMenu>
-      {items.map((item) => (
+      {visibleItems.map((item) => (
         <SidebarMenuItem key={item.href}>
           <SidebarMenuButton
             isActive={pathname === item.href}
