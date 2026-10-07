@@ -58,7 +58,7 @@ export default async function DashboardLayout({
           </div>
 
           <DropdownMenu>
-              <DropdownMenuTrigger
+              <DropdownMenuTrigger nativeButton={false}
                 render={
                   <Avatar>
                     <AvatarFallback>

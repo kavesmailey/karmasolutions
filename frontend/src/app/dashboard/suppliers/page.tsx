@@ -24,7 +24,7 @@ export default async function SuppliersPage() {
           <h1 className="text-2xl font-semibold">تامین‌کنندگان</h1>
           <Button
             className="px-6"
-            render={<Link href="/dashboard/suppliers/new" />}
+            nativeButton={false} render={<Link href="/dashboard/suppliers/new" />}
           >
             افزودن تامین‌کننده جدید
           </Button>

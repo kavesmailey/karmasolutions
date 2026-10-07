@@ -58,7 +58,7 @@ export default async function SupplierDetailPage({
   if (!supplier) {
     return (
       <div className="mx-auto max-w-2xl space-y-4">
-        <Button variant="outline" render={<Link href={back.href} />}>
+        <Button variant="outline" nativeButton={false} render={<Link href={back.href} />}>
           {back.label}
         </Button>
         <p className="py-12 text-center text-sm text-muted-foreground">
@@ -93,7 +93,7 @@ export default async function SupplierDetailPage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 rounded-xl border bg-card p-6">
-      <Button variant="outline" render={<Link href={back.href} />}>
+      <Button variant="outline" nativeButton={false} render={<Link href={back.href} />}>
         {back.label}
       </Button>
 
@@ -110,11 +110,6 @@ export default async function SupplierDetailPage({
           </div>
         </CardHeader>
         <CardContent>
-          {canDecide && (
-            <div className="mb-4 w-full">
-              <SupplierDecisionActions supplierId={supplier.id} />
-            </div>
-          )}
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
             <dt className="font-medium text-muted-foreground">توضیحات</dt>
             <dd>{supplier.description || "—"}</dd>
@@ -147,6 +142,11 @@ export default async function SupplierDetailPage({
             <dt className="font-medium text-muted-foreground">تاریخ ثبت</dt>
             <dd>{formatDate(supplier.created_at)}</dd>
           </dl>
+          {canDecide && (
+            <div className="mt-6 w-full border-t pt-4">
+              <SupplierDecisionActions supplierId={supplier.id} />
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
