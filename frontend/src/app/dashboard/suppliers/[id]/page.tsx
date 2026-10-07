@@ -8,6 +8,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { StatusBadge } from "@/components/status-badge"
+import { SupplierDecisionActions } from "@/components/supplier-decision-actions"
+
+type SupplierOffering = {
+  categories: { name: string } | null
+  brands: { name_fa: string | null; name_en: string | null } | null
+}
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("fa-IR", {
@@ -26,9 +32,16 @@ function brandLabel(brand: { name_fa: string | null; name_en: string | null }): 
 
 export default async function SupplierDetailPage({
   params,
+  searchParams,
 }: PageProps<"/dashboard/suppliers/[id]">) {
   const { id } = await params
+  const { from } = await searchParams
   const supabase = await createClient()
+
+  const back =
+    from === "home"
+      ? { href: "/dashboard", label: "بازگشت به اعلان‌ها" }
+      : { href: "/dashboard/suppliers", label: "بازگشت به لیست" }
 
   const { data: supplier, error } = await supabase
     .from("suppliers")
@@ -45,8 +58,8 @@ export default async function SupplierDetailPage({
   if (!supplier) {
     return (
       <div className="mx-auto max-w-2xl space-y-4">
-        <Button variant="outline" render={<Link href="/dashboard/suppliers" />}>
-          بازگشت به لیست
+        <Button variant="outline" render={<Link href={back.href} />}>
+          {back.label}
         </Button>
         <p className="py-12 text-center text-sm text-muted-foreground">
           تامین‌کننده یافت نشد.
@@ -55,7 +68,24 @@ export default async function SupplierDetailPage({
     )
   }
 
-  const offerings = supplier.supplier_offerings.map((offering) => {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  const { data: roleRow } = user
+    ? await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .maybeSingle()
+    : { data: null }
+
+  const canDecide =
+    roleRow?.role === "admin" && supplier.status === "pending_review"
+
+  const offerings: string[] = (
+    supplier.supplier_offerings as unknown as SupplierOffering[]
+  ).map((offering) => {
     const categoryName = offering.categories?.name ?? ""
     const brand = offering.brands ? brandLabel(offering.brands) : ""
     return `${categoryName} — ${brand}`
@@ -63,8 +93,8 @@ export default async function SupplierDetailPage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 rounded-xl border bg-card p-6">
-      <Button variant="outline" render={<Link href="/dashboard/suppliers" />}>
-        بازگشت به لیست
+      <Button variant="outline" render={<Link href={back.href} />}>
+        {back.label}
       </Button>
 
       <Card>
@@ -80,6 +110,11 @@ export default async function SupplierDetailPage({
           </div>
         </CardHeader>
         <CardContent>
+          {canDecide && (
+            <div className="mb-4 w-full">
+              <SupplierDecisionActions supplierId={supplier.id} />
+            </div>
+          )}
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
             <dt className="font-medium text-muted-foreground">توضیحات</dt>
             <dd>{supplier.description || "—"}</dd>
