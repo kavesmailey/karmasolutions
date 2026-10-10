@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { SupplierDecisionActions } from "@/components/supplier-decision-actions"
 import { markNotificationRead } from "@/app/dashboard/actions"
 
-type Notification = {
+export type Notification = {
   id: string
   type: string
   actor_email: string | null

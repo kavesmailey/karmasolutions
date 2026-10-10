@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${vazirmatn.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <DirectionProvider dir="rtl">{children}</DirectionProvider>
+        <DirectionProvider direction="rtl">{children}</DirectionProvider>
       </body>
     </html>
   );

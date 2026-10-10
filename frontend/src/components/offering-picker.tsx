@@ -322,7 +322,7 @@ export function OfferingPicker({
         <div className="space-y-3 rounded-md border p-3">
           <Select
             value={mainCategoryId}
-            onValueChange={handleMainCategoryChange}
+            onValueChange={(value) => handleMainCategoryChange(value ?? "")}
           >
             <SelectTrigger className="w-full">
               <SelectValue
@@ -341,7 +341,7 @@ export function OfferingPicker({
 
           <Select
             value={subCategoryId}
-            onValueChange={setSubCategoryId}
+            onValueChange={(value) => setSubCategoryId(value ?? "")}
             disabled={!mainCategoryId}
           >
             <SelectTrigger className="w-full">

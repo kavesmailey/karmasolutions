@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server"
-import { NotificationItem } from "@/components/notification-item"
+import { NotificationItem, type Notification } from "@/components/notification-item"
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -30,7 +30,7 @@ export default async function DashboardPage() {
             {notifications.map((notification) => (
               <NotificationItem
                 key={notification.id}
-                notification={notification}
+                notification={notification as unknown as Notification}
               />
             ))}
           </div>
