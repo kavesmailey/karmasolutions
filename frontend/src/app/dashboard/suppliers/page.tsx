@@ -2,6 +2,7 @@ import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
 import { Button } from "@/components/ui/button"
 import { SuppliersTable } from "@/components/suppliers-table"
+import { StatusFilter } from "@/components/status-filter"
 import { isSupplierStatus } from "@/lib/supplier-status"
 
 export default async function SuppliersPage({
@@ -40,6 +41,10 @@ export default async function SuppliersPage({
           >
             افزودن تامین‌کننده جدید
           </Button>
+        </div>
+
+        <div className="mb-4">
+          <StatusFilter currentStatus={statusFilter} />
         </div>
 
         {!suppliers || suppliers.length === 0 ? (
