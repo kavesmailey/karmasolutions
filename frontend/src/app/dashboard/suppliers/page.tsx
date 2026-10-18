@@ -2,16 +2,28 @@ import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
 import { Button } from "@/components/ui/button"
 import { SuppliersTable } from "@/components/suppliers-table"
+import { isSupplierStatus } from "@/lib/supplier-status"
 
-export default async function SuppliersPage() {
+export default async function SuppliersPage({
+  searchParams,
+}: PageProps<"/dashboard/suppliers">) {
+  const { status } = await searchParams
   const supabase = await createClient()
 
-  const { data: suppliers, error } = await supabase
+  const statusFilter = isSupplierStatus(status) ? status : null
+
+  let query = supabase
     .from("suppliers")
     .select(
       "*, supplier_offerings(categories(name), brands(name_fa, name_en))",
     )
     .order("created_at", { ascending: false })
+
+  if (statusFilter) {
+    query = query.eq("status", statusFilter)
+  }
+
+  const { data: suppliers, error } = await query
 
   if (error) {
     throw new Error(error.message)
@@ -32,7 +44,9 @@ export default async function SuppliersPage() {
 
         {!suppliers || suppliers.length === 0 ? (
           <p className="py-12 text-center text-sm text-muted-foreground">
-            هنوز تامین‌کننده‌ای ثبت نشده است.
+            {statusFilter
+              ? "موردی با این وضعیت یافت نشد."
+              : "هنوز تامین‌کننده‌ای ثبت نشده است."}
           </p>
         ) : (
           <SuppliersTable suppliers={suppliers} />
