@@ -3,6 +3,11 @@
 import { revalidatePath } from "next/cache"
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUserWithRole } from "@/lib/auth"
+import {
+  isSupplierStatus,
+  REASON_REQUIRED_STATUSES,
+  STATUS_CHANGE_TARGETS,
+} from "@/lib/supplier-status"
 
 export type ActionResult = {
   error: string | null
@@ -78,6 +83,76 @@ export async function rejectSupplier(
     .from("suppliers")
     .update({ status: "rejected", rejection_reason: trimmedReason })
     .eq("id", supplierId)
+    .select("id")
+
+  if (error) {
+    return { error: UNEXPECTED_ERROR }
+  }
+
+  if (!data || data.length === 0) {
+    return { error: UPDATE_FAILED_ERROR }
+  }
+
+  revalidateSupplierPaths(supplierId)
+  return { error: null }
+}
+
+export async function changeSupplierStatus(
+  supplierId: string,
+  newStatus: string,
+  reason: string,
+): Promise<ActionResult> {
+  const denied = await requireAdmin()
+  if (denied) {
+    return denied
+  }
+
+  if (!isSupplierStatus(newStatus)) {
+    return { error: "وضعیت نامعتبر است." }
+  }
+
+  const supabase = await createClient()
+
+  const { data: supplier, error: fetchError } = await supabase
+    .from("suppliers")
+    .select("status")
+    .eq("id", supplierId)
+    .maybeSingle()
+
+  if (fetchError) {
+    return { error: UNEXPECTED_ERROR }
+  }
+
+  if (!supplier) {
+    return { error: "تامین‌کننده یافت نشد." }
+  }
+
+  const currentStatus = supplier.status
+
+  if (
+    !isSupplierStatus(currentStatus) ||
+    !STATUS_CHANGE_TARGETS[currentStatus]?.includes(newStatus)
+  ) {
+    return { error: "این تغییر وضعیت مجاز نیست." }
+  }
+
+  let updatePayload: { status: string; status_reason?: string }
+
+  if (REASON_REQUIRED_STATUSES.includes(newStatus)) {
+    const trimmedReason = reason.trim()
+    if (!trimmedReason) {
+      return { error: "نوشتن دلیل الزامی است." }
+    }
+    updatePayload = { status: newStatus, status_reason: trimmedReason }
+  } else {
+    updatePayload = { status: newStatus }
+  }
+
+  const { data, error } = await supabase
+    .from("suppliers")
+    .update(updatePayload)
+    .eq("id", supplierId)
+    .eq("status", currentStatus)
     .select("id")
 
   if (error) {
