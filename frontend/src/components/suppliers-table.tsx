@@ -23,6 +23,7 @@ function formatDate(value: string): string {
 
 export type SupplierRow = {
   id: string
+  vendor_id: string
   name: string
   status: string
   created_at: string
@@ -76,7 +77,7 @@ export function SuppliersTable({ suppliers }: SuppliersTableProps) {
       const categoryNames = uniqueCategoryNames(supplier).join(" ")
       const brandNames = uniqueBrandLabels(supplier).join(" ")
 
-      return [supplier.name, categoryNames, brandNames]
+      return [supplier.vendor_id, supplier.name, categoryNames, brandNames]
         .join(" ")
         .toLowerCase()
         .includes(normalizedQuery)
@@ -99,6 +100,7 @@ export function SuppliersTable({ suppliers }: SuppliersTableProps) {
         <Table className="w-full">
           <TableHeader>
             <TableRow>
+              <TableHead>شناسه</TableHead>
               <TableHead>نام</TableHead>
               <TableHead>وضعیت</TableHead>
               <TableHead>دسته‌بندی‌ها</TableHead>
@@ -116,6 +118,11 @@ export function SuppliersTable({ suppliers }: SuppliersTableProps) {
                   key={supplier.id}
                   href={`/dashboard/suppliers/${supplier.id}`}
                 >
+                  <TableCell className="py-4">
+                    <span dir="ltr" className="font-mono text-sm">
+                      {supplier.vendor_id}
+                    </span>
+                  </TableCell>
                   <TableCell className="py-4">{supplier.name}</TableCell>
                   <TableCell className="py-4">
                     <StatusBadge status={supplier.status} />

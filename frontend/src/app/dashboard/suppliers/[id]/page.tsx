@@ -125,6 +125,13 @@ export default async function SupplierDetailPage({
         </CardHeader>
         <CardContent>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
+            <dt className="font-medium text-muted-foreground">شناسه</dt>
+            <dd>
+              <span dir="ltr" className="font-mono">
+                {supplier.vendor_id}
+              </span>
+            </dd>
+
             <dt className="font-medium text-muted-foreground">توضیحات</dt>
             <dd>{supplier.description || "—"}</dd>
 
