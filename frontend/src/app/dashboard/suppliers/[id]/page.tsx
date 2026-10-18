@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/card"
 import { StatusBadge } from "@/components/status-badge"
 import { SupplierDecisionActions } from "@/components/supplier-decision-actions"
+import { SupplierStatusActions } from "@/components/supplier-status-actions"
+import type { SupplierStatus } from "@/lib/supplier-status"
 
 type SupplierOffering = {
   categories: { name: string } | null
@@ -83,6 +85,12 @@ export default async function SupplierDetailPage({
   const canDecide =
     roleRow?.role === "admin" && supplier.status === "pending_review"
 
+  const canChangeStatus =
+    roleRow?.role === "admin" &&
+    (supplier.status === "published" ||
+      supplier.status === "needs_revision" ||
+      supplier.status === "inactive")
+
   const offerings: string[] = (
     supplier.supplier_offerings as unknown as SupplierOffering[]
   ).map((offering) => {
@@ -151,6 +159,14 @@ export default async function SupplierDetailPage({
           {canDecide && (
             <div className="mt-6 w-full border-t pt-4">
               <SupplierDecisionActions supplierId={supplier.id} />
+            </div>
+          )}
+          {canChangeStatus && (
+            <div className="mt-6 w-full border-t pt-4">
+              <SupplierStatusActions
+                supplierId={supplier.id}
+                currentStatus={supplier.status as SupplierStatus}
+              />
             </div>
           )}
         </CardContent>
