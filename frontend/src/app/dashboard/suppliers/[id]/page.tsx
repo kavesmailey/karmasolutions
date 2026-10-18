@@ -107,6 +107,12 @@ export default async function SupplierDetailPage({
                 دلیل رد: {supplier.rejection_reason}
               </p>
             )}
+            {(supplier.status === "needs_revision" ||
+              supplier.status === "inactive") && (
+              <p className="text-sm text-muted-foreground">
+                دلیل: {supplier.status_reason}
+              </p>
+            )}
           </div>
         </CardHeader>
         <CardContent>
