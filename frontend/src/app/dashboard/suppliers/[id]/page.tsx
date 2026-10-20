@@ -174,96 +174,90 @@ export default async function SupplierDetailPage({
           </div>
         </CardHeader>
         <CardContent>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
-            <dt className="font-medium text-muted-foreground">شناسه</dt>
-            <dd>
-              <span dir="ltr" className="font-mono">
-                {supplier.vendor_id}
-              </span>
-            </dd>
-
-            <dt className="font-medium text-muted-foreground">توضیحات</dt>
-            <dd>{supplier.description || "—"}</dd>
-
-            <dt className="font-medium text-muted-foreground">ایمیل</dt>
-            <dd>{supplier.email || "—"}</dd>
-
-            <dt className="font-medium text-muted-foreground">وبسایت</dt>
-            <dd>{supplier.website || "—"}</dd>
-
-            <dt className="font-medium text-muted-foreground">حیطه فعالیت</dt>
-            <dd>{activityLabel || "—"}</dd>
-
-            <dt className="font-medium text-muted-foreground">شماره ثبت</dt>
-            <dd>
-              {supplier.registration_number ? (
-                <span dir="ltr">{supplier.registration_number}</span>
-              ) : (
-                "—"
-              )}
-            </dd>
-
-            <dt className="font-medium text-muted-foreground">سال ثبت</dt>
-            <dd>{supplier.registration_year || "—"}</dd>
-
-            <dt className="font-medium text-muted-foreground">شناسه ملی</dt>
-            <dd>
-              {supplier.national_id ? (
-                <span dir="ltr">{supplier.national_id}</span>
-              ) : (
-                "—"
-              )}
-            </dd>
-
-            <dt className="font-medium text-muted-foreground">دفتر مرکزی</dt>
-            <dd>
-              {headOffice ? (
-                <>
-                  <div>{headOffice.address || "—"}</div>
-                  {headOffice.phone && (
-                    <div>
-                      <span dir="ltr">{headOffice.phone}</span>
-                    </div>
-                  )}
-                </>
-              ) : (
-                "—"
-              )}
-            </dd>
-
-            <dt className="font-medium text-muted-foreground">کارخانه‌ها</dt>
-            <dd>
-              {factories.length > 0 ? (
-                <ul className="space-y-1">
-                  {factories.map((factory, index) => (
-                    <li key={index}>
-                      {factory.address || "—"}
-                      {factory.phone && (
-                        <>
-                          {" — "}
-                          <span dir="ltr">{factory.phone}</span>
-                        </>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                "—"
-              )}
-            </dd>
-
-            {canSeePeople && (
-              <>
-                <dt className="font-medium text-muted-foreground">مدیرعامل</dt>
+          <div className="space-y-6">
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">اطلاعات پایه</h3>
+              <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
+                <dt className="font-medium text-muted-foreground">شناسه</dt>
                 <dd>
-                  {ceo ? (
+                  <span dir="ltr" className="font-mono">
+                    {supplier.vendor_id}
+                  </span>
+                </dd>
+
+                <dt className="font-medium text-muted-foreground">توضیحات</dt>
+                <dd>{supplier.description || "—"}</dd>
+
+                <dt className="font-medium text-muted-foreground">حیطه فعالیت</dt>
+                <dd>{activityLabel || "—"}</dd>
+
+                <dt className="font-medium text-muted-foreground">ایمیل</dt>
+                <dd>{supplier.email || "—"}</dd>
+
+                <dt className="font-medium text-muted-foreground">وبسایت</dt>
+                <dd>{supplier.website || "—"}</dd>
+
+                <dt className="font-medium text-muted-foreground">تاریخ ثبت</dt>
+                <dd>{formatDate(supplier.created_at)}</dd>
+              </dl>
+            </section>
+
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">اطلاعات ثبتی</h3>
+              <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
+                <dt className="font-medium text-muted-foreground">شماره ثبت</dt>
+                <dd>
+                  {supplier.registration_number ? (
+                    <span dir="ltr">{supplier.registration_number}</span>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+
+                <dt className="font-medium text-muted-foreground">سال ثبت</dt>
+                <dd>{supplier.registration_year || "—"}</dd>
+
+                <dt className="font-medium text-muted-foreground">شناسه ملی</dt>
+                <dd>
+                  {supplier.national_id ? (
+                    <span dir="ltr">{supplier.national_id}</span>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+              </dl>
+            </section>
+
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">دسته‌بندی و برند</h3>
+              <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
+                <dt className="font-medium text-muted-foreground">دسته‌بندی و برند</dt>
+                <dd>
+                  {offerings.length > 0 ? (
+                    <ul className="space-y-1">
+                      {offerings.map((offering, index) => (
+                        <li key={index}>{offering}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+              </dl>
+            </section>
+
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">ارتباط</h3>
+              <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
+                <dt className="font-medium text-muted-foreground">دفتر مرکزی</dt>
+                <dd>
+                  {headOffice ? (
                     <>
-                      {ceo.full_name}
-                      {ceo.phone && (
-                        <>
-                          {" — "}
-                          <span dir="ltr">{ceo.phone}</span>
-                        </>
+                      <div>{headOffice.address || "—"}</div>
+                      {headOffice.phone && (
+                        <div>
+                          <span dir="ltr">{headOffice.phone}</span>
+                        </div>
                       )}
                     </>
                   ) : (
@@ -271,17 +265,17 @@ export default async function SupplierDetailPage({
                   )}
                 </dd>
 
-                <dt className="font-medium text-muted-foreground">اعضای هیئت‌مدیره</dt>
+                <dt className="font-medium text-muted-foreground">کارخانه‌ها</dt>
                 <dd>
-                  {boardMembers.length > 0 ? (
+                  {factories.length > 0 ? (
                     <ul className="space-y-1">
-                      {boardMembers.map((contact, index) => (
+                      {factories.map((factory, index) => (
                         <li key={index}>
-                          {contact.full_name}
-                          {contact.phone && (
+                          {factory.address || "—"}
+                          {factory.phone && (
                             <>
                               {" — "}
-                              <span dir="ltr">{contact.phone}</span>
+                              <span dir="ltr">{factory.phone}</span>
                             </>
                           )}
                         </li>
@@ -291,67 +285,96 @@ export default async function SupplierDetailPage({
                     "—"
                   )}
                 </dd>
+              </dl>
+            </section>
 
-                <dt className="font-medium text-muted-foreground">مدیران فروش</dt>
-                <dd>
-                  {salesManagers.length > 0 ? (
-                    <ul className="space-y-1">
-                      {salesManagers.map((contact, index) => (
-                        <li key={index}>
-                          {contact.full_name}
-                          {contact.phone && (
-                            <>
-                              {" — "}
-                              <span dir="ltr">{contact.phone}</span>
-                            </>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    "—"
-                  )}
-                </dd>
+            {canSeePeople && (
+              <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+                <h3 className="text-base font-semibold">افراد</h3>
+                <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
+                  <dt className="font-medium text-muted-foreground">مدیرعامل</dt>
+                  <dd>
+                    {ceo ? (
+                      <>
+                        {ceo.full_name}
+                        {ceo.phone && (
+                          <>
+                            {" — "}
+                            <span dir="ltr">{ceo.phone}</span>
+                          </>
+                        )}
+                      </>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
 
-                <dt className="font-medium text-muted-foreground">مدیران فنی</dt>
-                <dd>
-                  {technicalManagers.length > 0 ? (
-                    <ul className="space-y-1">
-                      {technicalManagers.map((contact, index) => (
-                        <li key={index}>
-                          {contact.full_name}
-                          {contact.phone && (
-                            <>
-                              {" — "}
-                              <span dir="ltr">{contact.phone}</span>
-                            </>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    "—"
-                  )}
-                </dd>
-              </>
+                  <dt className="font-medium text-muted-foreground">اعضای هیئت‌مدیره</dt>
+                  <dd>
+                    {boardMembers.length > 0 ? (
+                      <ul className="space-y-1">
+                        {boardMembers.map((contact, index) => (
+                          <li key={index}>
+                            {contact.full_name}
+                            {contact.phone && (
+                              <>
+                                {" — "}
+                                <span dir="ltr">{contact.phone}</span>
+                              </>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
+
+                  <dt className="font-medium text-muted-foreground">مدیران فروش</dt>
+                  <dd>
+                    {salesManagers.length > 0 ? (
+                      <ul className="space-y-1">
+                        {salesManagers.map((contact, index) => (
+                          <li key={index}>
+                            {contact.full_name}
+                            {contact.phone && (
+                              <>
+                                {" — "}
+                                <span dir="ltr">{contact.phone}</span>
+                              </>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
+
+                  <dt className="font-medium text-muted-foreground">مدیران فنی</dt>
+                  <dd>
+                    {technicalManagers.length > 0 ? (
+                      <ul className="space-y-1">
+                        {technicalManagers.map((contact, index) => (
+                          <li key={index}>
+                            {contact.full_name}
+                            {contact.phone && (
+                              <>
+                                {" — "}
+                                <span dir="ltr">{contact.phone}</span>
+                              </>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
+                </dl>
+              </section>
             )}
-
-            <dt className="font-medium text-muted-foreground">دسته‌بندی و برند</dt>
-            <dd>
-              {offerings.length > 0 ? (
-                <ul className="space-y-1">
-                  {offerings.map((offering, index) => (
-                    <li key={index}>{offering}</li>
-                  ))}
-                </ul>
-              ) : (
-                "—"
-              )}
-            </dd>
-
-            <dt className="font-medium text-muted-foreground">تاریخ ثبت</dt>
-            <dd>{formatDate(supplier.created_at)}</dd>
-          </dl>
+          </div>
           {canDecide && (
             <div className="mt-6 w-full border-t pt-4">
               <SupplierDecisionActions supplierId={supplier.id} />
