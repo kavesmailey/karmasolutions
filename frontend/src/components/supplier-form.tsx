@@ -26,6 +26,7 @@ import {
   type FactoryRow,
 } from "@/components/factory-list-field"
 import { createSupplier } from "@/app/dashboard/suppliers/new/actions"
+import { FormError } from "@/components/form-error"
 
 type SupplierFormProps = {
   categories: Category[]
@@ -158,196 +159,210 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="name">نام</Label>
-            <Input
-              id="name"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label>حیطه فعالیت</Label>
-            <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  value="production"
-                  checked={activityTypes.includes("production")}
-                  onChange={() => toggleActivityType("production")}
-                />
-                تولید
-              </label>
-              <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  value="supply"
-                  checked={activityTypes.includes("supply")}
-                  onChange={() => toggleActivityType("supply")}
-                />
-                تأمین
-              </label>
+          {(error || offeringError) && (
+            <div className="sticky top-4 z-10">
+              <FormError id="form-error" message={error ?? offeringError} />
             </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="registrationNumber">شماره ثبت</Label>
-              <Input
-                id="registrationNumber"
-                value={registrationNumber}
-                onChange={(e) => setRegistrationNumber(e.target.value)}
-                dir="ltr"
-                inputMode="numeric"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="registrationYear">سال ثبت (شمسی)</Label>
-              <Input
-                id="registrationYear"
-                value={registrationYear}
-                onChange={(e) => setRegistrationYear(e.target.value)}
-                dir="ltr"
-                inputMode="numeric"
-                placeholder="مثلاً ۱۳۹۰"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="nationalId">شناسه ملی</Label>
-              <Input
-                id="nationalId"
-                value={nationalId}
-                onChange={(e) => setNationalId(e.target.value)}
-                dir="ltr"
-                inputMode="numeric"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="description">توضیحات</Label>
-            <Textarea
-              id="description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            />
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="email">ایمیل</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="website">وبسایت</Label>
-              <Input
-                id="website"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-              />
-            </div>
-          </div>
-
-          <OfferingPicker
-            brands={brands}
-            categories={categories}
-            offerings={offerings}
-            onChange={setOfferings}
-          />
-
-          {offeringError && (
-            <p className="text-sm text-red-600">{offeringError}</p>
           )}
 
           <div className="space-y-6">
-            <h3 className="text-base font-semibold">افراد</h3>
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">اطلاعات پایه</h3>
 
-            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="ceoName">مدیرعامل</Label>
+                <Label htmlFor="name">نام</Label>
                 <Input
-                  id="ceoName"
-                  value={ceoName}
-                  onChange={(e) => setCeoName(e.target.value)}
+                  id="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="ceoPhone">تلفن مدیرعامل</Label>
-                <Input
-                  id="ceoPhone"
-                  value={ceoPhone}
-                  onChange={(e) => setCeoPhone(e.target.value)}
-                  dir="ltr"
-                  inputMode="tel"
+                <Label>حیطه فعالیت</Label>
+                <div className="flex items-center gap-4">
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      value="production"
+                      checked={activityTypes.includes("production")}
+                      onChange={() => toggleActivityType("production")}
+                    />
+                    تولید
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      value="supply"
+                      checked={activityTypes.includes("supply")}
+                      onChange={() => toggleActivityType("supply")}
+                    />
+                    تأمین
+                  </label>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="description">توضیحات</Label>
+                <Textarea
+                  id="description"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
-            </div>
 
-            <PersonListField
-              label="اعضای هیئت‌مدیره"
-              addLabel="افزودن عضو هیئت‌مدیره"
-              idPrefix="board"
-              rows={boardMembers}
-              onChange={setBoardMembers}
-            />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="email">ایمیل</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
 
-            <PersonListField
-              label="مدیران فروش"
-              addLabel="افزودن مدیر فروش"
-              idPrefix="sales"
-              rows={salesManagers}
-              onChange={setSalesManagers}
-            />
+                <div className="space-y-2">
+                  <Label htmlFor="website">وبسایت</Label>
+                  <Input
+                    id="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+              </div>
+            </section>
 
-            <PersonListField
-              label="مدیران فنی"
-              addLabel="افزودن مدیر فنی"
-              idPrefix="technical"
-              rows={technicalManagers}
-              onChange={setTechnicalManagers}
-            />
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">اطلاعات ثبتی</h3>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="registrationNumber">شماره ثبت</Label>
+                  <Input
+                    id="registrationNumber"
+                    value={registrationNumber}
+                    onChange={(e) => setRegistrationNumber(e.target.value)}
+                    dir="ltr"
+                    inputMode="numeric"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="registrationYear">سال ثبت (شمسی)</Label>
+                  <Input
+                    id="registrationYear"
+                    value={registrationYear}
+                    onChange={(e) => setRegistrationYear(e.target.value)}
+                    dir="ltr"
+                    inputMode="numeric"
+                    placeholder="مثلاً ۱۳۹۰"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="nationalId">شناسه ملی</Label>
+                  <Input
+                    id="nationalId"
+                    value={nationalId}
+                    onChange={(e) => setNationalId(e.target.value)}
+                    dir="ltr"
+                    inputMode="numeric"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">دسته‌بندی و برند</h3>
+
+              <OfferingPicker
+                brands={brands}
+                categories={categories}
+                offerings={offerings}
+                onChange={setOfferings}
+              />
+            </section>
+
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">ارتباط</h3>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="headOfficeAddress">آدرس دفتر مرکزی</Label>
+                  <Input
+                    id="headOfficeAddress"
+                    value={headOfficeAddress}
+                    onChange={(e) => setHeadOfficeAddress(e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="headOfficePhone">تلفن دفتر مرکزی</Label>
+                  <Input
+                    id="headOfficePhone"
+                    value={headOfficePhone}
+                    onChange={(e) => setHeadOfficePhone(e.target.value)}
+                    dir="ltr"
+                    inputMode="tel"
+                  />
+                </div>
+              </div>
+
+              <FactoryListField rows={factories} onChange={setFactories} />
+            </section>
+
+            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+              <h3 className="text-base font-semibold">افراد</h3>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="ceoName">مدیرعامل</Label>
+                  <Input
+                    id="ceoName"
+                    value={ceoName}
+                    onChange={(e) => setCeoName(e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="ceoPhone">تلفن مدیرعامل</Label>
+                  <Input
+                    id="ceoPhone"
+                    value={ceoPhone}
+                    onChange={(e) => setCeoPhone(e.target.value)}
+                    dir="ltr"
+                    inputMode="tel"
+                  />
+                </div>
+              </div>
+
+              <PersonListField
+                label="اعضای هیئت‌مدیره"
+                addLabel="افزودن عضو هیئت‌مدیره"
+                idPrefix="board"
+                rows={boardMembers}
+                onChange={setBoardMembers}
+              />
+
+              <PersonListField
+                label="مدیران فروش"
+                addLabel="افزودن مدیر فروش"
+                idPrefix="sales"
+                rows={salesManagers}
+                onChange={setSalesManagers}
+              />
+
+              <PersonListField
+                label="مدیران فنی"
+                addLabel="افزودن مدیر فنی"
+                idPrefix="technical"
+                rows={technicalManagers}
+                onChange={setTechnicalManagers}
+              />
+            </section>
           </div>
-
-          <div className="space-y-6">
-            <h3 className="text-base font-semibold">ارتباط</h3>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="headOfficeAddress">آدرس دفتر مرکزی</Label>
-                <Input
-                  id="headOfficeAddress"
-                  value={headOfficeAddress}
-                  onChange={(e) => setHeadOfficeAddress(e.target.value)}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="headOfficePhone">تلفن دفتر مرکزی</Label>
-                <Input
-                  id="headOfficePhone"
-                  value={headOfficePhone}
-                  onChange={(e) => setHeadOfficePhone(e.target.value)}
-                  dir="ltr"
-                  inputMode="tel"
-                />
-              </div>
-            </div>
-
-            <FactoryListField rows={factories} onChange={setFactories} />
-          </div>
-
-          {error && <p className="text-sm text-red-600">{error}</p>}
 
           <button
             type="submit"
