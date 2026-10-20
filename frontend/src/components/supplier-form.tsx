@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useEffect, useState, useTransition } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -25,8 +25,13 @@ import {
   FactoryListField,
   type FactoryRow,
 } from "@/components/factory-list-field"
-import { createSupplier } from "@/app/dashboard/suppliers/new/actions"
+import {
+  createSupplier,
+  type SupplierFormField,
+} from "@/app/dashboard/suppliers/new/actions"
 import { FormError } from "@/components/form-error"
+
+type FormField = SupplierFormField | "email" | "offerings"
 
 type SupplierFormProps = {
   categories: Category[]
@@ -54,7 +59,41 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
   const [offerings, setOfferings] = useState<Offering[]>([])
   const [offeringError, setOfferingError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [errorField, setErrorField] = useState<FormField | null>(null)
   const [isPending, startTransition] = useTransition()
+
+  useEffect(() => {
+    if (!error) return
+    const ids: Record<FormField, string> = {
+      name: "name",
+      email: "email",
+      registrationYear: "registrationYear",
+      nationalId: "nationalId",
+      contacts: "people-section",
+      locations: "locations-section",
+      offerings: "offerings-section",
+    }
+    const id = errorField ? ids[errorField] : "form-error"
+    const element = document.getElementById(id)
+    element?.scrollIntoView({ behavior: "smooth", block: "center" })
+    if (element instanceof HTMLInputElement) element.focus({ preventScroll: true })
+  }, [error, errorField])
+
+  function fieldClass(field: FormField) {
+    return errorField === field
+      ? "border-red-600 focus-visible:ring-red-600/30"
+      : undefined
+  }
+
+  function clearErrorField(field: FormField) {
+    if (errorField === field) setErrorField(null)
+  }
+
+  function sectionClass(field: FormField) {
+    return errorField === field
+      ? "space-y-4 rounded-md border-2 border-red-600 p-4"
+      : "space-y-4 border-t pt-6 first:border-t-0 first:pt-0"
+  }
 
   function toggleActivityType(value: string) {
     setActivityTypes((current) =>
@@ -67,9 +106,26 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setError(null)
+    setErrorField(null)
+
+    if (!name.trim()) {
+      setError("وارد کردن نام الزامی است.")
+      setErrorField("name")
+      return
+    }
+
+    if (
+      email.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+    ) {
+      setError("ایمیل معتبر نیست.")
+      setErrorField("email")
+      return
+    }
 
     if (offerings.length === 0) {
       setOfferingError("لطفاً حداقل یک برند و دسته‌بندی اضافه کنید.")
+      setErrorField("offerings")
       return
     }
 
@@ -148,6 +204,7 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
 
       if (result?.error) {
         setError(result.error)
+        setErrorField(result.field ?? null)
       }
     })
   }
@@ -158,7 +215,7 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
         <CardTitle>تأمین‌کننده جدید</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {(error || offeringError) && (
             <div className="sticky top-4 z-10">
               <FormError id="form-error" message={error ?? offeringError} />
@@ -173,9 +230,13 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
                 <Label htmlFor="name">نام</Label>
                 <Input
                   id="name"
-                  required
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value)
+                    clearErrorField("name")
+                  }}
+                  className={fieldClass("name")}
+                  aria-invalid={errorField === "name" ? true : undefined}
                 />
               </div>
 
@@ -219,7 +280,12 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
                     id="email"
                     type="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value)
+                      clearErrorField("email")
+                    }}
+                    className={fieldClass("email")}
+                    aria-invalid={errorField === "email" ? true : undefined}
                   />
                 </div>
 
@@ -254,10 +320,17 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
                   <Input
                     id="registrationYear"
                     value={registrationYear}
-                    onChange={(e) => setRegistrationYear(e.target.value)}
+                    onChange={(e) => {
+                      setRegistrationYear(e.target.value)
+                      clearErrorField("registrationYear")
+                    }}
                     dir="ltr"
                     inputMode="numeric"
                     placeholder="مثلاً ۱۳۹۰"
+                    className={fieldClass("registrationYear")}
+                    aria-invalid={
+                      errorField === "registrationYear" ? true : undefined
+                    }
                   />
                 </div>
 
@@ -266,15 +339,23 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
                   <Input
                     id="nationalId"
                     value={nationalId}
-                    onChange={(e) => setNationalId(e.target.value)}
+                    onChange={(e) => {
+                      setNationalId(e.target.value)
+                      clearErrorField("nationalId")
+                    }}
                     dir="ltr"
                     inputMode="numeric"
+                    className={fieldClass("nationalId")}
+                    aria-invalid={errorField === "nationalId" ? true : undefined}
                   />
                 </div>
               </div>
             </section>
 
-            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+            <section
+              id="offerings-section"
+              className={sectionClass("offerings")}
+            >
               <h3 className="text-base font-semibold">دسته‌بندی و برند</h3>
 
               <OfferingPicker
@@ -285,7 +366,10 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
               />
             </section>
 
-            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+            <section
+              id="locations-section"
+              className={sectionClass("locations")}
+            >
               <h3 className="text-base font-semibold">ارتباط</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -313,7 +397,7 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
               <FactoryListField rows={factories} onChange={setFactories} />
             </section>
 
-            <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+            <section id="people-section" className={sectionClass("contacts")}>
               <h3 className="text-base font-semibold">افراد</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
