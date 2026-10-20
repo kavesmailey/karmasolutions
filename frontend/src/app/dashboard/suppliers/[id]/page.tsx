@@ -17,6 +17,25 @@ type SupplierOffering = {
   brands: { name_fa: string | null; name_en: string | null } | null
 }
 
+type SupplierLocation = {
+  kind: string
+  address: string | null
+  phone: string | null
+  created_at: string
+}
+
+type SupplierContact = {
+  role: string
+  full_name: string
+  phone: string | null
+  created_at: string
+}
+
+const ACTIVITY_LABELS: Record<string, string> = {
+  production: "تولید",
+  supply: "تأمین",
+}
+
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("fa-IR", {
     year: "numeric",
@@ -48,7 +67,7 @@ export default async function SupplierDetailPage({
   const { data: supplier, error } = await supabase
     .from("suppliers")
     .select(
-      "*, rejection_reason, supplier_offerings(categories(name), brands(name_fa, name_en))",
+      "*, rejection_reason, supplier_offerings(categories(name), brands(name_fa, name_en)), supplier_locations(kind, address, phone, created_at), supplier_contacts(role, full_name, phone, created_at)",
     )
     .eq("id", id)
     .maybeSingle()
@@ -82,6 +101,9 @@ export default async function SupplierDetailPage({
         .maybeSingle()
     : { data: null }
 
+  const canSeePeople =
+    roleRow?.role === "admin" || roleRow?.role === "editor"
+
   const canDecide =
     roleRow?.role === "admin" && supplier.status === "pending_review"
 
@@ -98,6 +120,34 @@ export default async function SupplierDetailPage({
     const brand = offering.brands ? brandLabel(offering.brands) : ""
     return `${categoryName} — ${brand}`
   })
+
+  const locations: SupplierLocation[] = (
+    (supplier.supplier_locations as unknown as SupplierLocation[] | null) ?? []
+  )
+    .slice()
+    .sort((a, b) => a.created_at.localeCompare(b.created_at))
+
+  const contacts: SupplierContact[] = (
+    (supplier.supplier_contacts as unknown as SupplierContact[] | null) ?? []
+  )
+    .slice()
+    .sort((a, b) => a.created_at.localeCompare(b.created_at))
+
+  const headOffice = locations.find((location) => location.kind === "head_office")
+  const factories = locations.filter((location) => location.kind === "factory")
+
+  const ceo = contacts.find((contact) => contact.role === "ceo")
+  const boardMembers = contacts.filter((contact) => contact.role === "board_member")
+  const salesManagers = contacts.filter((contact) => contact.role === "sales_manager")
+  const technicalManagers = contacts.filter(
+    (contact) => contact.role === "technical_manager",
+  )
+
+  const activityLabel = (
+    (supplier.activity_types as string[] | null) ?? []
+  )
+    .map((activity) => ACTIVITY_LABELS[activity] ?? activity)
+    .join("، ")
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 rounded-xl border bg-card p-6">
@@ -135,17 +185,156 @@ export default async function SupplierDetailPage({
             <dt className="font-medium text-muted-foreground">توضیحات</dt>
             <dd>{supplier.description || "—"}</dd>
 
-            <dt className="font-medium text-muted-foreground">تلفن</dt>
-            <dd>{supplier.phone || "—"}</dd>
-
             <dt className="font-medium text-muted-foreground">ایمیل</dt>
             <dd>{supplier.email || "—"}</dd>
 
             <dt className="font-medium text-muted-foreground">وبسایت</dt>
             <dd>{supplier.website || "—"}</dd>
 
-            <dt className="font-medium text-muted-foreground">آدرس</dt>
-            <dd>{supplier.address || "—"}</dd>
+            <dt className="font-medium text-muted-foreground">حیطه فعالیت</dt>
+            <dd>{activityLabel || "—"}</dd>
+
+            <dt className="font-medium text-muted-foreground">شماره ثبت</dt>
+            <dd>
+              {supplier.registration_number ? (
+                <span dir="ltr">{supplier.registration_number}</span>
+              ) : (
+                "—"
+              )}
+            </dd>
+
+            <dt className="font-medium text-muted-foreground">سال ثبت</dt>
+            <dd>{supplier.registration_year || "—"}</dd>
+
+            <dt className="font-medium text-muted-foreground">شناسه ملی</dt>
+            <dd>
+              {supplier.national_id ? (
+                <span dir="ltr">{supplier.national_id}</span>
+              ) : (
+                "—"
+              )}
+            </dd>
+
+            <dt className="font-medium text-muted-foreground">دفتر مرکزی</dt>
+            <dd>
+              {headOffice ? (
+                <>
+                  <div>{headOffice.address || "—"}</div>
+                  {headOffice.phone && (
+                    <div>
+                      <span dir="ltr">{headOffice.phone}</span>
+                    </div>
+                  )}
+                </>
+              ) : (
+                "—"
+              )}
+            </dd>
+
+            <dt className="font-medium text-muted-foreground">کارخانه‌ها</dt>
+            <dd>
+              {factories.length > 0 ? (
+                <ul className="space-y-1">
+                  {factories.map((factory, index) => (
+                    <li key={index}>
+                      {factory.address || "—"}
+                      {factory.phone && (
+                        <>
+                          {" — "}
+                          <span dir="ltr">{factory.phone}</span>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                "—"
+              )}
+            </dd>
+
+            {canSeePeople && (
+              <>
+                <dt className="font-medium text-muted-foreground">مدیرعامل</dt>
+                <dd>
+                  {ceo ? (
+                    <>
+                      {ceo.full_name}
+                      {ceo.phone && (
+                        <>
+                          {" — "}
+                          <span dir="ltr">{ceo.phone}</span>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+
+                <dt className="font-medium text-muted-foreground">اعضای هیئت‌مدیره</dt>
+                <dd>
+                  {boardMembers.length > 0 ? (
+                    <ul className="space-y-1">
+                      {boardMembers.map((contact, index) => (
+                        <li key={index}>
+                          {contact.full_name}
+                          {contact.phone && (
+                            <>
+                              {" — "}
+                              <span dir="ltr">{contact.phone}</span>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+
+                <dt className="font-medium text-muted-foreground">مدیران فروش</dt>
+                <dd>
+                  {salesManagers.length > 0 ? (
+                    <ul className="space-y-1">
+                      {salesManagers.map((contact, index) => (
+                        <li key={index}>
+                          {contact.full_name}
+                          {contact.phone && (
+                            <>
+                              {" — "}
+                              <span dir="ltr">{contact.phone}</span>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+
+                <dt className="font-medium text-muted-foreground">مدیران فنی</dt>
+                <dd>
+                  {technicalManagers.length > 0 ? (
+                    <ul className="space-y-1">
+                      {technicalManagers.map((contact, index) => (
+                        <li key={index}>
+                          {contact.full_name}
+                          {contact.phone && (
+                            <>
+                              {" — "}
+                              <span dir="ltr">{contact.phone}</span>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+              </>
+            )}
 
             <dt className="font-medium text-muted-foreground">دسته‌بندی و برند</dt>
             <dd>
