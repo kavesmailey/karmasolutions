@@ -21,8 +21,16 @@ export type CreateSupplierInput = {
   offerings: Offering[]
 }
 
+export type SupplierFormField =
+  | "name"
+  | "registrationYear"
+  | "nationalId"
+  | "contacts"
+  | "locations"
+
 export type CreateSupplierResult = {
   error: string | null
+  field?: SupplierFormField
 }
 
 export async function createSupplier(
@@ -50,7 +58,7 @@ export async function createSupplier(
 
   const name = input.name.trim()
   if (!name) {
-    return { error: "وارد کردن نام الزامی است." }
+    return { error: "وارد کردن نام الزامی است.", field: "name" }
   }
 
   const description = input.description.trim()
@@ -91,7 +99,7 @@ export async function createSupplier(
     }
 
     if (!fullName) {
-      return { error: "نام فرد الزامی است." }
+      return { error: "نام فرد الزامی است.", field: "contacts" }
     }
 
     contacts.push({ role: contact.role, full_name: fullName, phone })
@@ -105,20 +113,23 @@ export async function createSupplier(
       year < 1300 ||
       year > 1500
     ) {
-      return { error: "سال ثبت باید عددی بین ۱۳۰۰ و ۱۵۰۰ باشد." }
+      return {
+        error: "سال ثبت باید عددی بین ۱۳۰۰ و ۱۵۰۰ باشد.",
+        field: "registrationYear",
+      }
     }
   }
 
   if (nationalId && !/^\d{11}$/.test(nationalId)) {
-    return { error: "شناسه ملی باید ۱۱ رقم باشد." }
+    return { error: "شناسه ملی باید ۱۱ رقم باشد.", field: "nationalId" }
   }
 
   if (locations.filter((location) => location.kind === "head_office").length > 1) {
-    return { error: "فقط یک دفتر مرکزی می‌توان ثبت کرد." }
+    return { error: "فقط یک دفتر مرکزی می‌توان ثبت کرد.", field: "locations" }
   }
 
   if (contacts.filter((contact) => contact.role === "ceo").length > 1) {
-    return { error: "فقط یک مدیرعامل می‌توان ثبت کرد." }
+    return { error: "فقط یک مدیرعامل می‌توان ثبت کرد.", field: "contacts" }
   }
 
   const offeringRows: {
@@ -200,7 +211,7 @@ export async function createSupplier(
   })
 
   if (rpcError) {
-    return { error: mapRpcError(rpcError) }
+    return mapRpcError(rpcError)
   }
 
   redirect("/dashboard")
@@ -250,30 +261,39 @@ async function findBrandId(
   return { id: null, error: null }
 }
 
-function mapRpcError(error: { code?: string; message?: string }): string {
+function mapRpcError(error: {
+  code?: string
+  message?: string
+}): { error: string; field?: SupplierFormField } {
   const message = error.message ?? ""
 
   if (message.includes("suppliers_national_id_key")) {
-    return "این شناسه ملی قبلاً ثبت شده است."
+    return {
+      error: "این شناسه ملی قبلاً ثبت شده است.",
+      field: "nationalId",
+    }
   }
   if (message.includes("supplier_contacts_one_ceo")) {
-    return "فقط یک مدیرعامل می‌توان ثبت کرد."
+    return { error: "فقط یک مدیرعامل می‌توان ثبت کرد.", field: "contacts" }
   }
   if (message.includes("supplier_locations_one_head_office")) {
-    return "فقط یک دفتر مرکزی می‌توان ثبت کرد."
+    return { error: "فقط یک دفتر مرکزی می‌توان ثبت کرد.", field: "locations" }
   }
   if (message.includes("suppliers_national_id_format")) {
-    return "شناسه ملی باید ۱۱ رقم باشد."
+    return { error: "شناسه ملی باید ۱۱ رقم باشد.", field: "nationalId" }
   }
   if (message.includes("suppliers_registration_year_check")) {
-    return "سال ثبت باید عددی بین ۱۳۰۰ و ۱۵۰۰ باشد."
+    return {
+      error: "سال ثبت باید عددی بین ۱۳۰۰ و ۱۵۰۰ باشد.",
+      field: "registrationYear",
+    }
   }
   if (error.code === "42501") {
-    return "شما اجازه ایجاد تأمین‌کننده را ندارید."
+    return { error: "شما اجازه ایجاد تأمین‌کننده را ندارید." }
   }
 
   console.error(error)
-  return "ثبت تأمین‌کننده ناموفق بود."
+  return { error: "ثبت تأمین‌کننده ناموفق بود." }
 }
 
 function escapeLike(value: string): string {
