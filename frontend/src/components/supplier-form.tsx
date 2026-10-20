@@ -17,6 +17,14 @@ import {
   type Offering,
 } from "@/components/offering-picker"
 import type { Brand } from "@/lib/brand-names"
+import {
+  PersonListField,
+  type PersonRow,
+} from "@/components/person-list-field"
+import {
+  FactoryListField,
+  type FactoryRow,
+} from "@/components/factory-list-field"
 import { createSupplier } from "@/app/dashboard/suppliers/new/actions"
 
 type SupplierFormProps = {
@@ -28,14 +36,32 @@ type SupplierFormProps = {
 export function SupplierForm({ categories, brands }: SupplierFormProps) {
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
-  const [phone, setPhone] = useState("")
   const [email, setEmail] = useState("")
   const [website, setWebsite] = useState("")
-  const [address, setAddress] = useState("")
+  const [activityTypes, setActivityTypes] = useState<string[]>([])
+  const [registrationNumber, setRegistrationNumber] = useState("")
+  const [registrationYear, setRegistrationYear] = useState("")
+  const [nationalId, setNationalId] = useState("")
+  const [headOfficeAddress, setHeadOfficeAddress] = useState("")
+  const [headOfficePhone, setHeadOfficePhone] = useState("")
+  const [ceoName, setCeoName] = useState("")
+  const [ceoPhone, setCeoPhone] = useState("")
+  const [boardMembers, setBoardMembers] = useState<PersonRow[]>([])
+  const [salesManagers, setSalesManagers] = useState<PersonRow[]>([])
+  const [technicalManagers, setTechnicalManagers] = useState<PersonRow[]>([])
+  const [factories, setFactories] = useState<FactoryRow[]>([])
   const [offerings, setOfferings] = useState<Offering[]>([])
   const [offeringError, setOfferingError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
+
+  function toggleActivityType(value: string) {
+    setActivityTypes((current) =>
+      current.includes(value)
+        ? current.filter((type) => type !== value)
+        : [...current, value],
+    )
+  }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -48,14 +74,74 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
 
     setOfferingError(null)
 
+    const locations: {
+      kind: "head_office" | "factory"
+      address: string
+      phone: string
+    }[] = []
+
+    if (headOfficeAddress.trim() || headOfficePhone.trim()) {
+      locations.push({
+        kind: "head_office",
+        address: headOfficeAddress,
+        phone: headOfficePhone,
+      })
+    }
+
+    for (const factory of factories) {
+      locations.push({
+        kind: "factory",
+        address: factory.address,
+        phone: factory.phone,
+      })
+    }
+
+    const contacts: {
+      role: "ceo" | "board_member" | "sales_manager" | "technical_manager"
+      fullName: string
+      phone: string
+    }[] = []
+
+    if (ceoName.trim() || ceoPhone.trim()) {
+      contacts.push({ role: "ceo", fullName: ceoName, phone: ceoPhone })
+    }
+
+    for (const member of boardMembers) {
+      contacts.push({
+        role: "board_member",
+        fullName: member.fullName,
+        phone: member.phone,
+      })
+    }
+
+    for (const manager of salesManagers) {
+      contacts.push({
+        role: "sales_manager",
+        fullName: manager.fullName,
+        phone: manager.phone,
+      })
+    }
+
+    for (const manager of technicalManagers) {
+      contacts.push({
+        role: "technical_manager",
+        fullName: manager.fullName,
+        phone: manager.phone,
+      })
+    }
+
     startTransition(async () => {
       const result = await createSupplier({
         name,
         description,
-        phone,
         email,
         website,
-        address,
+        activityTypes,
+        registrationNumber,
+        registrationYear,
+        nationalId,
+        locations,
+        contacts,
         offerings,
       })
 
@@ -83,6 +169,66 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
           </div>
 
           <div className="space-y-2">
+            <Label>حیطه فعالیت</Label>
+            <div className="flex items-center gap-4">
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  value="production"
+                  checked={activityTypes.includes("production")}
+                  onChange={() => toggleActivityType("production")}
+                />
+                تولید
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  value="supply"
+                  checked={activityTypes.includes("supply")}
+                  onChange={() => toggleActivityType("supply")}
+                />
+                تأمین
+              </label>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="registrationNumber">شماره ثبت</Label>
+              <Input
+                id="registrationNumber"
+                value={registrationNumber}
+                onChange={(e) => setRegistrationNumber(e.target.value)}
+                dir="ltr"
+                inputMode="numeric"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="registrationYear">سال ثبت (شمسی)</Label>
+              <Input
+                id="registrationYear"
+                value={registrationYear}
+                onChange={(e) => setRegistrationYear(e.target.value)}
+                dir="ltr"
+                inputMode="numeric"
+                placeholder="مثلاً ۱۳۹۰"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="nationalId">شناسه ملی</Label>
+              <Input
+                id="nationalId"
+                value={nationalId}
+                onChange={(e) => setNationalId(e.target.value)}
+                dir="ltr"
+                inputMode="numeric"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
             <Label htmlFor="description">توضیحات</Label>
             <Textarea
               id="description"
@@ -92,15 +238,6 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="phone">تلفن</Label>
-              <Input
-                id="phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </div>
-
             <div className="space-y-2">
               <Label htmlFor="email">ایمیل</Label>
               <Input
@@ -119,15 +256,6 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
                 onChange={(e) => setWebsite(e.target.value)}
               />
             </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="address">آدرس</Label>
-              <Input
-                id="address"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-              />
-            </div>
           </div>
 
           <OfferingPicker
@@ -140,6 +268,84 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
           {offeringError && (
             <p className="text-sm text-red-600">{offeringError}</p>
           )}
+
+          <div className="space-y-6">
+            <h3 className="text-base font-semibold">افراد</h3>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="ceoName">مدیرعامل</Label>
+                <Input
+                  id="ceoName"
+                  value={ceoName}
+                  onChange={(e) => setCeoName(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="ceoPhone">تلفن مدیرعامل</Label>
+                <Input
+                  id="ceoPhone"
+                  value={ceoPhone}
+                  onChange={(e) => setCeoPhone(e.target.value)}
+                  dir="ltr"
+                  inputMode="tel"
+                />
+              </div>
+            </div>
+
+            <PersonListField
+              label="اعضای هیئت‌مدیره"
+              addLabel="افزودن عضو هیئت‌مدیره"
+              idPrefix="board"
+              rows={boardMembers}
+              onChange={setBoardMembers}
+            />
+
+            <PersonListField
+              label="مدیران فروش"
+              addLabel="افزودن مدیر فروش"
+              idPrefix="sales"
+              rows={salesManagers}
+              onChange={setSalesManagers}
+            />
+
+            <PersonListField
+              label="مدیران فنی"
+              addLabel="افزودن مدیر فنی"
+              idPrefix="technical"
+              rows={technicalManagers}
+              onChange={setTechnicalManagers}
+            />
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="text-base font-semibold">ارتباط</h3>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="headOfficeAddress">آدرس دفتر مرکزی</Label>
+                <Input
+                  id="headOfficeAddress"
+                  value={headOfficeAddress}
+                  onChange={(e) => setHeadOfficeAddress(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="headOfficePhone">تلفن دفتر مرکزی</Label>
+                <Input
+                  id="headOfficePhone"
+                  value={headOfficePhone}
+                  onChange={(e) => setHeadOfficePhone(e.target.value)}
+                  dir="ltr"
+                  inputMode="tel"
+                />
+              </div>
+            </div>
+
+            <FactoryListField rows={factories} onChange={setFactories} />
+          </div>
 
           {error && <p className="text-sm text-red-600">{error}</p>}
 
