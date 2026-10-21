@@ -114,6 +114,12 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
       return
     }
 
+    if (!nationalId.trim()) {
+      setError("وارد کردن شناسه ملی الزامی است.")
+      setErrorField("nationalId")
+      return
+    }
+
     if (
       email.trim() &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
@@ -335,7 +341,7 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="nationalId">شناسه ملی</Label>
+                  <Label htmlFor="nationalId">شناسه ملی (الزامی)</Label>
                   <Input
                     id="nationalId"
                     value={nationalId}

@@ -120,6 +120,10 @@ export async function createSupplier(
     }
   }
 
+  if (!nationalId) {
+    return { error: "وارد کردن شناسه ملی الزامی است.", field: "nationalId" }
+  }
+
   if (nationalId && !/^\d{11}$/.test(nationalId)) {
     return { error: "شناسه ملی باید ۱۱ رقم باشد.", field: "nationalId" }
   }
@@ -290,6 +294,9 @@ function mapRpcError(error: {
   }
   if (error.code === "42501") {
     return { error: "شما اجازه ایجاد تأمین‌کننده را ندارید." }
+  }
+  if (error.code === "23502" && message.includes("national_id")) {
+    return { error: "وارد کردن شناسه ملی الزامی است.", field: "nationalId" }
   }
 
   console.error(error)
