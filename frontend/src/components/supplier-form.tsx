@@ -71,7 +71,8 @@ export function SupplierForm({
   const [isPending, startTransition] = useTransition()
 
   useEffect(() => {
-    if (!error) return
+    if (!error && !offeringError) return
+    if (!errorField) return
     const ids: Record<FormField, string> = {
       name: "name",
       email: "email",
@@ -83,11 +84,11 @@ export function SupplierForm({
       loginPhone: "loginPhone",
       loginEmail: "loginEmail",
     }
-    const id = errorField ? ids[errorField] : "form-error"
+    const id = ids[errorField]
     const element = document.getElementById(id)
     element?.scrollIntoView({ behavior: "smooth", block: "center" })
     if (element instanceof HTMLInputElement) element.focus({ preventScroll: true })
-  }, [error, errorField])
+  }, [error, offeringError, errorField])
 
   function fieldClass(field: FormField) {
     return errorField === field
@@ -96,7 +97,10 @@ export function SupplierForm({
   }
 
   function clearErrorField(field: FormField) {
-    if (errorField === field) setErrorField(null)
+    if (errorField === field) {
+      setErrorField(null)
+      setError(null)
+    }
   }
 
   function sectionClass(field: FormField) {
@@ -260,8 +264,16 @@ export function SupplierForm({
       <CardContent>
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {(error || offeringError) && (
-            <div className="sticky top-4 z-10">
-              <FormError id="form-error" message={error ?? offeringError} />
+            <div className="fixed top-4 left-1/2 z-50 w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2">
+              <FormError
+                id="form-error"
+                message={error ?? offeringError}
+                onClose={() => {
+                  setError(null)
+                  setOfferingError(null)
+                  setErrorField(null)
+                }}
+              />
             </div>
           )}
 
@@ -405,7 +417,11 @@ export function SupplierForm({
                 brands={brands}
                 categories={categories}
                 offerings={offerings}
-                onChange={setOfferings}
+                onChange={(value) => {
+                  setOfferings(value)
+                  setOfferingError(null)
+                  clearErrorField("offerings")
+                }}
               />
             </section>
 

@@ -1,9 +1,12 @@
+"use client"
+
 type FormErrorProps = {
   message: string | null
   id?: string
+  onClose?: () => void
 }
 
-export function FormError({ message, id }: FormErrorProps) {
+export function FormError({ message, id, onClose }: FormErrorProps) {
   if (!message) {
     return null
   }
@@ -12,9 +15,19 @@ export function FormError({ message, id }: FormErrorProps) {
     <div
       id={id}
       role="alert"
-      className="rounded-md bg-red-600 px-4 py-3 text-sm font-bold text-white"
+      className="flex items-start justify-between gap-3 rounded-md bg-red-600 px-4 py-3 text-sm font-bold text-white"
     >
-      {message}
+      <span>{message}</span>
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="بستن"
+          className="shrink-0 leading-none opacity-80 hover:opacity-100"
+        >
+          ✕
+        </button>
+      )}
     </div>
   )
 }
