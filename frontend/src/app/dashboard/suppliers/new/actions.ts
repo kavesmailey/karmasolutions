@@ -19,6 +19,7 @@ export type CreateSupplierInput = {
   locations: { kind: "head_office" | "factory"; address: string; phone: string }[]
   contacts: { role: "ceo" | "board_member" | "sales_manager" | "technical_manager"; fullName: string; phone: string }[]
   offerings: Offering[]
+  login?: { phone: string; email: string }
 }
 
 export type SupplierFormField =
@@ -27,6 +28,8 @@ export type SupplierFormField =
   | "nationalId"
   | "contacts"
   | "locations"
+  | "loginPhone"
+  | "loginEmail"
 
 export type CreateSupplierResult = {
   error: string | null
@@ -55,6 +58,9 @@ export async function createSupplier(
   if (!roleRow || (roleRow.role !== "admin" && roleRow.role !== "editor")) {
     return { error: "شما اجازه ایجاد تأمین‌کننده را ندارید." }
   }
+
+  const isAdmin = roleRow.role === "admin"
+  let login: { phone: string; email: string } | null = null
 
   const name = input.name.trim()
   if (!name) {
@@ -136,6 +142,32 @@ export async function createSupplier(
     return { error: "فقط یک مدیرعامل می‌توان ثبت کرد.", field: "contacts" }
   }
 
+  if (isAdmin) {
+    const loginPhone = toEnglishDigits((input.login?.phone ?? "").trim())
+    const loginEmail = (input.login?.email ?? "").trim()
+
+    if (!loginPhone) {
+      return { error: "وارد کردن موبایل ورود الزامی است.", field: "loginPhone" }
+    }
+
+    if (!/^09\d{9}$/.test(loginPhone)) {
+      return {
+        error: "موبایل ورود باید ۱۱ رقم و با ۰۹ شروع شود.",
+        field: "loginPhone",
+      }
+    }
+
+    if (!loginEmail) {
+      return { error: "وارد کردن ایمیل ورود الزامی است.", field: "loginEmail" }
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail)) {
+      return { error: "ایمیل ورود معتبر نیست.", field: "loginEmail" }
+    }
+
+    login = { phone: loginPhone, email: loginEmail }
+  }
+
   const offeringRows: {
     brand_id: string
     category_id: string
@@ -212,6 +244,7 @@ export async function createSupplier(
     p_locations: locations,
     p_contacts: contacts,
     p_offerings: offeringRows,
+    p_login: login,
   })
 
   if (rpcError) {
@@ -297,6 +330,27 @@ function mapRpcError(error: {
   }
   if (error.code === "23502" && message.includes("national_id")) {
     return { error: "وارد کردن شناسه ملی الزامی است.", field: "nationalId" }
+  }
+  if (message.includes("supplier_logins_phone_key")) {
+    return {
+      error: "این موبایل قبلاً برای تأمین‌کننده دیگری ثبت شده است.",
+      field: "loginPhone",
+    }
+  }
+  if (message.includes("supplier_logins_email_key")) {
+    return {
+      error: "این ایمیل قبلاً برای تأمین‌کننده دیگری ثبت شده است.",
+      field: "loginEmail",
+    }
+  }
+  if (message.includes("supplier_logins_phone_format")) {
+    return {
+      error: "موبایل ورود باید ۱۱ رقم و با ۰۹ شروع شود.",
+      field: "loginPhone",
+    }
+  }
+  if (message.includes("supplier_logins_email_format")) {
+    return { error: "ایمیل ورود معتبر نیست.", field: "loginEmail" }
   }
 
   console.error(error)
