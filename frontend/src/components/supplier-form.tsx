@@ -30,6 +30,7 @@ import {
   type SupplierFormField,
 } from "@/app/dashboard/suppliers/new/actions"
 import { FormError } from "@/components/form-error"
+import { toEnglishDigits } from "@/lib/digits"
 
 type FormField = SupplierFormField | "email" | "offerings"
 
@@ -37,9 +38,14 @@ type SupplierFormProps = {
   categories: Category[]
   brands: Brand[]
   userId: string
+  isAdmin: boolean
 }
 
-export function SupplierForm({ categories, brands }: SupplierFormProps) {
+export function SupplierForm({
+  categories,
+  brands,
+  isAdmin,
+}: SupplierFormProps) {
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
   const [email, setEmail] = useState("")
@@ -57,6 +63,8 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
   const [technicalManagers, setTechnicalManagers] = useState<PersonRow[]>([])
   const [factories, setFactories] = useState<FactoryRow[]>([])
   const [offerings, setOfferings] = useState<Offering[]>([])
+  const [loginPhone, setLoginPhone] = useState("")
+  const [loginEmail, setLoginEmail] = useState("")
   const [offeringError, setOfferingError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [errorField, setErrorField] = useState<FormField | null>(null)
@@ -72,6 +80,8 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
       contacts: "people-section",
       locations: "locations-section",
       offerings: "offerings-section",
+      loginPhone: "loginPhone",
+      loginEmail: "loginEmail",
     }
     const id = errorField ? ids[errorField] : "form-error"
     const element = document.getElementById(id)
@@ -127,6 +137,32 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
       setError("ایمیل معتبر نیست.")
       setErrorField("email")
       return
+    }
+
+    if (isAdmin) {
+      if (!loginPhone.trim()) {
+        setError("وارد کردن موبایل ورود الزامی است.")
+        setErrorField("loginPhone")
+        return
+      }
+
+      if (!/^09\d{9}$/.test(toEnglishDigits(loginPhone.trim()))) {
+        setError("موبایل ورود باید ۱۱ رقم و با ۰۹ شروع شود.")
+        setErrorField("loginPhone")
+        return
+      }
+
+      if (!loginEmail.trim()) {
+        setError("وارد کردن ایمیل ورود الزامی است.")
+        setErrorField("loginEmail")
+        return
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail.trim())) {
+        setError("ایمیل ورود معتبر نیست.")
+        setErrorField("loginEmail")
+        return
+      }
     }
 
     if (offerings.length === 0) {
@@ -206,6 +242,7 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
         locations,
         contacts,
         offerings,
+        login: isAdmin ? { phone: loginPhone, email: loginEmail } : undefined,
       })
 
       if (result?.error) {
@@ -452,6 +489,55 @@ export function SupplierForm({ categories, brands }: SupplierFormProps) {
                 onChange={setTechnicalManagers}
               />
             </section>
+
+            {isAdmin && (
+              <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+                <h3 className="text-base font-semibold">اطلاعات ورود</h3>
+
+                <p className="text-sm text-muted-foreground">
+                  فقط ادمین این بخش را می‌بیند. تأمین‌کننده بعداً با این موبایل و
+                  ایمیل وارد سیستم می‌شود.
+                </p>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="loginPhone">موبایل ورود (الزامی)</Label>
+                    <Input
+                      id="loginPhone"
+                      value={loginPhone}
+                      onChange={(e) => {
+                        setLoginPhone(e.target.value)
+                        clearErrorField("loginPhone")
+                      }}
+                      dir="ltr"
+                      inputMode="tel"
+                      className={fieldClass("loginPhone")}
+                      aria-invalid={
+                        errorField === "loginPhone" ? true : undefined
+                      }
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="loginEmail">ایمیل ورود (الزامی)</Label>
+                    <Input
+                      id="loginEmail"
+                      type="email"
+                      value={loginEmail}
+                      onChange={(e) => {
+                        setLoginEmail(e.target.value)
+                        clearErrorField("loginEmail")
+                      }}
+                      dir="ltr"
+                      className={fieldClass("loginEmail")}
+                      aria-invalid={
+                        errorField === "loginEmail" ? true : undefined
+                      }
+                    />
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
 
           <button

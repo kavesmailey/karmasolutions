@@ -40,6 +40,7 @@ export default async function NewSupplierPage() {
         categories={categories ?? []}
         brands={brands ?? []}
         userId={user.id}
+        isAdmin={roleRow.role === "admin"}
       />
     </main>
   )
