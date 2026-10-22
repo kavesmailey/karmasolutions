@@ -29,42 +29,100 @@ import {
   createSupplier,
   type SupplierFormField,
 } from "@/app/dashboard/suppliers/new/actions"
+import { updateSupplier } from "@/app/dashboard/suppliers/edit-actions"
 import { FormError } from "@/components/form-error"
 import { toEnglishDigits } from "@/lib/digits"
 
 type FormField = SupplierFormField | "email" | "offerings"
+
+export type SupplierFormInitialValues = {
+  name: string
+  description: string
+  email: string
+  website: string
+  activityTypes: string[]
+  registrationNumber: string
+  registrationYear: string
+  nationalId: string
+  headOfficeAddress: string
+  headOfficePhone: string
+  ceoName: string
+  ceoPhone: string
+  boardMembers: PersonRow[]
+  salesManagers: PersonRow[]
+  technicalManagers: PersonRow[]
+  factories: FactoryRow[]
+  offerings: Offering[]
+  loginPhone: string
+  loginEmail: string
+}
 
 type SupplierFormProps = {
   categories: Category[]
   brands: Brand[]
   userId: string
   isAdmin: boolean
+  mode?: "create" | "edit"
+  supplierId?: string
+  initialValues?: SupplierFormInitialValues
 }
 
 export function SupplierForm({
   categories,
   brands,
   isAdmin,
+  mode,
+  supplierId,
+  initialValues,
 }: SupplierFormProps) {
-  const [name, setName] = useState("")
-  const [description, setDescription] = useState("")
-  const [email, setEmail] = useState("")
-  const [website, setWebsite] = useState("")
-  const [activityTypes, setActivityTypes] = useState<string[]>([])
-  const [registrationNumber, setRegistrationNumber] = useState("")
-  const [registrationYear, setRegistrationYear] = useState("")
-  const [nationalId, setNationalId] = useState("")
-  const [headOfficeAddress, setHeadOfficeAddress] = useState("")
-  const [headOfficePhone, setHeadOfficePhone] = useState("")
-  const [ceoName, setCeoName] = useState("")
-  const [ceoPhone, setCeoPhone] = useState("")
-  const [boardMembers, setBoardMembers] = useState<PersonRow[]>([])
-  const [salesManagers, setSalesManagers] = useState<PersonRow[]>([])
-  const [technicalManagers, setTechnicalManagers] = useState<PersonRow[]>([])
-  const [factories, setFactories] = useState<FactoryRow[]>([])
-  const [offerings, setOfferings] = useState<Offering[]>([])
-  const [loginPhone, setLoginPhone] = useState("")
-  const [loginEmail, setLoginEmail] = useState("")
+  const isEdit = mode === "edit" && Boolean(supplierId)
+  const [name, setName] = useState(initialValues?.name ?? "")
+  const [description, setDescription] = useState(
+    initialValues?.description ?? "",
+  )
+  const [email, setEmail] = useState(initialValues?.email ?? "")
+  const [website, setWebsite] = useState(initialValues?.website ?? "")
+  const [activityTypes, setActivityTypes] = useState<string[]>(
+    initialValues?.activityTypes ?? [],
+  )
+  const [registrationNumber, setRegistrationNumber] = useState(
+    initialValues?.registrationNumber ?? "",
+  )
+  const [registrationYear, setRegistrationYear] = useState(
+    initialValues?.registrationYear ?? "",
+  )
+  const [nationalId, setNationalId] = useState(
+    initialValues?.nationalId ?? "",
+  )
+  const [headOfficeAddress, setHeadOfficeAddress] = useState(
+    initialValues?.headOfficeAddress ?? "",
+  )
+  const [headOfficePhone, setHeadOfficePhone] = useState(
+    initialValues?.headOfficePhone ?? "",
+  )
+  const [ceoName, setCeoName] = useState(initialValues?.ceoName ?? "")
+  const [ceoPhone, setCeoPhone] = useState(initialValues?.ceoPhone ?? "")
+  const [boardMembers, setBoardMembers] = useState<PersonRow[]>(
+    initialValues?.boardMembers ?? [],
+  )
+  const [salesManagers, setSalesManagers] = useState<PersonRow[]>(
+    initialValues?.salesManagers ?? [],
+  )
+  const [technicalManagers, setTechnicalManagers] = useState<PersonRow[]>(
+    initialValues?.technicalManagers ?? [],
+  )
+  const [factories, setFactories] = useState<FactoryRow[]>(
+    initialValues?.factories ?? [],
+  )
+  const [offerings, setOfferings] = useState<Offering[]>(
+    initialValues?.offerings ?? [],
+  )
+  const [loginPhone, setLoginPhone] = useState(
+    initialValues?.loginPhone ?? "",
+  )
+  const [loginEmail, setLoginEmail] = useState(
+    initialValues?.loginEmail ?? "",
+  )
   const [offeringError, setOfferingError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [errorField, setErrorField] = useState<FormField | null>(null)
@@ -234,7 +292,7 @@ export function SupplierForm({
     }
 
     startTransition(async () => {
-      const result = await createSupplier({
+      const payload = {
         name,
         description,
         email,
@@ -247,7 +305,12 @@ export function SupplierForm({
         contacts,
         offerings,
         login: isAdmin ? { phone: loginPhone, email: loginEmail } : undefined,
-      })
+      }
+
+      const result =
+        isEdit && supplierId
+          ? await updateSupplier(supplierId, payload)
+          : await createSupplier(payload)
 
       if (result?.error) {
         setError(result.error)
@@ -259,7 +322,9 @@ export function SupplierForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>تأمین‌کننده جدید</CardTitle>
+        <CardTitle>
+          {isEdit ? "ویرایش تأمین‌کننده" : "تأمین‌کننده جدید"}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -561,7 +626,13 @@ export function SupplierForm({
             disabled={isPending}
             className={buttonVariants()}
           >
-            {isPending ? "در حال ایجاد…" : "ایجاد تأمین‌کننده"}
+            {isEdit
+              ? isPending
+                ? "در حال ذخیره…"
+                : "ذخیره تغییرات"
+              : isPending
+                ? "در حال ایجاد…"
+                : "ایجاد تأمین‌کننده"}
           </button>
         </form>
       </CardContent>
