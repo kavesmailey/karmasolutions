@@ -31,6 +31,12 @@ type SupplierContact = {
   created_at: string
 }
 
+type SupplierLogin = {
+  login_phone: string | null
+  login_email: string | null
+  auth_user_id: string | null
+}
+
 const ACTIVITY_LABELS: Record<string, string> = {
   production: "تولید",
   supply: "تأمین",
@@ -67,7 +73,7 @@ export default async function SupplierDetailPage({
   const { data: supplier, error } = await supabase
     .from("suppliers")
     .select(
-      "*, rejection_reason, supplier_offerings(categories(name), brands(name_fa, name_en)), supplier_locations(kind, address, phone, created_at), supplier_contacts(role, full_name, phone, created_at)",
+      "*, rejection_reason, supplier_offerings(categories(name), brands(name_fa, name_en)), supplier_locations(kind, address, phone, created_at), supplier_contacts(role, full_name, phone, created_at), supplier_logins(login_phone, login_email, auth_user_id)",
     )
     .eq("id", id)
     .maybeSingle()
@@ -103,6 +109,14 @@ export default async function SupplierDetailPage({
 
   const canSeePeople =
     roleRow?.role === "admin" || roleRow?.role === "editor"
+
+  const isAdmin = roleRow?.role === "admin"
+
+  const rawLogin = supplier.supplier_logins as unknown as
+    | SupplierLogin
+    | SupplierLogin[]
+    | null
+  const login = Array.isArray(rawLogin) ? (rawLogin[0] ?? null) : rawLogin
 
   const canDecide =
     roleRow?.role === "admin" && supplier.status === "pending_review"
@@ -151,9 +165,19 @@ export default async function SupplierDetailPage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 rounded-xl border bg-card p-6">
-      <Button variant="outline" nativeButton={false} render={<Link href={back.href} />}>
-        {back.label}
-      </Button>
+      <div className="flex items-center justify-between">
+        <Button variant="outline" nativeButton={false} render={<Link href={back.href} />}>
+          {back.label}
+        </Button>
+        {isAdmin && (
+          <Button
+            nativeButton={false}
+            render={<Link href={`/dashboard/suppliers/${supplier.id}/edit`} />}
+          >
+            ویرایش
+          </Button>
+        )}
+      </div>
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
@@ -371,6 +395,34 @@ export default async function SupplierDetailPage({
                       "—"
                     )}
                   </dd>
+                </dl>
+              </section>
+            )}
+
+            {isAdmin && (
+              <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+                <h3 className="text-base font-semibold">اطلاعات ورود</h3>
+                <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
+                  <dt className="font-medium text-muted-foreground">موبایل ورود</dt>
+                  <dd>
+                    {login?.login_phone ? (
+                      <span dir="ltr">{login.login_phone}</span>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
+
+                  <dt className="font-medium text-muted-foreground">ایمیل ورود</dt>
+                  <dd>
+                    {login?.login_email ? (
+                      <span dir="ltr">{login.login_email}</span>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
+
+                  <dt className="font-medium text-muted-foreground">حساب کاربری</dt>
+                  <dd>{login?.auth_user_id ? "متصل شده" : "هنوز وارد نشده"}</dd>
                 </dl>
               </section>
             )}
