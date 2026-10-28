@@ -3,8 +3,11 @@ import { NextResponse } from "next/server"
 
 // Send SMS hook for GoTrue (Supabase Auth).
 // GoTrue generates and verifies the one-time code itself; this endpoint only
-// delivers it through sms.ir. Requests must carry a valid Standard Webhooks
-// signature, otherwise nobody could be trusted to spend our SMS credit.
+// delivers it through Kavenegar (verify/lookup). Requests must carry a valid
+// Standard Webhooks signature, otherwise nobody could be trusted to spend our
+// SMS credit.
+//
+// The Kavenegar API key is part of the request URL. Never log that URL.
 
 export const runtime = "nodejs"
 
@@ -103,10 +106,10 @@ export async function POST(request: Request) {
     return errorResponse(400, "Invalid code")
   }
 
-  const apiKey = process.env.SMS_IR_API_KEY
-  const templateId = Number(process.env.SMS_IR_TEMPLATE_ID)
+  const apiKey = process.env.KAVENEGAR_API_KEY
+  const template = process.env.KAVENEGAR_TEMPLATE
 
-  if (!apiKey || !Number.isFinite(templateId) || templateId <= 0) {
+  if (!apiKey || !template) {
     // Development only: no provider configured, print the code instead.
     if (process.env.NODE_ENV !== "production") {
       console.log(`[send-sms hook] DEV code for ${mobile}: ${otp}`)
@@ -116,41 +119,33 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch("https://api.sms.ir/v1/send/verify", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        "x-api-key": apiKey,
+    const response = await fetch(
+      `https://api.kavenegar.com/v1/${encodeURIComponent(apiKey)}/verify/lookup.json`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ receptor: mobile, token: otp, template }),
+        signal: AbortSignal.timeout(10_000),
       },
-      body: JSON.stringify({
-        mobile,
-        templateId,
-        parameters: [{ name: "CODE", value: otp }],
-      }),
-      signal: AbortSignal.timeout(10_000),
-    })
+    )
 
     const data = (await response.json().catch(() => null)) as {
-      status?: number
-      message?: string
+      return?: { status?: number; message?: string }
     } | null
 
-    if (!response.ok || data?.status !== 1) {
+    if (!response.ok || data?.return?.status !== 200) {
       // Never log the key, the phone number or the code in production.
       console.error(
         "[send-sms hook] provider error",
         response.status,
-        data?.status,
-        data?.message,
+        data?.return?.status,
+        data?.return?.message,
       )
       return errorResponse(502, "Could not send SMS")
     }
-  } catch (error) {
-    console.error(
-      "[send-sms hook] provider request failed",
-      error instanceof Error ? error.message : "unknown",
-    )
+  } catch {
+    // Do not log the error object: it could include the request URL (the key).
+    console.error("[send-sms hook] provider request failed")
     return errorResponse(502, "Could not send SMS")
   }
 
