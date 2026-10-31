@@ -30,6 +30,7 @@ import {
   type SupplierFormField,
 } from "@/app/dashboard/suppliers/new/actions"
 import { updateSupplier } from "@/app/dashboard/suppliers/edit-actions"
+import { registerSupplier } from "@/app/dashboard/register/actions"
 import { FormError } from "@/components/form-error"
 import { toEnglishDigits } from "@/lib/digits"
 
@@ -62,7 +63,8 @@ type SupplierFormProps = {
   brands: Brand[]
   userId: string
   isAdmin: boolean
-  mode?: "create" | "edit"
+  mode?: "create" | "edit" | "register"
+  verifiedPhone?: string
   supplierId?: string
   initialValues?: SupplierFormInitialValues
 }
@@ -72,10 +74,12 @@ export function SupplierForm({
   brands,
   isAdmin,
   mode,
+  verifiedPhone,
   supplierId,
   initialValues,
 }: SupplierFormProps) {
   const isEdit = mode === "edit" && Boolean(supplierId)
+  const isRegister = mode === "register"
   const [name, setName] = useState(initialValues?.name ?? "")
   const [description, setDescription] = useState(
     initialValues?.description ?? "",
@@ -227,6 +231,20 @@ export function SupplierForm({
       }
     }
 
+    if (isRegister) {
+      if (!loginEmail.trim()) {
+        setError("وارد کردن ایمیل الزامی است.")
+        setErrorField("loginEmail")
+        return
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail.trim())) {
+        setError("ایمیل معتبر نیست.")
+        setErrorField("loginEmail")
+        return
+      }
+    }
+
     if (offerings.length === 0) {
       setOfferingError("لطفاً حداقل یک برند و دسته‌بندی اضافه کنید.")
       setErrorField("offerings")
@@ -304,11 +322,16 @@ export function SupplierForm({
         locations,
         contacts,
         offerings,
-        login: isAdmin ? { phone: loginPhone, email: loginEmail } : undefined,
+        login: isAdmin
+          ? { phone: loginPhone, email: loginEmail }
+          : isRegister
+            ? { phone: verifiedPhone ?? "", email: loginEmail }
+            : undefined,
       }
 
-      const result =
-        isEdit && supplierId
+      const result = isRegister
+        ? await registerSupplier(payload)
+        : isEdit && supplierId
           ? await updateSupplier(supplierId, payload)
           : await createSupplier(payload)
 
@@ -323,7 +346,11 @@ export function SupplierForm({
     <Card>
       <CardHeader>
         <CardTitle>
-          {isEdit ? "ویرایش تأمین‌کننده" : "تأمین‌کننده جدید"}
+          {isRegister
+            ? "ثبت‌نام تأمین‌کننده"
+            : isEdit
+              ? "ویرایش تأمین‌کننده"
+              : "تأمین‌کننده جدید"}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -571,6 +598,48 @@ export function SupplierForm({
               />
             </section>
 
+            {isRegister && (
+              <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
+                <h3 className="text-base font-semibold">اطلاعات ورود</h3>
+
+                <p className="text-sm text-muted-foreground">
+                  با همین موبایل و کد پیامک‌شده وارد می‌شوید. ایمیل برای
+                  ارتباط‌های بعدی لازم است.
+                </p>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="verifiedPhone">موبایل ورود</Label>
+                    <Input
+                      id="verifiedPhone"
+                      value={verifiedPhone ?? ""}
+                      readOnly
+                      disabled
+                      dir="ltr"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="loginEmail">ایمیل (الزامی)</Label>
+                    <Input
+                      id="loginEmail"
+                      type="email"
+                      value={loginEmail}
+                      onChange={(e) => {
+                        setLoginEmail(e.target.value)
+                        clearErrorField("loginEmail")
+                      }}
+                      dir="ltr"
+                      className={fieldClass("loginEmail")}
+                      aria-invalid={
+                        errorField === "loginEmail" ? true : undefined
+                      }
+                    />
+                  </div>
+                </div>
+              </section>
+            )}
+
             {isAdmin && (
               <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
                 <h3 className="text-base font-semibold">اطلاعات ورود</h3>
@@ -626,7 +695,11 @@ export function SupplierForm({
             disabled={isPending}
             className={buttonVariants()}
           >
-            {isEdit
+            {isRegister
+              ? isPending
+                ? "در حال ثبت…"
+                : "ثبت‌نام و ارسال برای بررسی"
+              : isEdit
               ? isPending
                 ? "در حال ذخیره…"
                 : "ذخیره تغییرات"
