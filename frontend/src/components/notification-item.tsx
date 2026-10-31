@@ -50,6 +50,13 @@ export function NotificationItem({
             </p>
           )}
 
+          {notification.type === "updated" && (
+            <p>
+              اطلاعات «{supplierName}» توسط {notification.actor_email} ویرایش شد
+              و منتظر بررسی است.
+            </p>
+          )}
+
           {notification.type === "approved" && (
             <p>تامین‌کننده «{supplierName}» تایید شد.</p>
           )}
@@ -67,7 +74,9 @@ export function NotificationItem({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          {notification.type === "submitted" && notification.supplier_id && (
+          {(notification.type === "submitted" ||
+            notification.type === "updated") &&
+            notification.supplier_id && (
             <Button nativeButton={false}
               variant="ghost"
               size="sm"
@@ -97,7 +106,9 @@ export function NotificationItem({
         </div>
       </div>
 
-      {notification.type === "submitted" && notification.supplier_id && (
+      {(notification.type === "submitted" ||
+        notification.type === "updated") &&
+        notification.supplier_id && (
         <div className="mt-3">
           <SupplierDecisionActions supplierId={notification.supplier_id} />
         </div>
