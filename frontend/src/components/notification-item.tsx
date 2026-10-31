@@ -15,6 +15,7 @@ export type Notification = {
   suppliers: {
     name: string
     rejection_reason: string | null
+    status_reason: string | null
   } | null
 }
 
@@ -70,6 +71,24 @@ export function NotificationItem({
             </>
           )}
 
+          {notification.type === "needs_revision" && (
+            <>
+              <p>اطلاعات «{supplierName}» نیاز به اصلاح دارد.</p>
+              <p className="text-muted-foreground">
+                دلیل: {notification.suppliers?.status_reason}
+              </p>
+            </>
+          )}
+
+          {notification.type === "inactive" && (
+            <>
+              <p>شرکت «{supplierName}» غیرفعال شد.</p>
+              <p className="text-muted-foreground">
+                دلیل: {notification.suppliers?.status_reason}
+              </p>
+            </>
+          )}
+
           <p className="text-xs text-muted-foreground">{date}</p>
         </div>
 
@@ -91,7 +110,9 @@ export function NotificationItem({
           )}
 
           {(notification.type === "approved" ||
-            notification.type === "rejected") && (
+            notification.type === "rejected" ||
+            notification.type === "needs_revision" ||
+            notification.type === "inactive") && (
             <Button
               variant="outline"
               size="sm"

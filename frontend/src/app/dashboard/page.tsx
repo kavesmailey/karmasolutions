@@ -22,7 +22,7 @@ export default async function DashboardPage() {
   const { data: notifications, error } = await supabase
     .from("notifications")
     .select(
-      "id, type, actor_email, created_at, supplier_id, suppliers(name, rejection_reason)",
+      "id, type, actor_email, created_at, supplier_id, suppliers(name, rejection_reason, status_reason)",
     )
     .is("read_at", null)
     .order("created_at", { ascending: false })
