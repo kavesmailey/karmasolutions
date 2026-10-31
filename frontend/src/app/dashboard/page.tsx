@@ -1,7 +1,15 @@
+import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import { getCurrentUserWithRole } from "@/lib/auth"
 import { NotificationItem, type Notification } from "@/components/notification-item"
 
 export default async function DashboardPage() {
+  const currentUser = await getCurrentUserWithRole()
+
+  if (currentUser?.role === "vendor") {
+    redirect("/dashboard/my-company")
+  }
+
   const supabase = await createClient()
 
   const { data: notifications, error } = await supabase
