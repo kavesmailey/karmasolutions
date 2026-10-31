@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server"
 export type CurrentUserWithRole = {
   userId: string
   email: string
+  phone: string
   role: string | null
 }
 
@@ -26,6 +27,7 @@ export async function getCurrentUserWithRole(): Promise<CurrentUserWithRole | nu
   return {
     userId: user.id,
     email: user.email ?? "",
+    phone: user.phone ?? "",
     role: roleRow?.role ?? null,
   }
 }

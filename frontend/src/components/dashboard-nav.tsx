@@ -11,14 +11,21 @@ import {
 
 const items = [
   { href: "/dashboard", label: "خانه", icon: Home },
-  { href: "/dashboard/suppliers", label: "لیست تامین‌کنندگان", icon: Building2 },
+  {
+    href: "/dashboard/suppliers",
+    label: "لیست تامین‌کنندگان",
+    icon: Building2,
+    hiddenFor: ["vendor"],
+  },
   { href: "/dashboard/users", label: "کاربران", icon: Users, adminOnly: true },
 ]
 
 export function DashboardNav({ role }: { role: string }) {
   const pathname = usePathname()
   const visibleItems = items.filter(
-    (item) => !item.adminOnly || role === "admin",
+    (item) =>
+      (!item.adminOnly || role === "admin") &&
+      (!item.hiddenFor || !item.hiddenFor.includes(role)),
   )
 
   return (

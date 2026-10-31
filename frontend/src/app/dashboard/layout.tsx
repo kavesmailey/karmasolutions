@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+import { User } from "lucide-react"
 import { getCurrentUserWithRole } from "@/lib/auth"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import {
@@ -30,7 +31,24 @@ export default async function DashboardLayout({
   }
 
   const email = currentUser.email
+  const phone = currentUser.phone
   const role = currentUser.role ?? "ندارد"
+
+  const identifier = email
+    ? email
+    : phone
+      ? phone.replace(/^98/, "0")
+      : ""
+
+  const roleLabels: Record<string, string> = {
+    admin: "مدیر",
+    editor: "ویرایشگر",
+    vendor: "تأمین‌کننده",
+    viewer: "بازدیدکننده",
+  }
+  const roleLabel = currentUser.role
+    ? (roleLabels[currentUser.role] ?? currentUser.role)
+    : "ندارد"
 
   const now = new Date()
   const weekday = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
@@ -62,15 +80,19 @@ export default async function DashboardLayout({
                 render={
                   <Avatar>
                     <AvatarFallback>
-                      {email.charAt(0).toUpperCase()}
+                      {email ? (
+                        email.charAt(0).toUpperCase()
+                      ) : (
+                        <User className="size-4" />
+                      )}
                     </AvatarFallback>
                   </Avatar>
                 }
               />
             <DropdownMenuContent align="end" className="w-80">
               <div className="px-2 py-1.5 text-sm">
-                <p className="truncate">{email}</p>
-                <p className="truncate text-muted-foreground">{role}</p>
+                <p className="truncate">{identifier}</p>
+                <p className="truncate text-muted-foreground">{roleLabel}</p>
               </div>
               <DropdownMenuSeparator />
               <SignOutMenuItem />
