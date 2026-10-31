@@ -6,11 +6,18 @@ import { NotificationItem, type Notification } from "@/components/notification-i
 export default async function DashboardPage() {
   const currentUser = await getCurrentUserWithRole()
 
-  if (currentUser?.role === "vendor") {
-    redirect("/dashboard/my-company")
-  }
-
   const supabase = await createClient()
+
+  if (currentUser?.role === "vendor") {
+    const { data: suppliers } = await supabase
+      .from("suppliers")
+      .select("id")
+      .limit(1)
+
+    if (!suppliers || suppliers.length === 0) {
+      redirect("/dashboard/register")
+    }
+  }
 
   const { data: notifications, error } = await supabase
     .from("notifications")

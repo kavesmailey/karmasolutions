@@ -21,6 +21,7 @@ const items = [
 ]
 
 const vendorItems = [
+  { href: "/dashboard", label: "خانه", icon: Home },
   { href: "/dashboard/my-company", label: "اطلاعات من", icon: Building2 },
   {
     href: "/dashboard/my-company/documents",
