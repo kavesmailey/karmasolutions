@@ -79,7 +79,7 @@ export default async function SupplierDetailPage({
   searchParams,
 }: PageProps<"/dashboard/suppliers/[id]">) {
   const { id } = await params
-  const { from } = await searchParams
+  const { from, tab } = await searchParams
   const supabase = await createClient()
 
   const back =
@@ -230,6 +230,21 @@ export default async function SupplierDetailPage({
 
   const isAdmin = role === "admin"
 
+  const showTabs = role === "admin" || role === "editor"
+
+  let historyCount = 0
+  if (showTabs) {
+    const { count } = await supabase
+      .from("supplier_change_log")
+      .select("id", { count: "exact", head: true })
+      .eq("supplier_id", id)
+    historyCount = count ?? 0
+  }
+
+  const detailsHref = from ? `?from=${from}` : "?"
+  const historyHref = from ? `?from=${from}&tab=history` : "?tab=history"
+  const isHistoryTab = tab === "history"
+
   const rawLogin = supplier.supplier_logins as unknown as
     | SupplierLogin
     | SupplierLogin[]
@@ -297,6 +312,34 @@ export default async function SupplierDetailPage({
         )}
       </div>
 
+      {showTabs && (
+        <div className="flex gap-6 border-b">
+          <Link
+            href={detailsHref}
+            className={
+              isHistoryTab
+                ? "pb-2 text-sm text-muted-foreground"
+                : "border-b-2 border-primary pb-2 text-sm font-medium"
+            }
+          >
+            اطلاعات
+          </Link>
+          <Link
+            href={historyHref}
+            className={
+              isHistoryTab
+                ? "border-b-2 border-primary pb-2 text-sm font-medium"
+                : "pb-2 text-sm text-muted-foreground"
+            }
+          >
+            تاریخچه ({historyCount})
+          </Link>
+        </div>
+      )}
+
+      {showTabs && isHistoryTab ? (
+        <SupplierHistory supplierId={id} />
+      ) : (
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle>{supplier.name}</CardTitle>
@@ -560,9 +603,6 @@ export default async function SupplierDetailPage({
           )}
         </CardContent>
       </Card>
-
-      {(role === "admin" || role === "editor") && (
-        <SupplierHistory supplierId={id} />
       )}
     </div>
   )
