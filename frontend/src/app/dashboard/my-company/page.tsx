@@ -1,7 +1,9 @@
+import Link from "next/link"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUserWithRole } from "@/lib/auth"
 import { StatusBadge } from "@/components/status-badge"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -133,6 +135,16 @@ export default async function MyCompanyPage() {
           <p className="text-sm text-muted-foreground">
             {STATUS_NOTES[supplier.status] ?? ""}
           </p>
+          {supplier.status !== "inactive" && (
+            <Button
+              variant="outline"
+              nativeButton={false}
+              render={<Link href="/dashboard/my-company/edit" />}
+            >
+              ویرایش اطلاعات
+            </Button>
+          )}
+
           {reason && (
             <p className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-700">
               دلیل: {reason}

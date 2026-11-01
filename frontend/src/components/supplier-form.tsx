@@ -31,6 +31,7 @@ import {
 } from "@/app/dashboard/suppliers/new/actions"
 import { updateSupplier } from "@/app/dashboard/suppliers/edit-actions"
 import { registerSupplier } from "@/app/dashboard/register/actions"
+import { updateMySupplier } from "@/app/dashboard/my-company/edit/actions"
 import { FormError } from "@/components/form-error"
 import { toEnglishDigits } from "@/lib/digits"
 
@@ -63,7 +64,7 @@ type SupplierFormProps = {
   brands: Brand[]
   userId: string
   isAdmin: boolean
-  mode?: "create" | "edit" | "register"
+  mode?: "create" | "edit" | "register" | "vendor-edit"
   verifiedPhone?: string
   supplierId?: string
   initialValues?: SupplierFormInitialValues
@@ -80,6 +81,12 @@ export function SupplierForm({
 }: SupplierFormProps) {
   const isEdit = mode === "edit" && Boolean(supplierId)
   const isRegister = mode === "register"
+  const isVendorEdit = mode === "vendor-edit"
+  // a vendor cannot change what is already filled in
+  const lock = (initial?: string) =>
+    isVendorEdit && Boolean(initial && initial.trim())
+  const lockActivity =
+    isVendorEdit && (initialValues?.activityTypes.length ?? 0) > 0
   const [name, setName] = useState(initialValues?.name ?? "")
   const [description, setDescription] = useState(
     initialValues?.description ?? "",
@@ -329,9 +336,11 @@ export function SupplierForm({
             : undefined,
       }
 
-      const result = isRegister
-        ? await registerSupplier(payload)
-        : isEdit && supplierId
+      const result = isVendorEdit
+        ? await updateMySupplier(payload)
+        : isRegister
+          ? await registerSupplier(payload)
+          : isEdit && supplierId
           ? await updateSupplier(supplierId, payload)
           : await createSupplier(payload)
 
@@ -346,7 +355,9 @@ export function SupplierForm({
     <Card>
       <CardHeader>
         <CardTitle>
-          {isRegister
+          {isVendorEdit
+            ? "ویرایش اطلاعات شرکت"
+            : isRegister
             ? "ثبت‌نام تأمین‌کننده"
             : isEdit
               ? "ویرایش تأمین‌کننده"
@@ -354,6 +365,16 @@ export function SupplierForm({
         </CardTitle>
       </CardHeader>
       <CardContent>
+        {isVendorEdit && (
+          <p className="mb-6 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
+            نام، شناسه ملی و هر اطلاعاتی که قبلاً ثبت شده قفل است؛ فقط خانه‌های
+            خالی را می‌توانید پر کنید. آدرس‌ها، افراد، برندها و دسته‌بندی‌ها
+            قابل تغییرند. بعد از ثبت تغییرات، شرکت شما دوباره برای بررسی به
+            ادمین فرستاده می‌شود و تا زمان تأیید برای بازدیدکنندگان نمایش
+            داده نمی‌شود.
+          </p>
+        )}
+
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {(error || offeringError) && (
             <div className="fixed top-4 left-1/2 z-50 w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2">
@@ -377,6 +398,7 @@ export function SupplierForm({
                 <Label htmlFor="name">نام</Label>
                 <Input
                   id="name"
+                  disabled={isVendorEdit}
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value)
@@ -395,6 +417,7 @@ export function SupplierForm({
                       type="checkbox"
                       value="production"
                       checked={activityTypes.includes("production")}
+                      disabled={lockActivity}
                       onChange={() => toggleActivityType("production")}
                     />
                     تولید
@@ -404,6 +427,7 @@ export function SupplierForm({
                       type="checkbox"
                       value="supply"
                       checked={activityTypes.includes("supply")}
+                      disabled={lockActivity}
                       onChange={() => toggleActivityType("supply")}
                     />
                     تأمین
@@ -415,6 +439,7 @@ export function SupplierForm({
                 <Label htmlFor="description">توضیحات</Label>
                 <Textarea
                   id="description"
+                  disabled={lock(initialValues?.description)}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
@@ -425,6 +450,7 @@ export function SupplierForm({
                   <Label htmlFor="email">ایمیل</Label>
                   <Input
                     id="email"
+                    disabled={lock(initialValues?.email)}
                     type="email"
                     value={email}
                     onChange={(e) => {
@@ -440,6 +466,7 @@ export function SupplierForm({
                   <Label htmlFor="website">وبسایت</Label>
                   <Input
                     id="website"
+                    disabled={lock(initialValues?.website)}
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                   />
@@ -455,6 +482,7 @@ export function SupplierForm({
                   <Label htmlFor="registrationNumber">شماره ثبت</Label>
                   <Input
                     id="registrationNumber"
+                    disabled={lock(initialValues?.registrationNumber)}
                     value={registrationNumber}
                     onChange={(e) => setRegistrationNumber(e.target.value)}
                     dir="ltr"
@@ -466,6 +494,7 @@ export function SupplierForm({
                   <Label htmlFor="registrationYear">سال ثبت (شمسی)</Label>
                   <Input
                     id="registrationYear"
+                    disabled={lock(initialValues?.registrationYear)}
                     value={registrationYear}
                     onChange={(e) => {
                       setRegistrationYear(e.target.value)
@@ -485,6 +514,7 @@ export function SupplierForm({
                   <Label htmlFor="nationalId">شناسه ملی (الزامی)</Label>
                   <Input
                     id="nationalId"
+                    disabled={isVendorEdit}
                     value={nationalId}
                     onChange={(e) => {
                       setNationalId(e.target.value)
@@ -695,7 +725,11 @@ export function SupplierForm({
             disabled={isPending}
             className={buttonVariants()}
           >
-            {isRegister
+            {isVendorEdit
+              ? isPending
+                ? "در حال ثبت…"
+                : "ثبت تغییرات و ارسال برای بررسی"
+              : isRegister
               ? isPending
                 ? "در حال ثبت…"
                 : "ثبت‌نام و ارسال برای بررسی"
