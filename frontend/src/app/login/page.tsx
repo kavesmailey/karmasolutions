@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
@@ -78,6 +79,18 @@ export default function LoginPage() {
               {loading ? 'در حال ورود…' : 'ورود'}
             </Button>
           </form>
+
+          <div className="mt-6 border-t pt-4 text-center">
+            <p className="mb-3 text-sm text-muted-foreground">
+              تأمین‌کننده هستید؟
+            </p>
+            <Link
+              href="/vendor"
+              className={buttonVariants({ variant: 'outline' }) + ' w-full'}
+            >
+              ثبت‌نام / ورود تأمین‌کننده
+            </Link>
+          </div>
         </CardContent>
       </Card>
     </main>
