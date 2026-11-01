@@ -11,6 +11,7 @@ import {
 import { StatusBadge } from "@/components/status-badge"
 import { SupplierDecisionActions } from "@/components/supplier-decision-actions"
 import { SupplierStatusActions } from "@/components/supplier-status-actions"
+import { SupplierHistory } from "@/components/supplier-history"
 import type { SupplierStatus } from "@/lib/supplier-status"
 
 type SupplierOffering = {
@@ -559,6 +560,10 @@ export default async function SupplierDetailPage({
           )}
         </CardContent>
       </Card>
+
+      {(role === "admin" || role === "editor") && (
+        <SupplierHistory supplierId={id} />
+      )}
     </div>
   )
 }
