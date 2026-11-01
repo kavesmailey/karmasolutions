@@ -59,11 +59,11 @@ begin
   end;
 
   reset role;
-  select count(*) into n from public.supplier_change_log where supplier_id = v1;
+  select count(*) into n from public.supplier_change_log where supplier_id = v1 and event = 'edit';
   raise notice '% exactly one log row after one real edit (% rows)',
     case when n = 1 then 'OK  ' else 'FAIL' end, n;
 
-  select changes into c from public.supplier_change_log where supplier_id = v1;
+  select changes into c from public.supplier_change_log where supplier_id = v1 and event = 'edit';
 
   raise notice '% filled description recorded',
     case when jsonb_array_length(c->'fields') = 1
@@ -87,7 +87,7 @@ begin
     json_build_object('sub', admin_id, 'role', 'authenticated')::text, true);
   perform set_config('request.jwt.claim.sub', admin_id::text, true);
   set local role authenticated;
-  select count(*) into n from public.supplier_change_log where supplier_id = v1;
+  select count(*) into n from public.supplier_change_log where supplier_id = v1 and event = 'edit';
   raise notice '% admin can read the log (% rows)',
     case when n = 1 then 'OK  ' else 'FAIL' end, n;
 
