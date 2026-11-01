@@ -313,24 +313,24 @@ export default async function SupplierDetailPage({
       </div>
 
       {showTabs && (
-        <div className="flex gap-6 border-b">
+        <div className="mb-6 flex gap-8 border-b">
           <Link
             href={detailsHref}
-            className={
+            className={`-mb-px border-b-2 px-4 py-3 text-base transition-colors ${
               isHistoryTab
-                ? "pb-2 text-sm text-muted-foreground"
-                : "border-b-2 border-primary pb-2 text-sm font-medium"
-            }
+                ? "border-transparent text-muted-foreground hover:text-foreground"
+                : "border-primary font-semibold text-foreground"
+            }`}
           >
             اطلاعات
           </Link>
           <Link
             href={historyHref}
-            className={
+            className={`-mb-px border-b-2 px-4 py-3 text-base transition-colors ${
               isHistoryTab
-                ? "border-b-2 border-primary pb-2 text-sm font-medium"
-                : "pb-2 text-sm text-muted-foreground"
-            }
+                ? "border-primary font-semibold text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
           >
             تاریخچه ({historyCount})
           </Link>
