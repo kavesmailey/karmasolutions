@@ -20,6 +20,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { DashboardNav } from "@/components/dashboard-nav"
 import { SignOutMenuItem } from "@/components/sign-out-menu-item"
+import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 
 export default async function DashboardLayout({
   children,
@@ -113,10 +114,12 @@ export default async function DashboardLayout({
           </Sidebar>
 
             <SidebarInset>
-              <main className="pt-3 pb-6 ps-6 pe-4">{children}</main>
+              <main className="pt-3 pb-32 ps-6 pe-4 md:pb-6">{children}</main>
             </SidebarInset>
           </div>
         </SidebarProvider>
+
+        <MobileBottomNav role={role} />
       </div>
     </TooltipProvider>
   )

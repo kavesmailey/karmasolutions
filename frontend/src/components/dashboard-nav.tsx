@@ -31,6 +31,16 @@ const vendorItems = [
   { href: "/dashboard/my-company/products", label: "محصولات", icon: Package },
 ]
 
+// Same menu entries for the sidebar and the mobile bottom bar.
+export function getNavItems(role: string) {
+  if (role === "vendor") return vendorItems
+  return items.filter(
+    (item) =>
+      (!item.adminOnly || role === "admin") &&
+      (!item.hiddenFor || !item.hiddenFor.includes(role)),
+  )
+}
+
 export function DashboardNav({ role }: { role: string }) {
   const pathname = usePathname()
 
