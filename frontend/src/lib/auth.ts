@@ -1,3 +1,4 @@
+import { cache } from "react"
 import { createClient } from "@/lib/supabase/server"
 
 export type CurrentUserWithRole = {
@@ -7,7 +8,8 @@ export type CurrentUserWithRole = {
   role: string | null
 }
 
-export async function getCurrentUserWithRole(): Promise<CurrentUserWithRole | null> {
+// cache(): one lookup per request, shared by layout and pages
+export const getCurrentUserWithRole = cache(async (): Promise<CurrentUserWithRole | null> => {
   const supabase = await createClient()
 
   const {
@@ -30,4 +32,4 @@ export async function getCurrentUserWithRole(): Promise<CurrentUserWithRole | nu
     phone: user.phone ?? "",
     role: roleRow?.role ?? null,
   }
-}
+})

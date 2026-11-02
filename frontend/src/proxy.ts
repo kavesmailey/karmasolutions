@@ -25,8 +25,9 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  // Refresh the session so server components see a valid token.
-  await supabase.auth.getUser();
+  // Refresh the session if the token expired, without a network call to
+  // GoTrue on every request. Real user verification happens in the layout.
+  await supabase.auth.getSession();
 
   return response;
 }
