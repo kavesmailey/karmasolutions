@@ -172,15 +172,7 @@ export function prepareSupplierInput(
       }
     }
 
-    if (!loginEmail) {
-      return {
-        ok: false,
-        error: "وارد کردن ایمیل ورود الزامی است.",
-        field: "loginEmail",
-      }
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail)) {
+    if (loginEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail)) {
       return { ok: false, error: "ایمیل ورود معتبر نیست.", field: "loginEmail" }
     }
 
