@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import { UserRoleSelect } from "@/components/user-role-select"
 import {
   Table,
   TableBody,
@@ -11,15 +12,12 @@ import {
 
 type UserRow = {
   id: string
-  email: string
+  email: string | null
+  phone: string | null
   role: string | null
   created_at: string
-}
-
-const roleLabels: Record<string, string> = {
-  admin: "ادمین",
-  editor: "ویرایشگر",
-  viewer: "بیننده",
+  company_name: string | null
+  vendor_id: string | null
 }
 
 function formatDate(value: string): string {
@@ -42,6 +40,10 @@ export default async function UsersPage() {
     throw new Error(error.message)
   }
 
+  const {
+    data: { user: currentUser },
+  } = await supabase.auth.getUser()
+
   const users = (data ?? []) as UserRow[]
 
   return (
@@ -53,34 +55,56 @@ export default async function UsersPage() {
           کاربری یافت نشد.
         </p>
       ) : (
-        <Table className="w-full">
-          <TableHeader>
-            <TableRow>
-              <TableHead>ایمیل</TableHead>
-              <TableHead>نقش</TableHead>
-              <TableHead>تاریخ ساخت</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {users.map((user) => (
-              <TableRow key={user.id}>
-                <TableCell className="py-4">
-                  <span dir="ltr">{user.email}</span>
-                </TableCell>
-                <TableCell className="py-4">
-                  {user.role ? (
-                    (roleLabels[user.role] ?? user.role)
-                  ) : (
-                    <span className="text-muted-foreground">بدون نقش</span>
-                  )}
-                </TableCell>
-                <TableCell className="py-4">
-                  {formatDate(user.created_at)}
-                </TableCell>
+        <div className="overflow-x-auto">
+          <Table className="w-full">
+            <TableHeader>
+              <TableRow>
+                <TableHead>ایمیل / موبایل</TableHead>
+                <TableHead>نقش</TableHead>
+                <TableHead>شرکت</TableHead>
+                <TableHead>تاریخ ساخت</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {users.map((user) => {
+                const isVendor = user.role === "vendor"
+                const isSelf = user.id === currentUser?.id
+
+                return (
+                  <TableRow key={user.id}>
+                    <TableCell className="py-4">
+                      <span dir="ltr">{user.email ?? user.phone ?? "—"}</span>
+                    </TableCell>
+                    <TableCell className="py-4">
+                      {isVendor ? (
+                        "تأمین‌کننده"
+                      ) : isSelf ? (
+                        "ادمین (خودت)"
+                      ) : (
+                        <UserRoleSelect userId={user.id} role={user.role} />
+                      )}
+                    </TableCell>
+                    <TableCell className="py-4">
+                      {user.company_name ? (
+                        <>
+                          {user.company_name}{" "}
+                          <span dir="ltr" className="text-muted-foreground">
+                            {user.vendor_id}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="py-4">
+                      {formatDate(user.created_at)}
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   )
