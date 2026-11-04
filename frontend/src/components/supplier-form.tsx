@@ -239,13 +239,10 @@ export function SupplierForm({
     }
 
     if (isRegister) {
-      if (!loginEmail.trim()) {
-        setError("وارد کردن ایمیل الزامی است.")
-        setErrorField("loginEmail")
-        return
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail.trim())) {
+      if (
+        loginEmail.trim() &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail.trim())
+      ) {
         setError("ایمیل معتبر نیست.")
         setErrorField("loginEmail")
         return
@@ -650,7 +647,7 @@ export function SupplierForm({
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="loginEmail">ایمیل (الزامی)</Label>
+                    <Label htmlFor="loginEmail">ایمیل (اختیاری)</Label>
                     <Input
                       id="loginEmail"
                       type="email"

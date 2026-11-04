@@ -43,10 +43,7 @@ export async function registerSupplier(
   }
 
   const loginEmail = (input.login?.email ?? "").trim()
-  if (!loginEmail) {
-    return { error: "وارد کردن ایمیل الزامی است.", field: "loginEmail" }
-  }
-  if (!EMAIL_RE.test(loginEmail)) {
+  if (loginEmail && !EMAIL_RE.test(loginEmail)) {
     return { error: "ایمیل معتبر نیست.", field: "loginEmail" }
   }
 
@@ -74,7 +71,7 @@ export async function registerSupplier(
     p_locations: prepared.data.locations,
     p_contacts: prepared.data.contacts,
     p_offerings: offerings,
-    p_email: loginEmail,
+    p_email: loginEmail || null,
   })
 
   if (error) {
