@@ -367,11 +367,9 @@ export function SupplierForm({
       <CardContent>
         {isVendorEdit && (
           <p className="mb-6 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
-            نام، شناسه ملی و هر اطلاعاتی که قبلاً ثبت شده قفل است؛ فقط خانه‌های
-            خالی را می‌توانید پر کنید. آدرس‌ها، افراد، برندها و دسته‌بندی‌ها
-            قابل تغییرند. بعد از ثبت تغییرات، شرکت شما دوباره برای بررسی به
-            ادمین فرستاده می‌شود و تا زمان تأیید برای بازدیدکنندگان نمایش
-            داده نمی‌شود.
+            نام، شناسه ملی، شماره و سال ثبت و نوع فعالیت بعد از ثبت قفل است؛ فقط خانه‌های خالی را می‌توانید پر کنید.
+            توضیحات، ایمیل و وب‌سایت همیشه قابل ویرایش‌اند و شرکت شما را از فهرست خارج نمی‌کنند.
+            تغییر آدرس‌ها، افراد، برندها و دسته‌بندی‌ها شرکت را دوباره برای بررسی به ادمین می‌فرستد و تا زمان تأیید برای بازدیدکنندگان نمایش داده نمی‌شود.
           </p>
         )}
 
@@ -439,7 +437,6 @@ export function SupplierForm({
                 <Label htmlFor="description">توضیحات</Label>
                 <Textarea
                   id="description"
-                  disabled={lock(initialValues?.description)}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
@@ -450,7 +447,6 @@ export function SupplierForm({
                   <Label htmlFor="email">ایمیل</Label>
                   <Input
                     id="email"
-                    disabled={lock(initialValues?.email)}
                     type="email"
                     value={email}
                     onChange={(e) => {
@@ -466,7 +462,6 @@ export function SupplierForm({
                   <Label htmlFor="website">وبسایت</Label>
                   <Input
                     id="website"
-                    disabled={lock(initialValues?.website)}
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                   />
