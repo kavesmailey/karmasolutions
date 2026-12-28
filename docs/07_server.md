@@ -82,7 +82,7 @@ ssh kave@85.198.54.111 'tar -C ~ -cf - app/.env.production supabase-project/.env
 ## ۸. استقرار و migration
 
 - `./deploy.sh` در پوشه‌ی پروژه: rsync به `~/app`، `npm ci`، `npm run build`، ری‌استارت `karma-app`. اتصال SSH با `ServerAliveInterval=20` برای جلوگیری از قطع شدن.
-- migration: `scp` به سرور، سپس `sudo docker exec -i supabase-db psql -U postgres -d postgres -q -1 -v ON_ERROR_STOP=1 < فایل.sql`. ترتیب با نام فایل (تاریخ) است. همه‌ی migration‌ها تا `20261125090000_vendor_open_fields` روی سرور اجرا شده‌اند.
+- migration: `scp` به سرور، سپس `sudo docker exec -i supabase-db psql -U postgres -d postgres -q -1 -v ON_ERROR_STOP=1 < فایل.sql`. ترتیب با نام فایل (تاریخ) است. همه‌ی migration‌ها تا `20261228090000_restrict_editor_offerings` روی سرور اجرا شده‌اند.
 - commit و push روی دیتابیس سرور اثری ندارد.
 - آزمون‌های SQL (`supabase/tests/`) فقط روی دیتابیس محلی اجرا می‌شوند، نه روی سرور، چون sequence شناسه‌ی وندور با rollback برنمی‌گردد.
 
