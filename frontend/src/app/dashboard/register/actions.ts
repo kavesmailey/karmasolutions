@@ -12,6 +12,7 @@ import {
 export type RegisterSupplierResult = {
   error: string | null
   field?: SupplierFormField
+  supplierId?: string
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -66,7 +67,7 @@ export async function registerSupplier(
         },
   )
 
-  const { error } = await supabase.rpc("register_supplier", {
+  const { data: supplierId, error } = await supabase.rpc("register_supplier", {
     p_supplier: prepared.data.supplier,
     p_locations: prepared.data.locations,
     p_contacts: prepared.data.contacts,
@@ -95,5 +96,5 @@ export async function registerSupplier(
     return mapRpcError(error)
   }
 
-  redirect("/dashboard/my-company#documents")
+  return { error: null, supplierId: supplierId as string }
 }

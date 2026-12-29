@@ -69,6 +69,7 @@ export default async function DashboardLayout({
   return (
     <TooltipProvider>
       <div className="flex min-h-svh flex-col">
+        <div className="sticky top-0 z-40 bg-background">
         <header className="mx-3 flex h-16 items-center justify-between border-b px-2">
           <div className="flex items-center gap-2 text-sm">
             <span dir="rtl">{date}</span>
@@ -100,6 +101,7 @@ export default async function DashboardLayout({
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
+        </div>
 
         <SidebarProvider className="min-h-0 flex-1">
           <div className="flex flex-1">

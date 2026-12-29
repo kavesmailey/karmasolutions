@@ -3,21 +3,11 @@
 import { useRef, useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { createClient } from "@/lib/supabase/client"
-import { shrinkImage } from "@/lib/shrink-image"
+import { prepareFile, uploadDocument } from "@/lib/upload-document"
 import {
   deleteDocument,
-  registerDocument,
   reviewDocument,
 } from "@/app/dashboard/suppliers/document-actions"
-
-const MAX_BYTES = 5 * 1024 * 1024
-
-const EXTENSIONS: Record<string, string> = {
-  "application/pdf": "pdf",
-  "image/jpeg": "jpg",
-  "image/png": "png",
-}
 
 export function AddDocumentForm({ supplierId }: { supplierId: string }) {
   const [title, setTitle] = useState("")
@@ -28,30 +18,11 @@ export function AddDocumentForm({ supplierId }: { supplierId: string }) {
   const fileInput = useRef<HTMLInputElement>(null)
 
   async function upload(chosen: File): Promise<string | null> {
-    const small = await shrinkImage(chosen)
-    const extension = EXTENSIONS[small.type]
-    if (!extension) {
-      return "فقط فایل PDF، JPG یا PNG پذیرفته می‌شود."
+    const prepared = await prepareFile(chosen)
+    if (!prepared.file) {
+      return prepared.error
     }
-    if (small.size > MAX_BYTES) {
-      return "حجم فایل بیشتر از ۵ مگابایت است."
-    }
-
-    const bucket = createClient().storage.from("supplier-documents")
-    const path = `${supplierId}/${crypto.randomUUID()}.${extension}`
-    const { error: uploadError } = await bucket.upload(path, small, {
-      contentType: small.type,
-    })
-    if (uploadError) {
-      console.error(uploadError)
-      return "آپلود فایل انجام نشد."
-    }
-
-    const result = await registerDocument(supplierId, title, expiry, path)
-    if (result.error) {
-      await bucket.remove([path])
-    }
-    return result.error
+    return uploadDocument(supplierId, title, expiry, prepared.file)
   }
 
   function handleSubmit(event: React.FormEvent) {

@@ -2,26 +2,11 @@
 
 import { revalidatePath } from "next/cache"
 import { createClient } from "@/lib/supabase/server"
-import { toEnglishDigits } from "@/lib/digits"
-import { jalaliToIso } from "@/lib/jalali"
+import { parseExpiry } from "@/lib/jalali"
 
 export type DocumentResult = { error: string | null }
 
 const BUCKET = "supplier-documents"
-
-// Accepts "1406/03/15" (Persian digits too). Empty means no expiry.
-function parseExpiry(value: string): { iso: string | null } | null {
-  const text = toEnglishDigits(value.trim())
-  if (!text) {
-    return { iso: null }
-  }
-  const match = /^(1[34]\d{2})\/(\d{1,2})\/(\d{1,2})$/.exec(text)
-  if (!match) {
-    return null
-  }
-  const iso = jalaliToIso(Number(match[1]), Number(match[2]), Number(match[3]))
-  return iso ? { iso } : null
-}
 
 function refresh(supplierId: string) {
   revalidatePath(`/dashboard/suppliers/${supplierId}`, "layout")
@@ -34,6 +19,7 @@ export async function registerDocument(
   title: string,
   expiry: string,
   filePath: string,
+  revalidate = true,
 ): Promise<DocumentResult> {
   const docType = title.trim()
   if (!docType || docType.length > 100) {
@@ -63,7 +49,10 @@ export async function registerDocument(
     }
   }
 
-  refresh(supplierId)
+  // no refresh while a new company form is still uploading
+  if (revalidate) {
+    refresh(supplierId)
+  }
   return { error: null }
 }
 

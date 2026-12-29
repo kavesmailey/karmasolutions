@@ -1,3 +1,5 @@
+import { toEnglishDigits } from "@/lib/digits"
+
 const PARTS = new Intl.DateTimeFormat("en-US-u-ca-persian", {
   year: "numeric",
   month: "numeric",
@@ -37,4 +39,18 @@ export function formatJalali(isoDate: string): string {
     day: "numeric",
     timeZone: "UTC",
   }).format(new Date(isoDate))
+}
+
+// Accepts "1406/03/15" (Persian digits too). Empty means no expiry.
+export function parseExpiry(value: string): { iso: string | null } | null {
+  const text = toEnglishDigits(value.trim())
+  if (!text) {
+    return { iso: null }
+  }
+  const match = /^(1[34]\d{2})\/(\d{1,2})\/(\d{1,2})$/.exec(text)
+  if (!match) {
+    return null
+  }
+  const iso = jalaliToIso(Number(match[1]), Number(match[2]), Number(match[3]))
+  return iso ? { iso } : null
 }

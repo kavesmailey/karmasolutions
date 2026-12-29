@@ -1,6 +1,10 @@
 "use client"
 
 import { useEffect, useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
+import { PendingDocuments, type PendingDocument } from "@/components/pending-documents"
+import { prepareFile, uploadDocument } from "@/lib/upload-document"
+import { parseExpiry } from "@/lib/jalali"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -82,6 +86,11 @@ export function SupplierForm({
   const isEdit = mode === "edit" && Boolean(supplierId)
   const isRegister = mode === "register"
   const isVendorEdit = mode === "vendor-edit"
+  const canAttach = isRegister || (isAdmin && !isEdit && !isVendorEdit)
+  const router = useRouter()
+  const [documents, setDocuments] = useState<PendingDocument[]>([])
+  // set when the company was saved but a document was not: no second submit
+  const [savedPath, setSavedPath] = useState<string | null>(null)
   // a vendor cannot change what is already filled in
   const lock = (initial?: string) =>
     isVendorEdit && Boolean(initial && initial.trim())
@@ -317,6 +326,34 @@ export function SupplierForm({
     }
 
     startTransition(async () => {
+      // check every document before the company is saved
+      const ready: { title: string; expiry: string; file: File }[] = []
+      for (const row of documents) {
+        const title = row.title.trim()
+        let problem: string | null = null
+        if (!title || !row.file) {
+          problem = "برای هر مدرک عنوان و فایل را وارد کنید."
+        } else if (title.length > 100) {
+          problem = "عنوان سند حداکثر ۱۰۰ نویسه است."
+        } else if (ready.some((other) => other.title === title)) {
+          problem = "عنوان دو مدرک یکسان است."
+        } else if (!parseExpiry(row.expiry)) {
+          problem = "تاریخ را به شکل ۱۴۰۶/۰۳/۱۵ وارد کنید."
+        } else {
+          const prepared = await prepareFile(row.file)
+          if (prepared.file) {
+            ready.push({ title, expiry: row.expiry, file: prepared.file })
+          } else {
+            problem = prepared.error
+          }
+        }
+        if (problem) {
+          setError(problem)
+          setErrorField(null)
+          return
+        }
+      }
+
       const payload = {
         name,
         description,
@@ -347,7 +384,33 @@ export function SupplierForm({
       if (result?.error) {
         setError(result.error)
         setErrorField(result.field ?? null)
+        return
       }
+
+      const newId = result && "supplierId" in result ? result.supplierId : undefined
+      if (typeof newId !== "string") {
+        return
+      }
+      const nextPath = isRegister
+        ? "/dashboard/my-company#documents"
+        : isAdmin
+          ? `/dashboard/suppliers/${newId}#documents`
+          : "/dashboard"
+
+      const failed: string[] = []
+      for (const doc of ready) {
+        const problem = await uploadDocument(newId, doc.title, doc.expiry, doc.file, false)
+        if (problem) {
+          failed.push(doc.title)
+        }
+      }
+      if (failed.length > 0) {
+        setSavedPath(nextPath)
+        setError(`شرکت ثبت شد، ولی این مدارک ارسال نشدند: ${failed.join("، ")}`)
+        setErrorField(null)
+        return
+      }
+      router.push(nextPath)
     })
   }
 
@@ -623,6 +686,8 @@ export function SupplierForm({
               />
             </section>
 
+            {canAttach && <PendingDocuments rows={documents} onChange={setDocuments} />}
+
             {isRegister && (
               <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
                 <h3 className="text-base font-semibold">اطلاعات ورود</h3>
@@ -715,15 +780,15 @@ export function SupplierForm({
             )}
           </div>
 
-          {(isRegister || (isAdmin && !isEdit && !isVendorEdit)) && (
-            <p className="text-sm text-muted-foreground">
-              مدارک را بعد از این مرحله، در صفحه‌ی بعد اضافه می‌کنید.
-            </p>
+          {savedPath && (
+            <a href={savedPath} className="block underline">
+              رفتن به صفحه‌ی شرکت و ارسال دوباره‌ی مدارک
+            </a>
           )}
 
           <button
             type="submit"
-            disabled={isPending}
+            disabled={isPending || savedPath !== null}
             className={buttonVariants()}
           >
             {isVendorEdit

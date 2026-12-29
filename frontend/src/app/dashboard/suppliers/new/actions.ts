@@ -17,6 +17,7 @@ export type CreateSupplierInput = SupplierInput
 export type CreateSupplierResult = {
   error: string | null
   field?: SupplierFormField
+  supplierId?: string
 }
 
 export async function createSupplier(
@@ -66,7 +67,7 @@ export async function createSupplier(
     return mapRpcError(rpcError)
   }
 
-  // only admin can add documents: take them straight there
-  redirect(isAdmin ? `/dashboard/suppliers/${supplierId}#documents` : "/dashboard")
+  // the form uploads any documents and then moves on
+  return { error: null, supplierId: supplierId as string }
 }
 
