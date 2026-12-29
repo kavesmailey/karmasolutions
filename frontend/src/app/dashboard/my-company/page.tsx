@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUserWithRole } from "@/lib/auth"
 import { StatusBadge } from "@/components/status-badge"
+import { SupplierDocuments } from "@/components/supplier-documents"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -242,6 +243,15 @@ export default async function MyCompanyPage() {
               </div>
             ))
           )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>مدارک</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <SupplierDocuments supplierId={supplier.id} role="vendor" />
         </CardContent>
       </Card>
     </div>

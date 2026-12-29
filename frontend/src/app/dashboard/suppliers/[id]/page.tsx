@@ -12,6 +12,7 @@ import { StatusBadge } from "@/components/status-badge"
 import { SupplierDecisionActions } from "@/components/supplier-decision-actions"
 import { SupplierStatusActions } from "@/components/supplier-status-actions"
 import { SupplierHistory } from "@/components/supplier-history"
+import { SupplierDocuments } from "@/components/supplier-documents"
 import type { SupplierStatus } from "@/lib/supplier-status"
 
 type SupplierOffering = {
@@ -585,6 +586,13 @@ export default async function SupplierDetailPage({
                   <dt className="font-medium text-muted-foreground">حساب کاربری</dt>
                   <dd>{login?.auth_user_id ? "متصل شده" : "هنوز وارد نشده"}</dd>
                 </dl>
+              </section>
+            )}
+
+            {canSeePeople && (
+              <section className="space-y-4 border-t pt-6">
+                <h3 className="text-base font-semibold">مدارک</h3>
+                <SupplierDocuments supplierId={supplier.id} role={isAdmin ? "admin" : "editor"} />
               </section>
             )}
           </div>

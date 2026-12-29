@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server"
 import { getCurrentUserWithRole } from "@/lib/auth"
 import { Button } from "@/components/ui/button"
 import { StatusBadge } from "@/components/status-badge"
+import { SupplierDocuments } from "@/components/supplier-documents"
 import { SupplierDecisionActions } from "@/components/supplier-decision-actions"
 import { SupplierStatusActions } from "@/components/supplier-status-actions"
 import {
@@ -219,6 +220,14 @@ export default async function EditSupplierPage({
         isAdmin
         initialValues={initialValues}
       />
+
+      <div className="space-y-3 rounded-xl border bg-card p-6">
+        <h3 className="text-base font-semibold">مدارک</h3>
+        <SupplierDocuments supplierId={id} role="admin" />
+        <p className="text-sm text-muted-foreground">
+          مدارک جدا از ذخیره‌ی فرم ثبت می‌شوند و بلافاصله اعمال می‌شوند.
+        </p>
+      </div>
     </div>
   )
 }
