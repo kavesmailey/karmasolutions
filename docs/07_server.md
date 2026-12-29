@@ -82,7 +82,7 @@ ssh kave@85.198.54.111 'tar -C ~ -cf - app/.env.production supabase-project/.env
 ## ۸. استقرار و migration
 
 - `./deploy.sh` در پوشه‌ی پروژه: rsync به `~/app`، `npm ci`، `npm run build`، ری‌استارت `karma-app`. اتصال SSH با `ServerAliveInterval=20` برای جلوگیری از قطع شدن.
-- migration: `scp` به سرور، سپس `sudo docker exec -i supabase-db psql -U postgres -d postgres -q -1 -v ON_ERROR_STOP=1 < فایل.sql`. ترتیب با نام فایل (تاریخ) است. همه‌ی migration‌ها تا `20261228090000_restrict_editor_offerings` روی سرور اجرا شده‌اند.
+- migration: `scp` به سرور، سپس `sudo docker exec -i supabase-db psql -U postgres -d postgres -q -1 -v ON_ERROR_STOP=1 < فایل.sql`. ترتیب با نام فایل (تاریخ) است. همه‌ی migration‌ها تا `20261229090000_document_notifications` روی سرور اجرا شده‌اند.
 - commit و push روی دیتابیس سرور اثری ندارد.
 - آزمون‌های SQL (`supabase/tests/`) فقط روی دیتابیس محلی اجرا می‌شوند، نه روی سرور، چون sequence شناسه‌ی وندور با rollback برنمی‌گردد.
 
@@ -145,3 +145,8 @@ ssh kave@85.198.54.111 'sudo rm -f /etc/cron.d/karma-admin-sms && echo STOPPED'
 - ثبت‌نام باز (`DISABLE_SIGNUP=false`) تا روز دعوت می‌ماند (تصمیم ۳۳).
 - SMTP فقط برای بازیابی رمز admin‌ها؛ ثبت‌نام تأمین‌کننده دیگر به آن نیاز ندارد.
 - پایش در دسترس بودن سایت و رویه‌ی به‌روزرسانی Supabase.
+
+## بکاپ مدارک
+
+- `~/backup-files.sh` (نسخه در `scripts/server/`) هر شب ۰۰:۴۵ فقط فایل‌های تازه را در `~/backups/files` کپی می‌کند و چیزی را حذف نمی‌کند.
+- این نسخه روی همان دیسک سرور است؛ مقصد بیرونی هنوز تعیین نشده.
