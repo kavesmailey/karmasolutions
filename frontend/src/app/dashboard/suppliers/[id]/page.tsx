@@ -590,7 +590,7 @@ export default async function SupplierDetailPage({
             )}
 
             {canSeePeople && (
-              <section className="space-y-4 border-t pt-6">
+              <section id="documents" className="space-y-4 border-t pt-6">
                 <h3 className="text-base font-semibold">مدارک</h3>
                 <SupplierDocuments supplierId={supplier.id} role={isAdmin ? "admin" : "editor"} />
               </section>

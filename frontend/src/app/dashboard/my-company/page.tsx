@@ -246,7 +246,7 @@ export default async function MyCompanyPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card id="documents">
         <CardHeader>
           <CardTitle>مدارک</CardTitle>
         </CardHeader>

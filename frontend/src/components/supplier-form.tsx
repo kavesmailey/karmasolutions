@@ -715,6 +715,12 @@ export function SupplierForm({
             )}
           </div>
 
+          {(isRegister || (isAdmin && !isEdit && !isVendorEdit)) && (
+            <p className="text-sm text-muted-foreground">
+              مدارک را بعد از این مرحله، در صفحه‌ی بعد اضافه می‌کنید.
+            </p>
+          )}
+
           <button
             type="submit"
             disabled={isPending}

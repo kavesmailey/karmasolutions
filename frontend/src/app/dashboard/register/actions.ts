@@ -95,5 +95,5 @@ export async function registerSupplier(
     return mapRpcError(error)
   }
 
-  redirect("/dashboard")
+  redirect("/dashboard/my-company#documents")
 }

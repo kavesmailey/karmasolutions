@@ -54,7 +54,7 @@ export async function createSupplier(
     return { error: offerings.error, field: offerings.field }
   }
 
-  const { error: rpcError } = await supabase.rpc("create_supplier_with_details", {
+  const { data: supplierId, error: rpcError } = await supabase.rpc("create_supplier_with_details", {
     p_supplier: prepared.data.supplier,
     p_locations: prepared.data.locations,
     p_contacts: prepared.data.contacts,
@@ -66,6 +66,7 @@ export async function createSupplier(
     return mapRpcError(rpcError)
   }
 
-  redirect("/dashboard")
+  // only admin can add documents: take them straight there
+  redirect(isAdmin ? `/dashboard/suppliers/${supplierId}#documents` : "/dashboard")
 }
 
