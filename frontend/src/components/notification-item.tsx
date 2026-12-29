@@ -219,12 +219,25 @@ export function NotificationItem({
             </>
           )}
 
+          {notification.type === "document_submitted" && (
+            <p>«{supplierName}» سند جدید فرستاده و منتظر بررسی است.</p>
+          )}
+
+          {notification.type === "document_approved" && (
+            <p>مدرک «{supplierName}» تأیید شد.</p>
+          )}
+
+          {notification.type === "document_rejected" && (
+            <p>مدرک «{supplierName}» رد شد. در «اطلاعات من» ببینید.</p>
+          )}
+
           <p className="text-xs text-muted-foreground">{date}</p>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
           {(notification.type === "submitted" ||
-            notification.type === "updated") &&
+            notification.type === "updated" ||
+            notification.type === "document_submitted") &&
             notification.supplier_id && (
             <Button nativeButton={false}
               variant="ghost"
@@ -242,7 +255,9 @@ export function NotificationItem({
           {(notification.type === "approved" ||
             notification.type === "rejected" ||
             notification.type === "needs_revision" ||
-            notification.type === "inactive") && (
+            notification.type === "inactive" ||
+            notification.type === "document_approved" ||
+            notification.type === "document_rejected") && (
             <Button
               variant="outline"
               size="sm"
