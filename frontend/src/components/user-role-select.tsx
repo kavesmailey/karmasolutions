@@ -52,7 +52,7 @@ export function UserRoleSelect({ userId, role }: Props) {
         ))}
       </select>
       {error && (
-        <p className="rounded-md bg-red-600 px-2 py-1 text-xs font-bold text-white">
+        <p className="rounded-md bg-destructive px-2 py-1 text-xs font-bold text-white">
           {error}
         </p>
       )}

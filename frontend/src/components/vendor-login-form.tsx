@@ -195,7 +195,7 @@ export function VendorLoginForm() {
                 />
               </div>
 
-              {error && <p className="text-sm text-red-600">{error}</p>}
+              {error && <p className="text-sm text-destructive">{error}</p>}
 
               <Button type="submit" disabled={loading} className="w-full">
                 {loading ? T.sending : T.sendCode}
@@ -223,7 +223,7 @@ export function VendorLoginForm() {
                 />
               </div>
 
-              {error && <p className="text-sm text-red-600">{error}</p>}
+              {error && <p className="text-sm text-destructive">{error}</p>}
 
               <Button type="submit" disabled={loading} className="w-full">
                 {loading ? T.verifying : T.verify}

@@ -48,7 +48,7 @@ export default async function UsersPage() {
 
   return (
     <div className="rounded-xl border bg-card p-6">
-      <h1 className="mb-4 text-2xl font-semibold">کاربران</h1>
+      <h1 className="mb-4 font-heading text-2xl font-bold">کاربران</h1>
 
       {users.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted-foreground">

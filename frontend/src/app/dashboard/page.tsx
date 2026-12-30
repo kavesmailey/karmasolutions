@@ -34,7 +34,7 @@ export default async function DashboardPage() {
   return (
     <div>
       <div className="rounded-xl border bg-card p-6">
-        <h1 className="mb-4 text-2xl font-semibold">اعلان‌ها</h1>
+        <h1 className="mb-4 font-heading text-2xl font-bold">اعلان‌ها</h1>
 
         {!notifications || notifications.length === 0 ? (
           <p className="py-12 text-center text-sm text-muted-foreground">

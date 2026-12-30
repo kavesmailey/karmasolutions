@@ -62,7 +62,7 @@ export default async function SuppliersPage({
       <div>
         <div className="rounded-xl border bg-card p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h1 className="text-2xl font-semibold">تامین‌کنندگان</h1>
+            <h1 className="font-heading text-2xl font-bold">تامین‌کنندگان</h1>
           </div>
 
           {suppliers.length === 0 ? (
@@ -100,7 +100,7 @@ export default async function SuppliersPage({
     <div>
       <div className="rounded-xl border bg-card p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">تامین‌کنندگان</h1>
+          <h1 className="font-heading text-2xl font-bold">تامین‌کنندگان</h1>
           <Button
             className="px-6"
             nativeButton={false} render={<Link href="/dashboard/suppliers/new" />}

@@ -167,7 +167,7 @@ export default async function SupplierDetailPage({
           <CardContent>
             <div className="space-y-6">
               <section className="space-y-4">
-                <h3 className="text-base font-semibold">اطلاعات پایه</h3>
+                <h3 className="font-heading text-base font-bold">اطلاعات پایه</h3>
                 <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                   <dt className="font-medium text-muted-foreground">شناسه</dt>
                   <dd>
@@ -179,7 +179,7 @@ export default async function SupplierDetailPage({
               </section>
 
               <section className="space-y-4 border-t pt-6">
-                <h3 className="text-base font-semibold">دسته‌بندی و برند</h3>
+                <h3 className="font-heading text-base font-bold">دسته‌بندی و برند</h3>
                 <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                   <dt className="font-medium text-muted-foreground">دسته‌بندی و برند</dt>
                   <dd>
@@ -362,7 +362,7 @@ export default async function SupplierDetailPage({
         <CardContent>
           <div className="space-y-6">
             <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-              <h3 className="text-base font-semibold">اطلاعات پایه</h3>
+              <h3 className="font-heading text-base font-bold">اطلاعات پایه</h3>
               <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                 <dt className="font-medium text-muted-foreground">شناسه</dt>
                 <dd>
@@ -389,7 +389,7 @@ export default async function SupplierDetailPage({
             </section>
 
             <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-              <h3 className="text-base font-semibold">اطلاعات ثبتی</h3>
+              <h3 className="font-heading text-base font-bold">اطلاعات ثبتی</h3>
               <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                 <dt className="font-medium text-muted-foreground">شماره ثبت</dt>
                 <dd>
@@ -415,7 +415,7 @@ export default async function SupplierDetailPage({
             </section>
 
             <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-              <h3 className="text-base font-semibold">دسته‌بندی و برند</h3>
+              <h3 className="font-heading text-base font-bold">دسته‌بندی و برند</h3>
               <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                 <dt className="font-medium text-muted-foreground">دسته‌بندی و برند</dt>
                 <dd>
@@ -433,7 +433,7 @@ export default async function SupplierDetailPage({
             </section>
 
             <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-              <h3 className="text-base font-semibold">ارتباط</h3>
+              <h3 className="font-heading text-base font-bold">ارتباط</h3>
               <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                 <dt className="font-medium text-muted-foreground">دفتر مرکزی</dt>
                 <dd>
@@ -476,7 +476,7 @@ export default async function SupplierDetailPage({
 
             {canSeePeople && (
               <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-                <h3 className="text-base font-semibold">افراد</h3>
+                <h3 className="font-heading text-base font-bold">افراد</h3>
                 <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                   <dt className="font-medium text-muted-foreground">مدیرعامل</dt>
                   <dd>
@@ -563,7 +563,7 @@ export default async function SupplierDetailPage({
 
             {isAdmin && (
               <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-                <h3 className="text-base font-semibold">اطلاعات ورود</h3>
+                <h3 className="font-heading text-base font-bold">اطلاعات ورود</h3>
                 <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-5 text-sm">
                   <dt className="font-medium text-muted-foreground">موبایل ورود</dt>
                   <dd>
@@ -591,7 +591,7 @@ export default async function SupplierDetailPage({
 
             {canSeePeople && (
               <section id="documents" className="space-y-4 border-t pt-6">
-                <h3 className="text-base font-semibold">مدارک</h3>
+                <h3 className="font-heading text-base font-bold">مدارک</h3>
                 <SupplierDocuments supplierId={supplier.id} role={isAdmin ? "admin" : "editor"} />
               </section>
             )}

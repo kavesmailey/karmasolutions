@@ -147,7 +147,7 @@ export default async function MyCompanyPage() {
           )}
 
           {reason && (
-            <p className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+            <p className="rounded-md border border-destructive bg-destructive-soft p-3 text-sm text-foreground">
               دلیل: {reason}
             </p>
           )}

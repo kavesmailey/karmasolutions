@@ -70,7 +70,7 @@ export function AddDocumentForm({ supplierId }: { supplierId: string }) {
       <Button type="submit" disabled={isPending}>
         {isPending ? "در حال ارسال…" : "ارسال سند"}
       </Button>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </form>
   )
 }
@@ -129,7 +129,7 @@ export function DocumentButtons({
           حذف
         </Button>
       )}
-      {error && <span className="text-sm text-red-600">{error}</span>}
+      {error && <span className="text-sm text-destructive">{error}</span>}
     </>
   )
 }

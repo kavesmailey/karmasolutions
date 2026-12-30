@@ -192,7 +192,7 @@ export default async function EditSupplierPage({
       </Button>
 
       <div className="space-y-3 rounded-xl border bg-card p-6">
-        <h3 className="text-base font-semibold">وضعیت</h3>
+        <h3 className="font-heading text-base font-bold">وضعیت</h3>
         <StatusBadge status={supplier.status} />
         {supplier.status === "pending_review" && (
           <SupplierDecisionActions supplierId={id} />
@@ -222,7 +222,7 @@ export default async function EditSupplierPage({
       />
 
       <div className="space-y-3 rounded-xl border bg-card p-6">
-        <h3 className="text-base font-semibold">مدارک</h3>
+        <h3 className="font-heading text-base font-bold">مدارک</h3>
         <SupplierDocuments supplierId={id} role="admin" />
         <p className="text-sm text-muted-foreground">
           مدارک جدا از ذخیره‌ی فرم ثبت می‌شوند و بلافاصله اعمال می‌شوند.

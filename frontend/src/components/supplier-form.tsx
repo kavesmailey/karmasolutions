@@ -170,7 +170,7 @@ export function SupplierForm({
 
   function fieldClass(field: FormField) {
     return errorField === field
-      ? "border-red-600 focus-visible:ring-red-600/30"
+      ? "border-destructive focus-visible:ring-destructive/30"
       : undefined
   }
 
@@ -183,7 +183,7 @@ export function SupplierForm({
 
   function sectionClass(field: FormField) {
     return errorField === field
-      ? "space-y-4 rounded-md border-2 border-red-600 p-4"
+      ? "space-y-4 rounded-md border-2 border-destructive p-4"
       : "space-y-4 border-t pt-6 first:border-t-0 first:pt-0"
   }
 
@@ -453,7 +453,7 @@ export function SupplierForm({
 
           <div className="space-y-6">
             <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-              <h3 className="text-base font-semibold">اطلاعات پایه</h3>
+              <h3 className="font-heading text-base font-bold">اطلاعات پایه</h3>
 
               <div className="space-y-2">
                 <Label htmlFor="name">نام</Label>
@@ -533,7 +533,7 @@ export function SupplierForm({
             </section>
 
             <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-              <h3 className="text-base font-semibold">اطلاعات ثبتی</h3>
+              <h3 className="font-heading text-base font-bold">اطلاعات ثبتی</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
@@ -591,7 +591,7 @@ export function SupplierForm({
               id="offerings-section"
               className={sectionClass("offerings")}
             >
-              <h3 className="text-base font-semibold">دسته‌بندی و برند</h3>
+              <h3 className="font-heading text-base font-bold">دسته‌بندی و برند</h3>
 
               <OfferingPicker
                 brands={brands}
@@ -609,7 +609,7 @@ export function SupplierForm({
               id="locations-section"
               className={sectionClass("locations")}
             >
-              <h3 className="text-base font-semibold">ارتباط</h3>
+              <h3 className="font-heading text-base font-bold">ارتباط</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
@@ -637,7 +637,7 @@ export function SupplierForm({
             </section>
 
             <section id="people-section" className={sectionClass("contacts")}>
-              <h3 className="text-base font-semibold">افراد</h3>
+              <h3 className="font-heading text-base font-bold">افراد</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
@@ -690,7 +690,7 @@ export function SupplierForm({
 
             {isRegister && (
               <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-                <h3 className="text-base font-semibold">اطلاعات ورود</h3>
+                <h3 className="font-heading text-base font-bold">اطلاعات ورود</h3>
 
                 <p className="text-sm text-muted-foreground">
                   با همین موبایل و کد پیامک‌شده وارد می‌شوید. ایمیل برای
@@ -732,7 +732,7 @@ export function SupplierForm({
 
             {isAdmin && (
               <section className="space-y-4 border-t pt-6 first:border-t-0 first:pt-0">
-                <h3 className="text-base font-semibold">اطلاعات ورود</h3>
+                <h3 className="font-heading text-base font-bold">اطلاعات ورود</h3>
 
                 <p className="text-sm text-muted-foreground">
                   فقط ادمین این بخش را می‌بیند. تأمین‌کننده بعداً با این موبایل و

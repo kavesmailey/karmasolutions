@@ -24,7 +24,7 @@ export function PendingDocuments({
 
   return (
     <section className="space-y-4 border-t pt-6">
-      <h3 className="text-base font-semibold">مدارک</h3>
+      <h3 className="font-heading text-base font-bold">مدارک</h3>
       <p className="text-sm text-muted-foreground">PDF، JPG یا PNG، حداکثر ۵ مگابایت</p>
 
       {rows.map((row) => (

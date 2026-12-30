@@ -15,7 +15,7 @@ export function FormError({ message, id, onClose }: FormErrorProps) {
     <div
       id={id}
       role="alert"
-      className="flex items-start justify-between gap-3 rounded-md bg-red-600 px-4 py-3 text-sm font-bold text-white"
+      className="flex items-start justify-between gap-3 rounded-md bg-destructive px-4 py-3 text-sm font-bold text-white"
     >
       <span>{message}</span>
       {onClose && (

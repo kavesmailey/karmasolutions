@@ -6,9 +6,9 @@ import {
 } from "@/components/document-controls"
 
 const STATUS = {
-  pending: { label: "در انتظار بررسی", className: "bg-amber-50 text-amber-700" },
-  approved: { label: "تأیید شده", className: "bg-green-50 text-green-700" },
-  rejected: { label: "رد شده", className: "bg-red-50 text-red-700" },
+  pending: { label: "در انتظار بررسی", className: "bg-warning-soft text-foreground" },
+  approved: { label: "تأیید شده", className: "bg-success-soft text-foreground" },
+  rejected: { label: "رد شده", className: "bg-destructive-soft text-foreground" },
 } as const
 
 // today in Tehran as "YYYY-MM-DD"
@@ -72,7 +72,7 @@ export async function SupplierDocuments({
                   {doc.expires_on ? `انقضا: ${formatJalali(doc.expires_on)}` : "بدون انقضا"}
                 </span>
                 {doc.expires_on && doc.expires_on < today && (
-                  <span className="rounded-md bg-red-50 px-2 py-0.5 text-red-700">منقضی شده</span>
+                  <span className="rounded-md bg-destructive-soft px-2 py-0.5 text-foreground">منقضی شده</span>
                 )}
                 {link && (
                   <a href={link} target="_blank" rel="noreferrer" className="underline">

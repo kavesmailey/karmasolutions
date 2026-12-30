@@ -305,7 +305,7 @@ export function OfferingPicker({
             </div>
           )}
 
-          {panelError && <p className="text-sm text-red-600">{panelError}</p>}
+          {panelError && <p className="text-sm text-destructive">{panelError}</p>}
 
           <div className="flex gap-2">
             <Button type="button" onClick={handleBrandNext}>
@@ -356,7 +356,7 @@ export function OfferingPicker({
             </SelectContent>
           </Select>
 
-          {panelError && <p className="text-sm text-red-600">{panelError}</p>}
+          {panelError && <p className="text-sm text-destructive">{panelError}</p>}
 
           <div className="flex gap-2">
             <Button
